@@ -1,61 +1,214 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Base64 Converter - Nepal Smart Tools</title>
+
+    <title>Base64 Encoder and Decoder Online - Nepal Smart Tools</title>
     <meta
       name="description"
-      content="Encode and decode text using Base64 online for free."
+      content="Encode and decode text using Base64 online for free. Convert English, Nepali and Unicode text with this easy UTF-8 Base64 converter."
+    />
+    <meta
+      name="keywords"
+      content="Base64 encoder, Base64 decoder, Base64 converter, encode text, decode Base64, UTF-8 Base64"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/developer-tools/base64-converter.html"
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
-      .tool-box {
-        max-width: 850px;
-        margin: 30px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      .base64-page {
+        max-width: 900px;
+        margin: 35px auto;
+        padding: 0 16px 50px;
+        color: #243247;
       }
 
-      textarea {
+      .tool-box,
+      .info-card {
+        background: #fff;
+        border: 1px solid #e1e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px rgba(25, 55, 90, 0.05);
+      }
+
+      .tool-box h1 {
+        margin: 0 0 10px;
+        color: #1769aa;
+        font-size: 30px;
+        text-align: center;
+      }
+
+      .page-intro {
+        max-width: 680px;
+        margin: 0 auto 24px;
+        color: #5d6b7c;
+        text-align: center;
+        line-height: 1.7;
+      }
+
+      .field-label {
+        display: block;
+        margin: 16px 0 8px;
+        font-weight: 600;
+      }
+
+      .base64-page textarea {
+        display: block;
         width: 100%;
-        min-height: 180px;
-        padding: 15px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
+        min-height: 190px;
+        padding: 14px;
         box-sizing: border-box;
-        font-family: monospace;
-        font-size: 15px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        color: #243247;
+        font:
+          14px/1.6 Consolas,
+          "Courier New",
+          monospace;
         resize: vertical;
+      }
+
+      .base64-page textarea:focus {
+        outline: 2px solid rgba(23, 105, 170, 0.18);
+        border-color: #1769aa;
+      }
+
+      .input-meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 7px;
+        color: #64748b;
+        font-size: 13px;
       }
 
       .actions {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin: 15px 0;
+        margin: 18px 0;
       }
 
-      .actions button {
-        padding: 11px 18px;
-        border: none;
-        border-radius: 6px;
-        background: #0759c7;
+      .base64-page button {
+        padding: 11px 17px;
+        border: 0;
+        border-radius: 7px;
+        background: #1769aa;
         color: white;
+        font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
       }
 
-      .actions button:hover {
-        background: #06449a;
+      .base64-page button:hover {
+        filter: brightness(0.94);
       }
 
-      #status {
-        font-weight: bold;
+      .base64-page button:focus-visible {
+        outline: 3px solid #94c5ed;
+        outline-offset: 2px;
+      }
+
+      .base64-page button.secondary {
+        background: #526174;
+      }
+
+      .base64-page button.success {
+        background: #16834a;
+      }
+
+      .status-message {
+        min-height: 22px;
         margin-top: 12px;
+        color: #1769aa;
+        font-size: 14px;
+      }
+
+      .warning-note {
+        margin-top: 18px;
+        padding: 13px 15px;
+        background: #fff8e8;
+        border: 1px solid #f0dfb8;
+        border-radius: 8px;
+        color: #75551a;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .info-card h2 {
+        margin: 0 0 12px;
+        color: #1769aa;
+        font-size: 21px;
+      }
+
+      .info-card h3 {
+        margin: 20px 0 8px;
+        color: #334155;
+        font-size: 17px;
+      }
+
+      .info-card p,
+      .info-card li {
+        color: #526174;
+        line-height: 1.75;
+      }
+
+      .info-card ul {
+        padding-left: 22px;
+      }
+
+      .example-block {
+        padding: 14px;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+        background: #f7f9fc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font:
+          14px/1.8 Consolas,
+          "Courier New",
+          monospace;
+        white-space: pre-wrap;
+      }
+
+      .faq-item {
+        padding: 14px 0;
+        border-bottom: 1px solid #e8edf3;
+      }
+
+      .faq-item:last-child {
+        border-bottom: 0;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 7px;
+      }
+
+      .faq-item p {
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .tool-box,
+        .info-card {
+          padding: 17px;
+        }
+
+        .tool-box h1 {
+          font-size: 25px;
+        }
+
+        .actions button {
+          flex: 1 1 100%;
+        }
       }
     </style>
   </head>
@@ -71,34 +224,201 @@
       </div>
     </header>
 
-    <main class="container">
+    <main class="base64-page">
       <section class="tool-box">
-        <h1>Base64 Converter</h1>
-        <p>Encode normal text into Base64 or decode Base64 back into text.</p>
+        <h1>Base64 Encoder and Decoder</h1>
 
-        <h3>Enter Your Text</h3>
+        <p class="page-intro">
+          Convert regular text into Base64 format or decode Base64 back into
+          readable text. Supports English, Nepali and Unicode characters through
+          UTF-8 encoding.
+        </p>
+
+        <label class="field-label" for="inputText">
+          Enter text or Base64 data
+        </label>
 
         <textarea
           id="inputText"
-          placeholder="Enter text or Base64 here..."
+          placeholder="Enter your text to encode or Base64 data to decode..."
+          spellcheck="false"
         ></textarea>
 
-        <div class="actions">
-          <button onclick="encodeText()">Encode Base64</button>
-          <button onclick="decodeText()">Decode Base64</button>
-          <button onclick="copyResult()">Copy Result</button>
-          <button onclick="clearText()">Clear</button>
+        <div class="input-meta">
+          <span id="inputCharacters">0 characters</span>
+          <span id="inputBytes">0 UTF-8 bytes</span>
         </div>
 
-        <h3>Result</h3>
+        <div class="actions">
+          <button type="button" id="encodeButton">Encode Base64</button>
+          <button type="button" id="decodeButton">Decode Base64</button>
+          <button type="button" class="secondary" id="clearButton">
+            Clear
+          </button>
+        </div>
+
+        <label class="field-label" for="outputText">Result</label>
 
         <textarea
           id="outputText"
-          placeholder="Your result will appear here..."
+          placeholder="Your encoded or decoded result will appear here..."
           readonly
+          spellcheck="false"
         ></textarea>
 
-        <p id="status"></p>
+        <div class="input-meta">
+          <span id="outputCharacters">0 characters</span>
+          <span id="outputBytes">0 UTF-8 bytes</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="success" id="copyButton">
+            Copy Result
+          </button>
+          <button type="button" class="secondary" id="downloadButton">
+            Download .txt
+          </button>
+        </div>
+
+        <p
+          class="status-message"
+          id="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="warning-note">
+          <strong>Important:</strong> Base64 is an encoding format, not
+          encryption. It does not protect passwords, private information or
+          other sensitive data.
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2>What Is Base64 Encoding?</h2>
+
+        <p>
+          Base64 is a method of representing binary data using a set of 64
+          printable characters. It is commonly used to transfer or represent
+          data in systems that work with text-based formats.
+        </p>
+
+        <p>
+          Base64 encoding converts data into a text representation. Decoding
+          reverses that process and restores the original data when the encoded
+          input is valid.
+        </p>
+
+        <h3>How to Use This Base64 Converter</h3>
+
+        <ul>
+          <li>Enter your normal text in the input box.</li>
+          <li>Click Encode Base64 to convert it into Base64 format.</li>
+          <li>To reverse the process, paste Base64 data into the input box.</li>
+          <li>Click Decode Base64 to restore the original text.</li>
+          <li>Copy the result or download it as a text file.</li>
+        </ul>
+
+        <h3>Example of Base64 Encoding</h3>
+
+        <p>For example, the word "Hello" is converted into:</p>
+
+        <div class="example-block">
+          Original text: Hello Base64 encoded: SGVsbG8=
+        </div>
+
+        <p>
+          Decoding the Base64 value "SGVsbG8=" returns the original text
+          "Hello".
+        </p>
+
+        <h3>Where Is Base64 Used?</h3>
+
+        <ul>
+          <li>Representing binary data in text-based formats.</li>
+          <li>Encoding data for certain API requests and responses.</li>
+          <li>Embedding small images or other data in documents.</li>
+          <li>Working with data URLs and email-related formats.</li>
+          <li>Testing encoding and decoding in software development.</li>
+        </ul>
+
+        <h3>Base64 Is Not Encryption</h3>
+
+        <p>
+          Base64 does not use a secret key and does not make information
+          confidential. Anyone with the encoded value can decode it. Do not use
+          Base64 alone to protect passwords, access tokens, financial details or
+          private information.
+        </p>
+
+        <h3>Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+          <h3>1. Is this Base64 converter free?</h3>
+          <p>
+            Yes. You can encode and decode text without paying or creating an
+            account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. Does Base64 support Nepali text?</h3>
+          <p>
+            Yes. This tool uses UTF-8 encoding and decoding, so it can process
+            Nepali characters and many other Unicode characters.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Is Base64 a type of encryption?</h3>
+          <p>
+            No. Base64 is an encoding method. It does not provide encryption or
+            password protection.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. Why does decoded text sometimes show an error?</h3>
+          <p>
+            The input may not contain valid Base64 data, or the decoded bytes
+            may not represent valid UTF-8 text. This tool is designed to decode
+            UTF-8 text rather than arbitrary binary files.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Does Base64 increase the size of text?</h3>
+          <p>
+            Usually, yes. Base64 representation is generally about one-third
+            larger than the original binary data, before considering any
+            additional formatting.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Is my text uploaded to a server?</h3>
+          <p>
+            No. Encoding and decoding are performed directly in your browser.
+            This tool does not upload your entered text for processing.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. Can I download the converted result?</h3>
+          <p>
+            Yes. Click Download .txt to save the result as a plain text file on
+            your device.
+          </p>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2>About Nepal Smart Tools</h2>
+        <p>
+          Nepal Smart Tools provides practical online calculators, text
+          utilities and developer tools for everyday digital tasks. Our tools
+          are designed to work on desktop computers, tablets and mobile devices.
+        </p>
       </section>
     </main>
 
@@ -109,87 +429,204 @@
     </footer>
 
     <script>
-      function encodeText() {
-        var input = document.getElementById("inputText").value;
-        var output = document.getElementById("outputText");
-        var status = document.getElementById("status");
+      const inputText = document.getElementById("inputText");
+      const outputText = document.getElementById("outputText");
+      const status = document.getElementById("status");
 
-        if (input === "") {
-          status.innerHTML = "Please enter some text.";
-          status.style.color = "red";
+      const encoder = new TextEncoder();
+
+      function countCharacters(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter(undefined, {
+            granularity: "grapheme",
+          });
+
+          return Array.from(segmenter.segment(text)).length;
+        }
+
+        return Array.from(text).length;
+      }
+
+      function updateStats() {
+        const input = inputText.value;
+        const output = outputText.value;
+
+        document.getElementById("inputCharacters").textContent =
+          countCharacters(input) + " characters";
+
+        document.getElementById("inputBytes").textContent =
+          encoder.encode(input).length + " UTF-8 bytes";
+
+        document.getElementById("outputCharacters").textContent =
+          countCharacters(output) + " characters";
+
+        document.getElementById("outputBytes").textContent =
+          encoder.encode(output).length + " UTF-8 bytes";
+      }
+
+      function showStatus(message, success) {
+        status.textContent = message;
+        status.style.color = success ? "#16834a" : "#c0392b";
+      }
+
+      function encodeText() {
+        const input = inputText.value;
+
+        if (input.length === 0) {
+          showStatus("Please enter some text to encode.", false);
           return;
         }
 
         try {
-          var bytes = new TextEncoder().encode(input);
-          var binary = "";
+          const bytes = encoder.encode(input);
+          let binary = "";
 
-          for (var i = 0; i < bytes.length; i++) {
+          for (let i = 0; i < bytes.length; i++) {
             binary += String.fromCharCode(bytes[i]);
           }
 
-          output.value = btoa(binary);
-          status.innerHTML = "Text encoded successfully!";
-          status.style.color = "green";
+          outputText.value = btoa(binary);
+          updateStats();
+
+          showStatus("Text encoded successfully.", true);
         } catch (error) {
-          status.innerHTML = "Encoding failed.";
-          status.style.color = "red";
+          showStatus("Encoding failed. Please check your input.", false);
         }
       }
 
       function decodeText() {
-        var input = document.getElementById("inputText").value.trim();
-        var output = document.getElementById("outputText");
-        var status = document.getElementById("status");
+        const input = inputText.value.trim();
 
-        if (input === "") {
-          status.innerHTML = "Please enter Base64 text.";
-          status.style.color = "red";
+        if (input.length === 0) {
+          showStatus("Please enter Base64 data to decode.", false);
           return;
         }
 
         try {
-          var binary = atob(input);
-          var bytes = new Uint8Array(binary.length);
+          const compact = input.replace(/\s+/gu, "");
 
-          for (var i = 0; i < binary.length; i++) {
+          // Check Base64 characters and padding before decoding.
+          if (
+            !/^[A-Za-z0-9+/]*={0,2}$/u.test(compact) ||
+            compact.length % 4 === 1 ||
+            (compact.includes("=") && compact.length % 4 !== 0)
+          ) {
+            throw new Error("Invalid Base64 format");
+          }
+
+          const padded = compact + "=".repeat((4 - (compact.length % 4)) % 4);
+          const binary = atob(padded);
+
+          const bytes = new Uint8Array(binary.length);
+
+          for (let i = 0; i < binary.length; i++) {
             bytes[i] = binary.charCodeAt(i);
           }
 
-          output.value = new TextDecoder("utf-8", { fatal: true }).decode(
-            bytes,
-          );
-          status.innerHTML = "Base64 decoded successfully!";
-          status.style.color = "green";
+          const decoded = new TextDecoder("utf-8", {
+            fatal: true,
+          }).decode(bytes);
+
+          outputText.value = decoded;
+          updateStats();
+
+          showStatus("Base64 decoded successfully.", true);
         } catch (error) {
-          status.innerHTML = "Invalid Base64 or unsupported text encoding.";
-          status.style.color = "red";
+          outputText.value = "";
+          updateStats();
+
+          showStatus(
+            "Invalid Base64 data or the decoded content is not valid UTF-8 text.",
+            false,
+          );
         }
       }
 
-      function copyResult() {
-        var output = document.getElementById("outputText");
-        var status = document.getElementById("status");
-
-        if (output.value === "") {
-          status.innerHTML = "Nothing to copy.";
-          status.style.color = "red";
+      async function copyResult() {
+        if (outputText.value.length === 0) {
+          showStatus(
+            "There is no result to copy. Encode or decode text first.",
+            false,
+          );
           return;
         }
 
-        output.select();
-        document.execCommand("copy");
+        try {
+          await navigator.clipboard.writeText(outputText.value);
+          showStatus("Result copied successfully.", true);
+        } catch (error) {
+          outputText.focus();
+          outputText.select();
 
-        status.innerHTML = "Result copied!";
-        status.style.color = "green";
+          const copied = document.execCommand("copy");
+
+          showStatus(
+            copied
+              ? "Result copied successfully."
+              : "Copy was unavailable. Please select and copy the result manually.",
+            copied,
+          );
+        }
+      }
+
+      function downloadResult() {
+        if (outputText.value.length === 0) {
+          showStatus("There is no result to download.", false);
+          return;
+        }
+
+        const blob = new Blob([outputText.value], {
+          type: "text/plain;charset=utf-8",
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "base64-result.txt";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showStatus("Your result download has started.", true);
       }
 
       function clearText() {
-        document.getElementById("inputText").value = "";
-        document.getElementById("outputText").value = "";
-        document.getElementById("status").innerHTML = "";
+        inputText.value = "";
+        outputText.value = "";
+
+        updateStats();
+        showStatus("", true);
+
+        inputText.focus();
       }
+
+      document
+        .getElementById("encodeButton")
+        .addEventListener("click", encodeText);
+
+      document
+        .getElementById("decodeButton")
+        .addEventListener("click", decodeText);
+
+      document
+        .getElementById("copyButton")
+        .addEventListener("click", copyResult);
+
+      document
+        .getElementById("downloadButton")
+        .addEventListener("click", downloadResult);
+
+      document
+        .getElementById("clearButton")
+        .addEventListener("click", clearText);
+
+      inputText.addEventListener("input", updateStats);
+
+      updateStats();
     </script>
   </body>
 </html>
-```
