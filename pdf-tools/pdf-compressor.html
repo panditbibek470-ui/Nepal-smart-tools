@@ -1,61 +1,274 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+      PDF Compressor - Reduce PDF File Size Online | Nepal Smart Tools
+    </title>
     <meta
       name="description"
-      content="Optimize PDF files online for free using Nepal Smart Tools."
+      content="Optimize PDF files online with Nepal Smart Tools. Re-save PDF documents, compare file sizes, and download optimized PDF files for free."
     />
-    <title>PDF Compressor - Nepal Smart Tools</title>
+    <meta
+      name="keywords"
+      content="PDF compressor, PDF optimizer, optimize PDF online, reduce PDF size, free PDF tools"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/pdf-tools/pdf-compressor.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
       .pdf-tool {
-        max-width: 650px;
-        margin: 35px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
 
-      .pdf-tool input,
+      .tool-intro {
+        color: #526174;
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+
+      .upload-area {
+        padding: 24px 18px;
+        margin: 20px 0;
+        text-align: center;
+        border: 2px dashed #b8c9e0;
+        border-radius: 10px;
+        background: #f8faff;
+      }
+
+      .upload-area p {
+        margin: 8px 0;
+        color: #526174;
+      }
+
+      .upload-area input {
+        display: block;
+        width: 100%;
+        max-width: 400px;
+        margin: 15px auto 0;
+      }
+
+      .pdf-tool label {
+        display: block;
+        margin: 18px 0 8px;
+        font-weight: 600;
+        color: #26364a;
+      }
+
       .pdf-tool select {
         width: 100%;
-        padding: 12px;
-        margin: 10px 0 20px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
+        box-sizing: border-box;
+        padding: 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        background: #fff;
+        font-size: 15px;
       }
 
-      .pdf-tool button,
+      .pdf-tool select:focus,
+      .pdf-tool input:focus {
+        outline: 2px solid rgba(7, 89, 199, 0.15);
+        border-color: #0759c7;
+      }
+
+      .file-info {
+        padding: 15px;
+        margin: 16px 0;
+        border-radius: 8px;
+        background: #f1f5f9;
+        color: #334155;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .tool-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .tool-actions button,
       .download-link {
         display: inline-block;
-        padding: 12px 20px;
-        background: #1769e0;
-        color: white;
+        padding: 12px 19px;
         border: none;
-        border-radius: 6px;
-        cursor: pointer;
+        border-radius: 7px;
+        background: #0759c7;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
         text-decoration: none;
-        margin-top: 12px;
+        cursor: pointer;
       }
 
-      #status {
-        margin-top: 20px;
-        line-height: 1.8;
+      .tool-actions button:hover,
+      .download-link:hover {
+        background: #06449a;
+      }
+
+      .tool-actions button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .tool-actions .secondary-button {
+        background: #e8eef7;
+        color: #26364a;
+      }
+
+      .tool-actions .secondary-button:hover {
+        background: #d8e2f0;
+      }
+
+      .result-box {
+        margin-top: 22px;
+        padding: 20px;
+        border: 1px solid #d6e5fa;
+        border-radius: 10px;
+        background: #eef5ff;
+        overflow-wrap: anywhere;
+      }
+
+      .result-box h3 {
+        margin-top: 0;
+        color: #17365f;
+      }
+
+      .result-box p {
+        line-height: 1.7;
+        color: #334155;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+
+      .result-item {
+        padding: 14px;
+        background: #fff;
+        border: 1px solid #dce7f5;
+        border-radius: 8px;
+      }
+
+      .result-item span {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+
+      .result-item strong {
+        color: #17365f;
+        font-size: 18px;
+        overflow-wrap: anywhere;
+      }
+
+      .status-message {
+        min-height: 22px;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
       }
 
       .note {
-        background: #f1f5ff;
-        padding: 12px;
+        padding: 15px;
+        margin-top: 20px;
+        border-left: 4px solid #0759c7;
         border-radius: 6px;
+        background: #f1f5ff;
+        color: #42536a;
         font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .content-section {
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 0 5px;
+      }
+
+      .content-section h2 {
+        margin-top: 28px;
+        color: #17365f;
+        font-size: 22px;
+      }
+
+      .content-section h3 {
+        margin-top: 20px;
+        color: #26364a;
+        font-size: 17px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #526174;
+        line-height: 1.8;
+      }
+
+      .content-section ul,
+      .content-section ol {
+        padding-left: 22px;
+      }
+
+      .example-box {
+        padding: 15px 18px;
+        margin: 15px 0;
+        border-left: 4px solid #0759c7;
+        border-radius: 6px;
+        background: #f8faff;
+        color: #334155;
+        line-height: 1.8;
+      }
+
+      .faq-item {
+        padding: 16px 0;
+        border-bottom: 1px solid #e5eaf2;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 8px;
+      }
+
+      .faq-item p {
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .pdf-tool {
+          padding: 18px;
+          margin: 18px auto;
+        }
+
+        .tool-actions button,
+        .download-link {
+          width: 100%;
+          text-align: center;
+          box-sizing: border-box;
+        }
+
+        .result-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
+
   <body>
     <header class="header">
       <div class="container navbar">
@@ -70,33 +283,245 @@
     <main class="container">
       <section class="hero">
         <h1>🗜️ PDF Compressor</h1>
-        <p>Optimize your PDF files and download the result.</p>
+        <p>
+          Optimize and re-save PDF documents online. Compare the original and
+          optimized file sizes before downloading.
+        </p>
       </section>
 
       <section class="pdf-tool">
         <h2>Optimize Your PDF</h2>
 
-        <label for="pdfFile">Choose PDF File:</label>
-        <input type="file" id="pdfFile" accept=".pdf,application/pdf" />
+        <p class="tool-intro">
+          Select a PDF document and choose an optimization mode. Your file is
+          processed locally in your browser.
+        </p>
 
-        <p id="fileInfo">No PDF selected.</p>
+        <div class="upload-area">
+          <p><strong>Select a PDF document</strong></p>
+          <p>Supported format: PDF</p>
+          <p>Maximum file size: 30 MB</p>
+          <input type="file" id="pdfFile" accept=".pdf,application/pdf" />
+        </div>
 
-        <label for="quality">Optimization Level:</label>
+        <div class="file-info" id="fileInfo" aria-live="polite">
+          No PDF selected.
+        </div>
+
+        <label for="quality">Optimization mode</label>
         <select id="quality">
-          <option value="low">Basic optimization</option>
-          <option value="medium" selected>Balanced optimization</option>
-          <option value="high">Maximum cleanup</option>
+          <option value="compatibility">Compatibility mode</option>
+          <option value="compact" selected>Compact structure</option>
         </select>
 
-        <button id="compressButton">Optimize PDF</button>
-
-        <div id="status"></div>
-
-        <p class="note">
-          Note: This tool cleans and re-saves PDF documents. It cannot guarantee
-          a smaller file size, especially for image-heavy PDFs. It does not
-          currently recompress embedded images.
+        <p class="tool-intro">
+          Compact structure uses PDF object streams where supported.
+          Compatibility mode avoids object streams and may work better with some
+          older PDF readers.
         </p>
+
+        <div class="tool-actions">
+          <button type="button" id="compressButton">Optimize PDF</button>
+          <button type="button" class="secondary-button" id="clearButton">
+            Clear
+          </button>
+        </div>
+
+        <div class="result-box" id="resultBox" aria-live="polite">
+          <h3>Optimization Results</h3>
+          <p>
+            Your file information and optimization results will appear here.
+          </p>
+        </div>
+
+        <p
+          class="status-message"
+          id="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="note">
+          <strong>Important:</strong> This tool re-saves PDF documents and can
+          optimize their internal structure. It does not currently recompress
+          embedded images or guarantee a smaller output file. Image-heavy PDFs
+          may show little or no reduction. Always compare the resulting file
+          size before using the optimized version.
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>About the PDF Compressor</h2>
+
+        <p>
+          PDF files are commonly used for documents, reports, assignments,
+          forms, invoices, and other digital records. Some PDF files contain
+          unnecessary structural overhead that can sometimes be reduced when the
+          document is re-saved.
+        </p>
+
+        <p>
+          Nepal Smart Tools provides a browser-based PDF optimizer that re-saves
+          PDF documents using a PDF processing library. It also displays the
+          original and resulting file sizes so you can compare the outcome.
+        </p>
+
+        <h2>How to optimize a PDF file</h2>
+
+        <ol>
+          <li>Click the file selection area.</li>
+          <li>Choose a PDF file from your device.</li>
+          <li>Check the selected file name and size.</li>
+          <li>Select Compatibility mode or Compact structure.</li>
+          <li>Click Optimize PDF and wait for processing to finish.</li>
+          <li>Compare the original and optimized file sizes.</li>
+          <li>Download the resulting PDF if you want to keep it.</li>
+        </ol>
+
+        <h2>Understanding the optimization modes</h2>
+
+        <h3>Compatibility mode</h3>
+        <p>
+          This mode saves the PDF without using object streams. It can be useful
+          when working with older PDF readers or software that has limited
+          support for newer PDF structures.
+        </p>
+
+        <h3>Compact structure</h3>
+        <p>
+          This mode uses PDF object streams to store document objects more
+          compactly where supported. It may reduce structural overhead, but the
+          result depends on the original PDF.
+        </p>
+
+        <h2>What affects PDF file size?</h2>
+
+        <ul>
+          <li>
+            <strong>Images:</strong> High-resolution photographs can
+            significantly increase PDF file size.
+          </li>
+          <li>
+            <strong>Fonts:</strong> Embedded fonts add data to a document.
+          </li>
+          <li>
+            <strong>Graphics:</strong> Complex diagrams and vector illustrations
+            can increase file size.
+          </li>
+          <li>
+            <strong>Document structure:</strong> Internal objects and metadata
+            can contribute to the total size.
+          </li>
+          <li>
+            <strong>Scanned pages:</strong> Scanned documents often contain
+            large images rather than searchable text.
+          </li>
+        </ul>
+
+        <h2>Example of file-size comparison</h2>
+
+        <div class="example-box">
+          <strong>Illustrative example:</strong>
+          <br />
+          Original PDF: 2.00 MB
+          <br />
+          Optimized PDF: 1.80 MB
+          <br />
+          Size reduction: 10%
+          <br />
+          <br />
+          These numbers are examples only. Actual results depend on the PDF
+          document and its contents.
+        </div>
+
+        <h2>Privacy and file processing</h2>
+
+        <p>
+          The PDF processing operation runs in your browser using JavaScript.
+          This page does not intentionally upload your selected PDF to a Nepal
+          Smart Tools server. The PDF library itself is loaded from a
+          third-party content delivery network.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>1. Is this PDF compressor free?</h3>
+          <p>
+            Yes. You can use this tool without paying or creating an account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. Does it always reduce PDF file size?</h3>
+          <p>
+            No. The tool re-saves the PDF and may reduce structural overhead,
+            but it cannot guarantee a smaller file.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Does it compress images inside PDFs?</h3>
+          <p>
+            No. The current version does not recompress embedded images.
+            Image-heavy documents may not become smaller.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. What is the maximum supported file size?</h3>
+          <p>The tool accepts PDF files up to 30 MB.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Is my PDF uploaded to a server?</h3>
+          <p>
+            The PDF processing happens locally in your browser. The page does
+            not intentionally upload your document to a Nepal Smart Tools
+            server.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. What is the difference between the two modes?</h3>
+          <p>
+            Compatibility mode avoids object streams, while Compact structure
+            uses object streams where supported.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. Can I optimize scanned PDF documents?</h3>
+          <p>
+            You can re-save supported scanned PDFs, but this tool does not
+            reduce the resolution or recompress their images.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>8. Why did my optimized PDF become larger?</h3>
+          <p>
+            Re-saving a PDF can add structural overhead or change how objects
+            are stored. Some documents may therefore become larger instead of
+            smaller.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>9. Can I use this tool on my mobile phone?</h3>
+          <p>
+            Yes. The page is designed to work on modern mobile browsers as well
+            as desktop browsers.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>10. Why can't I optimize my PDF?</h3>
+          <p>
+            The file may be damaged, encrypted, unsupported, too large, or the
+            PDF processing library may not have loaded.
+          </p>
+        </div>
       </section>
     </main>
 
@@ -113,82 +538,159 @@
       const fileInfo = document.getElementById("fileInfo");
       const quality = document.getElementById("quality");
       const compressButton = document.getElementById("compressButton");
+      const clearButton = document.getElementById("clearButton");
       const status = document.getElementById("status");
+      const resultBox = document.getElementById("resultBox");
+
+      const MAX_FILE_SIZE = 30 * 1024 * 1024;
 
       let selectedFile = null;
       let downloadUrl = null;
 
       function formatSize(bytes) {
-        return (bytes / 1024).toFixed(2) + " KB";
+        if (bytes < 1024) {
+          return bytes + " bytes";
+        }
+
+        if (bytes < 1024 * 1024) {
+          return (bytes / 1024).toFixed(2) + " KB";
+        }
+
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
       }
 
-      pdfFile.addEventListener("change", () => {
-        selectedFile = pdfFile.files[0];
+      function showStatus(message, type) {
+        status.textContent = message;
+        status.style.color = type === "success" ? "#15803d" : "#dc2626";
+      }
 
-        status.innerHTML = "";
-
+      function releaseDownloadUrl() {
         if (downloadUrl) {
           URL.revokeObjectURL(downloadUrl);
           downloadUrl = null;
         }
+      }
+
+      function clearResult() {
+        resultBox.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Optimization Results";
+
+        const message = document.createElement("p");
+        message.textContent =
+          "Your file information and optimization results will appear here.";
+
+        resultBox.append(heading, message);
+      }
+
+      function addResultItem(container, label, value) {
+        const item = document.createElement("div");
+        item.className = "result-item";
+
+        const labelElement = document.createElement("span");
+        labelElement.textContent = label;
+
+        const valueElement = document.createElement("strong");
+        valueElement.textContent = value;
+
+        item.append(labelElement, valueElement);
+        container.appendChild(item);
+      }
+
+      function showInitialFileInfo(file) {
+        fileInfo.textContent =
+          "File: " + file.name + " | Size: " + formatSize(file.size);
+      }
+
+      function validateFile(file) {
+        if (!file) {
+          throw new Error("Please select a PDF file first.");
+        }
+
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+          throw new Error("Please select a file with a .pdf extension.");
+        }
+
+        if (file.size === 0) {
+          throw new Error("The selected PDF file is empty.");
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+          throw new Error("File size must not exceed 30 MB.");
+        }
+      }
+
+      pdfFile.addEventListener("change", () => {
+        selectedFile = pdfFile.files[0] || null;
+
+        releaseDownloadUrl();
+        clearResult();
+        status.textContent = "";
 
         if (!selectedFile) {
           fileInfo.textContent = "No PDF selected.";
           return;
         }
 
-        if (
-          selectedFile.type !== "application/pdf" &&
-          !selectedFile.name.toLowerCase().endsWith(".pdf")
-        ) {
-          alert("Please select a PDF file.");
-          pdfFile.value = "";
+        try {
+          validateFile(selectedFile);
+          showInitialFileInfo(selectedFile);
+          showStatus("PDF selected successfully.", "success");
+        } catch (error) {
           selectedFile = null;
+          pdfFile.value = "";
           fileInfo.textContent = "No PDF selected.";
-          return;
+          showStatus(error.message, "error");
         }
-
-        fileInfo.textContent =
-          "File: " +
-          selectedFile.name +
-          " | Size: " +
-          formatSize(selectedFile.size);
       });
 
       compressButton.addEventListener("click", async () => {
-        if (!selectedFile) {
-          alert("Please select a PDF file first.");
-          return;
-        }
-
-        if (!window.PDFLib) {
-          status.textContent =
-            "PDF library could not load. Check your internet connection and reload.";
-          return;
-        }
-
-        compressButton.disabled = true;
-        status.textContent = "Optimizing PDF. Please wait...";
-
         try {
+          validateFile(selectedFile);
+
+          if (!window.PDFLib) {
+            throw new Error(
+              "The PDF library could not load. Check your internet connection and reload the page.",
+            );
+          }
+
+          compressButton.disabled = true;
+          clearButton.disabled = true;
+          pdfFile.disabled = true;
+          quality.disabled = true;
+
+          showStatus(
+            "Reading and optimizing your PDF. Please wait...",
+            "success",
+          );
+
           const bytes = await selectedFile.arrayBuffer();
+
+          // Check that the selected file has a PDF header.
+          const header = new TextDecoder().decode(
+            new Uint8Array(bytes, 0, Math.min(bytes.byteLength, 5)),
+          );
+
+          if (!header.startsWith("%PDF-")) {
+            throw new Error(
+              "The selected file does not appear to be a valid PDF.",
+            );
+          }
 
           const pdf = await PDFLib.PDFDocument.load(bytes, {
             updateMetadata: false,
           });
 
-          const level = quality.value;
+          const originalSize = selectedFile.size;
+          const pageCount = pdf.getPageCount();
+          const mode = quality.value;
 
           let outputBytes;
 
-          if (level === "low") {
+          if (mode === "compatibility") {
             outputBytes = await pdf.save({
               useObjectStreams: false,
-              addDefaultPage: false,
-            });
-          } else if (level === "medium") {
-            outputBytes = await pdf.save({
-              useObjectStreams: true,
               addDefaultPage: false,
             });
           } else {
@@ -199,15 +701,57 @@
             });
           }
 
-          const blob = new Blob([outputBytes], { type: "application/pdf" });
+          const blob = new Blob([outputBytes], {
+            type: "application/pdf",
+          });
 
-          if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+          releaseDownloadUrl();
           downloadUrl = URL.createObjectURL(blob);
 
-          const originalSize = selectedFile.size;
           const newSize = blob.size;
           const difference = originalSize - newSize;
-          const percentage = (difference / originalSize) * 100;
+          const percentage =
+            originalSize > 0 ? (Math.abs(difference) / originalSize) * 100 : 0;
+
+          const heading = document.createElement("h3");
+          heading.textContent = "PDF Optimization Complete";
+
+          const description = document.createElement("p");
+          description.textContent =
+            "Your PDF has been re-saved successfully. Review the comparison below.";
+
+          const grid = document.createElement("div");
+          grid.className = "result-grid";
+
+          addResultItem(grid, "Original file size", formatSize(originalSize));
+          addResultItem(grid, "Optimized file size", formatSize(newSize));
+          addResultItem(grid, "PDF pages", String(pageCount));
+          addResultItem(
+            grid,
+            "Optimization mode",
+            mode === "compact" ? "Compact structure" : "Compatibility mode",
+          );
+
+          const comparison = document.createElement("p");
+
+          if (difference > 0) {
+            comparison.textContent =
+              "File size reduced by " +
+              percentage.toFixed(2) +
+              "% (" +
+              formatSize(difference) +
+              ").";
+          } else if (difference < 0) {
+            comparison.textContent =
+              "The optimized file is " +
+              percentage.toFixed(2) +
+              "% larger (" +
+              formatSize(Math.abs(difference)) +
+              " more).";
+          } else {
+            comparison.textContent =
+              "The optimized file has the same size as the original.";
+          }
 
           const link = document.createElement("a");
           link.href = downloadUrl;
@@ -215,31 +759,40 @@
           link.className = "download-link";
           link.textContent = "Download Optimized PDF";
 
-          status.innerHTML = `
-                <h3>PDF Optimization Complete!</h3>
-                <p>Original size: ${formatSize(originalSize)}</p>
-                <p>New size: ${formatSize(newSize)}</p>
-                <p>
-                    ${
-                      difference >= 0
-                        ? "Size reduced by " + percentage.toFixed(2) + "%"
-                        : "Output is " +
-                          Math.abs(percentage).toFixed(2) +
-                          "% larger"
-                    }
-                </p>
-            `;
+          resultBox.replaceChildren(
+            heading,
+            description,
+            grid,
+            comparison,
+            link,
+          );
 
-          status.appendChild(link);
+          showStatus("PDF processing completed successfully.", "success");
         } catch (error) {
           console.error(error);
-          status.textContent =
-            "Could not optimize this PDF. It may be damaged, encrypted or unsupported.";
+          showStatus(error.message || "Could not process this PDF.", "error");
         } finally {
           compressButton.disabled = false;
+          clearButton.disabled = false;
+          pdfFile.disabled = false;
+          quality.disabled = false;
         }
       });
+
+      clearButton.addEventListener("click", () => {
+        selectedFile = null;
+        pdfFile.value = "";
+        quality.value = "compact";
+
+        releaseDownloadUrl();
+
+        fileInfo.textContent = "No PDF selected.";
+        status.textContent = "";
+
+        clearResult();
+      });
+
+      window.addEventListener("pagehide", releaseDownloadUrl);
     </script>
   </body>
 </html>
-```
