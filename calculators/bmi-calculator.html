@@ -1,258 +1,893 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>BMI Calculator - Nepal Smart Tools</title>
+    <title>BMI Calculator for Adults - Nepal Smart Tools</title>
+
     <meta
       name="description"
-      content="Calculate your Body Mass Index (BMI) for free."
+      content="Calculate your adult Body Mass Index (BMI) using height and weight. Learn the BMI formula, adult BMI categories, healthy weight range and how to interpret your result."
     />
 
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/calculators/bmi-calculator.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
+      .bmi-page {
+        max-width: 850px;
+        margin: 45px auto;
+        padding: 0 15px;
+      }
+
       .bmi-container {
-        max-width: 650px;
-        margin: 60px auto;
-        padding: 30px;
-        background: white;
-        border-radius: 15px;
-        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+        background: #fff;
+        padding: 32px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
       }
 
       .bmi-container h1 {
         text-align: center;
-        color: #155eef;
-        margin-bottom: 12px;
+        color: #172554;
+        font-size: 30px;
+        margin-bottom: 10px;
       }
 
-      .bmi-container p {
+      .bmi-intro {
         text-align: center;
         color: #64748b;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
+      }
+
+      .adult-notice {
+        padding: 13px 15px;
+        background: #eff6ff;
+        border-left: 4px solid #2563eb;
+        border-radius: 5px;
+        color: #1e40af;
+        font-size: 14px;
+        margin-bottom: 25px;
       }
 
       .bmi-container label {
         display: block;
-        font-weight: bold;
-        margin: 18px 0 8px;
+        color: #334155;
+        font-weight: 600;
+        margin: 17px 0 7px;
       }
 
       .bmi-container input,
       .bmi-container select {
         width: 100%;
-        padding: 13px;
+        padding: 12px 14px;
         border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        font-size: 16px;
+        border-radius: 7px;
+        font-size: 15px;
+        color: #1e293b;
+        background: #fff;
+      }
+
+      .bmi-container input:focus,
+      .bmi-container select:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+
+      .input-help {
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+
+      .height-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
       }
 
       .calculate-btn {
         width: 100%;
-        padding: 15px;
+        padding: 14px;
         margin-top: 25px;
-        background: #155eef;
+        background: #2563eb;
         color: white;
         border: none;
-        border-radius: 8px;
+        border-radius: 7px;
         font-size: 16px;
-        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.2s ease;
+      }
+
+      .calculate-btn:hover {
+        background: #1d4ed8;
+      }
+
+      #error {
+        display: none;
+        margin-top: 18px;
+        padding: 12px;
+        background: #fef2f2;
+        color: #b91c1c;
+        border-radius: 7px;
+        font-size: 14px;
       }
 
       #result {
         display: none;
         margin-top: 25px;
-        padding: 22px;
+        padding: 24px;
         background: #eff6ff;
+        border: 1px solid #dbeafe;
         border-radius: 10px;
         text-align: center;
       }
 
       .bmi-number {
-        font-size: 35px;
-        font-weight: bold;
-        color: #155eef;
+        color: #1d4ed8;
+        font-size: 42px;
+        font-weight: 700;
+        margin: 8px 0;
       }
 
       #category {
         font-size: 20px;
-        font-weight: bold;
+        font-weight: 700;
+        color: #172554;
+        margin-bottom: 12px;
+      }
+
+      #guidance,
+      #healthyRange {
+        color: #475569;
+        font-size: 14px;
         margin-top: 10px;
       }
 
-      #error {
-        display: none;
-        color: #dc2626;
+      .result-disclaimer {
+        font-size: 12px;
+        color: #64748b;
         margin-top: 15px;
-        text-align: center;
       }
 
-      .back-link {
+      .bmi-back {
         display: inline-block;
-        margin-top: 25px;
-        color: #155eef;
+        margin-top: 22px;
+        color: #2563eb;
         text-decoration: none;
+        font-weight: 600;
+      }
+
+      .bmi-back:hover {
+        text-decoration: underline;
+      }
+
+      /* Educational content */
+
+      .bmi-information {
+        margin-top: 35px;
+      }
+
+      .bmi-information section {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 22px;
+      }
+
+      .bmi-information h2 {
+        color: #172554;
+        font-size: 23px;
+        margin-bottom: 14px;
+      }
+
+      .bmi-information h3 {
+        color: #1e40af;
+        font-size: 17px;
+        margin: 18px 0 8px;
+      }
+
+      .bmi-information p {
+        color: #475569;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 12px;
+      }
+
+      .bmi-information ul,
+      .bmi-information ol {
+        padding-left: 23px;
+        color: #475569;
+        margin: 12px 0;
+      }
+
+      .bmi-information li {
+        margin-bottom: 9px;
+        line-height: 1.7;
+      }
+
+      .bmi-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 14px;
+      }
+
+      .bmi-table th,
+      .bmi-table td {
+        padding: 12px;
+        text-align: left;
+        border: 1px solid #e2e8f0;
+      }
+
+      .bmi-table th {
+        background: #eff6ff;
+        color: #172554;
+      }
+
+      .bmi-table tr:nth-child(even) {
+        background: #f8fafc;
+      }
+
+      .formula-box {
+        padding: 16px;
+        background: #eff6ff;
+        border-radius: 8px;
+        text-align: center;
+        color: #1e40af;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 15px 0;
+      }
+
+      .example-box {
+        padding: 16px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+      }
+
+      .medical-note {
+        background: #fffbeb;
+        border-left: 4px solid #d97706;
+        padding: 15px;
+        border-radius: 5px;
+        color: #78350f;
+        font-size: 14px;
+      }
+
+      .bmi-information details {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .bmi-information details:last-child {
+        border-bottom: none;
+      }
+
+      .bmi-information summary {
+        cursor: pointer;
+        color: #1e40af;
+        font-weight: 600;
+      }
+
+      .bmi-information details p {
+        margin: 12px 0 0;
+      }
+
+      .bmi-sources a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .bmi-sources a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .bmi-page {
+          margin: 25px auto;
+          padding: 0 12px;
+        }
+
+        .bmi-container {
+          padding: 22px 17px;
+        }
+
+        .bmi-container h1 {
+          font-size: 25px;
+        }
+
+        .bmi-information section {
+          padding: 19px 15px;
+        }
+
+        .bmi-information h2 {
+          font-size: 21px;
+        }
+
+        .height-fields {
+          gap: 10px;
+        }
+
+        .bmi-table {
+          font-size: 12px;
+        }
+
+        .bmi-table th,
+        .bmi-table td {
+          padding: 9px 7px;
+        }
       }
     </style>
   </head>
 
   <body>
+    <!-- Header -->
     <header class="header">
       <div class="container navbar">
-        <a href="../index.html" class="logo">🇳🇵 Nepal Smart Tools</a>
+        <a href="../index.html" class="logo"> 🇳🇵 Nepal Smart Tools </a>
+
         <nav>
           <a href="../index.html">Home</a>
           <a href="index.html">Calculators</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
         </nav>
       </div>
     </header>
 
-    <main class="container">
+    <main class="bmi-page">
+      <!-- BMI Calculator -->
       <div class="bmi-container">
-        <h1>⚖️ BMI Calculator</h1>
-        <p>Calculate your Body Mass Index.</p>
+        <h1>⚖️ Adult BMI Calculator</h1>
 
-        <label for="heightUnit">Height Unit</label>
-        <select id="heightUnit" onchange="changeHeightUnit()">
-          <option value="cm">Centimeters (cm)</option>
-          <option value="ft">Feet and Inches</option>
-        </select>
+        <p class="bmi-intro">
+          Calculate your Body Mass Index using your height and weight.
+        </p>
 
-        <div id="cmInput">
-          <label for="heightCm">Height (cm)</label>
-          <input type="number" id="heightCm" placeholder="Example: 165" />
+        <div class="adult-notice">
+          This calculator uses standard BMI categories for adults aged 20 years
+          and older. Children and teenagers require a different age- and
+          sex-specific BMI assessment.
         </div>
 
-        <div id="ftInput" style="display: none">
-          <label for="feet">Feet</label>
-          <input type="number" id="feet" placeholder="Example: 5" />
+        <form id="bmiForm" novalidate>
+          <label for="heightUnit">Select Height Unit</label>
 
-          <label for="inches">Inches</label>
-          <input type="number" id="inches" placeholder="Example: 5" />
-        </div>
+          <select id="heightUnit">
+            <option value="cm">Centimeters (cm)</option>
+            <option value="ft">Feet and Inches</option>
+          </select>
 
-        <label for="weight">Weight (kg)</label>
-        <input type="number" id="weight" placeholder="Example: 65" />
+          <!-- Centimeter Input -->
+          <div id="cmInput">
+            <label for="heightCm">Height (cm)</label>
 
-        <button class="calculate-btn" onclick="calculateBMI()">
-          Calculate BMI
-        </button>
+            <input
+              type="number"
+              id="heightCm"
+              placeholder="Example: 165"
+              min="1"
+              max="300"
+              step="any"
+            />
+          </div>
 
-        <div id="error"></div>
+          <!-- Feet and Inches Input -->
+          <div id="ftInput" style="display: none">
+            <div class="height-fields">
+              <div>
+                <label for="feet">Feet</label>
 
-        <div id="result" aria-live="polite">
-          <h2>Your BMI</h2>
+                <input
+                  type="number"
+                  id="feet"
+                  placeholder="Example: 5"
+                  min="0"
+                  step="1"
+                />
+              </div>
+
+              <div>
+                <label for="inches">Inches</label>
+
+                <input
+                  type="number"
+                  id="inches"
+                  placeholder="Example: 5"
+                  min="0"
+                  max="11.99"
+                  step="any"
+                />
+              </div>
+            </div>
+
+            <p class="input-help">
+              Enter your height in feet and additional inches.
+            </p>
+          </div>
+
+          <label for="weight">Weight (kg)</label>
+
+          <input
+            type="number"
+            id="weight"
+            placeholder="Example: 65"
+            min="1"
+            max="500"
+            step="any"
+          />
+
+          <button type="submit" class="calculate-btn">Calculate BMI</button>
+        </form>
+
+        <div id="error" role="alert"></div>
+
+        <!-- Result -->
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <h2>Your BMI Result</h2>
+
           <div class="bmi-number" id="bmiValue"></div>
+
           <div id="category"></div>
+
           <p id="guidance"></p>
+
           <p id="healthyRange"></p>
+
+          <p class="result-disclaimer">
+            BMI is a screening measure, not a medical diagnosis.
+          </p>
         </div>
 
-        <a href="../index.html" class="back-link">← Back to Home</a>
+        <a href="index.html" class="bmi-back"> ← Back to Calculators </a>
       </div>
+
+      <!-- Educational Content -->
+      <article class="bmi-information">
+        <section>
+          <h2>What Is Body Mass Index (BMI)?</h2>
+
+          <p>
+            Body Mass Index, commonly known as BMI, is a numerical measure
+            calculated using a person's weight and height. It is commonly used
+            as a screening tool to categorize weight status in adults.
+          </p>
+
+          <p>
+            BMI helps provide an initial indication of whether an adult's weight
+            is within a commonly used healthy range relative to their height.
+          </p>
+
+          <p>
+            However, BMI does not directly measure body fat and cannot
+            independently determine whether someone is healthy.
+          </p>
+        </section>
+
+        <section>
+          <h2>How Is BMI Calculated?</h2>
+
+          <p>
+            BMI is calculated by dividing body weight in kilograms by the square
+            of height in meters.
+          </p>
+
+          <div class="formula-box">BMI = Weight (kg) ÷ Height (m)²</div>
+
+          <h3>Example of BMI Calculation</h3>
+
+          <div class="example-box">
+            <p>Suppose an adult has the following measurements:</p>
+
+            <ul>
+              <li>Weight: 65 kg</li>
+              <li>Height: 1.65 meters</li>
+            </ul>
+
+            <p><strong>Step 1:</strong> Multiply height by itself.</p>
+
+            <p>1.65 × 1.65 = 2.7225</p>
+
+            <p><strong>Step 2:</strong> Divide weight by the result.</p>
+
+            <p>65 ÷ 2.7225 = 23.88</p>
+
+            <p>
+              <strong>Final BMI: 23.9</strong>
+            </p>
+
+            <p>
+              Under standard adult BMI categories, this example falls within the
+              healthy-weight range.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Adult BMI Categories</h2>
+
+          <p>
+            The following table shows the standard BMI categories for adults
+            aged 20 years and older.
+          </p>
+
+          <table class="bmi-table">
+            <thead>
+              <tr>
+                <th>BMI Range</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Below 18.5</td>
+                <td>Underweight</td>
+              </tr>
+
+              <tr>
+                <td>18.5 to less than 25</td>
+                <td>Healthy Weight</td>
+              </tr>
+
+              <tr>
+                <td>25 to less than 30</td>
+                <td>Overweight</td>
+              </tr>
+
+              <tr>
+                <td>30 or higher</td>
+                <td>Obesity</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            These categories are screening ranges. They should not be treated as
+            a complete assessment of an individual's health.
+          </p>
+        </section>
+
+        <section>
+          <h2>What Is the Healthy BMI Weight Range?</h2>
+
+          <p>
+            For adults, a BMI from 18.5 to less than 25 is commonly classified
+            as the healthy-weight range.
+          </p>
+
+          <p>
+            The corresponding weight range depends on height. A person who is
+            taller will generally have a different weight range than a shorter
+            person at the same BMI.
+          </p>
+
+          <p>
+            Use the calculator above to estimate the weight range corresponding
+            to the standard adult BMI range for your entered height.
+          </p>
+        </section>
+
+        <section>
+          <h2>Limitations of BMI</h2>
+
+          <p>
+            BMI is useful for basic screening, but it has limitations. It does
+            not directly measure body fat or show where fat is distributed
+            throughout the body.
+          </p>
+
+          <ul>
+            <li>It does not distinguish muscle mass from body fat.</li>
+
+            <li>It does not measure abdominal fat distribution.</li>
+
+            <li>It does not independently assess nutritional status.</li>
+
+            <li>
+              It should not be used alone to diagnose a medical condition.
+            </li>
+          </ul>
+
+          <div class="medical-note">
+            If you have concerns about your weight or health, discuss your
+            measurements with a qualified healthcare professional. Pregnant
+            people and growing children require different considerations when
+            interpreting BMI.
+          </div>
+        </section>
+
+        <section>
+          <h2>Frequently Asked Questions About BMI</h2>
+
+          <details>
+            <summary>1. What does BMI stand for?</summary>
+
+            <p>
+              BMI stands for Body Mass Index. It is calculated using a person's
+              weight and height.
+            </p>
+          </details>
+
+          <details>
+            <summary>2. How do I calculate BMI manually?</summary>
+
+            <p>
+              Convert your height into meters, multiply the height by itself,
+              and divide your weight in kilograms by that result.
+            </p>
+          </details>
+
+          <details>
+            <summary>3. What is considered a normal adult BMI?</summary>
+
+            <p>
+              A BMI from 18.5 to less than 25 is classified as healthy weight
+              under standard adult BMI categories.
+            </p>
+          </details>
+
+          <details>
+            <summary>4. Can BMI determine body fat percentage?</summary>
+
+            <p>
+              No. BMI uses height and weight. It does not directly measure body
+              fat percentage or distinguish muscle from fat.
+            </p>
+          </details>
+
+          <details>
+            <summary>5. Is BMI calculated differently for children?</summary>
+
+            <p>
+              Yes. Children and teenagers require BMI-for-age percentiles based
+              on age and sex rather than the standard adult BMI categories.
+            </p>
+          </details>
+
+          <details>
+            <summary>6. Is BMI a medical diagnosis?</summary>
+
+            <p>
+              No. BMI is a screening measure. A healthcare professional
+              considers additional information when assessing a person's health.
+            </p>
+          </details>
+
+          <details>
+            <summary>7. Does this calculator store my measurements?</summary>
+
+            <p>
+              This calculator performs its calculation in your browser. Its
+              JavaScript does not send your entered height or weight to a
+              server.
+            </p>
+          </details>
+        </section>
+
+        <section class="bmi-sources">
+          <h2>BMI Information and References</h2>
+
+          <p>
+            The following health information resources provide additional
+            explanations about BMI calculations, adult BMI categories and their
+            limitations.
+          </p>
+
+          <ul>
+            <li>
+              <a
+                href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CDC: Adult BMI Categories
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://www.cdc.gov/bmi/faq/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CDC: BMI Frequently Asked Questions
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CDC: Child and Teen BMI Categories
+              </a>
+            </li>
+          </ul>
+        </section>
+      </article>
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
         <h3>🇳🇵 Nepal Smart Tools</h3>
-        <p>Free online tools for everyone.</p>
-        <p>© <span id="currentYear"></span> Nepal Smart Tools</p>
+
+        <p>Your everyday online tools, all in one place.</p>
+
+        <div class="footer-links">
+          <a href="../about.html">About Us</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../privacy-policy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms</a>
+          <a href="../disclaimer.html">Disclaimer</a>
+        </div>
+
+        <p>
+          © <span id="currentYear"></span> Nepal Smart Tools. All rights
+          reserved.
+        </p>
       </div>
     </footer>
 
+    <!-- BMI Calculator JavaScript -->
     <script>
-      function changeHeightUnit() {
-        const unit = document.getElementById("heightUnit").value;
+      const heightUnit = document.getElementById("heightUnit");
+      const cmInput = document.getElementById("cmInput");
+      const ftInput = document.getElementById("ftInput");
+      const bmiForm = document.getElementById("bmiForm");
 
-        document.getElementById("cmInput").style.display =
-          unit === "cm" ? "block" : "none";
+      heightUnit.addEventListener("change", function () {
+        const unit = heightUnit.value;
 
-        document.getElementById("ftInput").style.display =
-          unit === "ft" ? "block" : "none";
+        cmInput.style.display = unit === "cm" ? "block" : "none";
+        ftInput.style.display = unit === "ft" ? "block" : "none";
 
-        document.getElementById("result").style.display = "none";
-        document.getElementById("error").style.display = "none";
-      }
+        hideResult();
+      });
+
+      bmiForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        calculateBMI();
+      });
 
       function calculateBMI() {
-        const unit = document.getElementById("heightUnit").value;
-        const weight = Number(document.getElementById("weight").value);
+        const unit = heightUnit.value;
 
-        let height;
+        const weightInput = document.getElementById("weight");
+        const weight = Number(weightInput.value);
+
+        let height = 0;
+
+        if (
+          !weightInput.value.trim() ||
+          !Number.isFinite(weight) ||
+          weight <= 0 ||
+          weight > 500
+        ) {
+          showError("Please enter a valid weight between 0 and 500 kg.");
+          return;
+        }
 
         if (unit === "cm") {
-          height = Number(document.getElementById("heightCm").value) / 100;
-        } else {
-          const feet = Number(document.getElementById("feet").value);
-          const inches = Number(document.getElementById("inches").value);
+          const heightCmInput = document.getElementById("heightCm");
 
-          if (feet < 0 || inches < 0 || inches >= 12) {
-            showError("Please enter valid feet and inches.");
+          if (!heightCmInput.value.trim()) {
+            showError("Please enter your height in centimeters.");
+            return;
+          }
+
+          const heightCm = Number(heightCmInput.value);
+
+          if (!Number.isFinite(heightCm) || heightCm <= 0) {
+            showError("Please enter a valid height.");
+            return;
+          }
+
+          height = heightCm / 100;
+        } else {
+          const feetInput = document.getElementById("feet");
+          const inchesInput = document.getElementById("inches");
+
+          if (!feetInput.value.trim()) {
+            showError("Please enter your height in feet.");
+            return;
+          }
+
+          const feet = Number(feetInput.value);
+          const inches = inchesInput.value.trim()
+            ? Number(inchesInput.value)
+            : 0;
+
+          if (
+            !Number.isInteger(feet) ||
+            feet < 0 ||
+            !Number.isFinite(inches) ||
+            inches < 0 ||
+            inches >= 12
+          ) {
+            showError(
+              "Please enter valid feet and inches. Inches must be less than 12.",
+            );
             return;
           }
 
           height = (feet * 12 + inches) * 0.0254;
         }
 
-        if (
-          !Number.isFinite(weight) ||
-          weight <= 0 ||
-          !Number.isFinite(height) ||
-          height <= 0
-        ) {
-          showError("Please enter valid height and weight.");
-          return;
-        }
-
-        if (height > 3 || height < 0.5 || weight > 500) {
-          showError("Please check your height and weight values.");
+        if (height < 0.5 || height > 3) {
+          showError(
+            "Please check your height. Enter a value between 50 cm and 300 cm.",
+          );
           return;
         }
 
         const bmi = weight / (height * height);
 
-        let category;
-        let guidance;
+        let category = "";
+        let guidance = "";
 
         if (bmi < 18.5) {
           category = "Underweight";
-          guidance = "Your BMI is below the standard adult healthy range.";
+          guidance =
+            "Your BMI is below the standard adult healthy-weight range.";
         } else if (bmi < 25) {
-          category = "Normal Weight";
-          guidance = "Your BMI is within the standard adult healthy range.";
+          category = "Healthy Weight";
+          guidance =
+            "Your BMI falls within the standard adult healthy-weight range.";
         } else if (bmi < 30) {
           category = "Overweight";
-          guidance = "Your BMI is above the standard adult healthy range.";
+          guidance =
+            "Your BMI falls within the standard adult overweight range.";
         } else {
           category = "Obesity";
           guidance =
-            "Your BMI is in the obesity range. Consider discussing it with a healthcare professional.";
+            "Your BMI falls within the standard adult obesity range. Consider discussing your result with a healthcare professional.";
         }
 
         const minWeight = 18.5 * height * height;
-        const maxWeight = 24.9 * height * height;
+        const maxWeight = 25 * height * height;
 
         document.getElementById("bmiValue").textContent = bmi.toFixed(1);
+
         document.getElementById("category").textContent = category;
+
         document.getElementById("guidance").textContent = guidance;
 
         document.getElementById("healthyRange").textContent =
-          "Standard adult BMI 18.5–24.9 corresponds to approximately " +
+          "Standard adult healthy-weight range at your height: " +
           minWeight.toFixed(1) +
-          "–" +
+          " kg to less than " +
           maxWeight.toFixed(1) +
-          " kg at your height.";
+          " kg.";
 
         document.getElementById("error").style.display = "none";
+
         document.getElementById("result").style.display = "block";
       }
 
       function showError(message) {
-        document.getElementById("error").textContent = message;
-        document.getElementById("error").style.display = "block";
+        const error = document.getElementById("error");
+
+        error.textContent = message;
+        error.style.display = "block";
+
+        document.getElementById("result").style.display = "none";
+      }
+
+      function hideResult() {
+        document.getElementById("error").style.display = "none";
         document.getElementById("result").style.display = "none";
       }
 
@@ -261,4 +896,3 @@
     </script>
   </body>
 </html>
-```
