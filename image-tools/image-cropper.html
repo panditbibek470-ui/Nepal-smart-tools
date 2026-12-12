@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,52 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Crop images online for free using Nepal Smart Tools."
+      content="Crop JPG, PNG and WebP images online. Select and resize a crop area, preview the result and download your cropped image for free."
     />
-    <title>Image Cropper - Nepal Smart Tools</title>
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/image-tools/image-cropper.html"
+    />
+    <title>Image Cropper Online - Nepal Smart Tools</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
       .cropper {
-        max-width: 750px;
-        margin: 35px auto;
+        max-width: 850px;
+        margin: 30px auto;
         padding: 25px;
-        background: white;
+        background: #fff;
         border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
       }
 
-      .cropper input,
+      .cropper h2 {
+        margin-top: 0;
+      }
+
+      .cropper label {
+        display: block;
+        margin: 18px 0 7px;
+        font-weight: 600;
+      }
+
+      .cropper input[type="file"],
       .cropper select {
         width: 100%;
         padding: 12px;
-        margin: 10px 0 20px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
+        border: 1px solid #ccd3df;
+        border-radius: 7px;
+        background: #fff;
       }
 
       .cropper button,
       .download-link {
         display: inline-block;
-        padding: 12px 20px;
+        padding: 11px 18px;
+        margin: 12px 7px 0 0;
+        border: 0;
+        border-radius: 7px;
         background: #1769e0;
-        color: white;
-        border: none;
-        border-radius: 6px;
+        color: #fff;
+        font-weight: 600;
         cursor: pointer;
         text-decoration: none;
-        margin: 8px 5px 0 0;
+      }
+
+      .cropper button:hover,
+      .download-link:hover {
+        background: #1055b8;
+      }
+
+      .cropper button.secondary {
+        background: #eef3fa;
+        color: #174a85;
+        border: 1px solid #d5e0ef;
+      }
+
+      .cropper button.secondary:hover {
+        background: #e0eafa;
       }
 
       .crop-area {
-        position: relative;
         display: none;
-        width: 100%;
-        margin: 15px auto;
+        position: relative;
+        margin: 18px auto;
         overflow: hidden;
-        background: #eee;
+        background: #f0f2f5;
         touch-action: none;
         user-select: none;
+        max-width: 100%;
       }
 
       .crop-area img {
@@ -64,10 +94,14 @@
 
       .selection {
         position: absolute;
-        border: 2px dashed #1769e0;
-        background: rgba(23, 105, 224, 0.12);
-        cursor: move;
+        left: 10%;
+        top: 10%;
+        width: 80%;
+        height: 80%;
+        border: 2px dashed #0875ed;
+        background: rgba(23, 105, 224, 0.13);
         box-sizing: border-box;
+        cursor: move;
         touch-action: none;
       }
 
@@ -77,25 +111,114 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        color: #1769e0;
+        color: #0758b7;
         font-size: 13px;
-        font-weight: bold;
+        font-weight: 700;
         white-space: nowrap;
+        pointer-events: none;
       }
 
-      #result {
-        margin-top: 20px;
-        line-height: 1.8;
+      .resize-handle {
+        position: absolute;
+        right: -5px;
+        bottom: -5px;
+        width: 15px;
+        height: 15px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: #0875ed;
+        cursor: nwse-resize;
+        touch-action: none;
+      }
+
+      .help-text {
+        color: #657184;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .crop-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        margin: 18px 0;
+      }
+
+      .stat {
+        padding: 13px;
+        border: 1px solid #e0e7f0;
+        border-radius: 8px;
+        background: #f8faff;
+      }
+
+      .stat strong {
+        display: block;
+        margin-top: 5px;
+        color: #1769e0;
+        font-size: 18px;
       }
 
       #croppedPreview {
         display: none;
         max-width: 100%;
-        max-height: 300px;
+        max-height: 350px;
         margin-top: 15px;
+        border: 1px solid #e1e5eb;
+        border-radius: 8px;
+      }
+
+      #result {
+        margin-top: 18px;
+        line-height: 1.7;
+      }
+
+      .content-section {
+        max-width: 850px;
+        margin: 25px auto;
+        padding: 24px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .content-section h2 {
+        margin-top: 0;
+      }
+
+      .content-section h3 {
+        margin-bottom: 6px;
+      }
+
+      .content-section p,
+      .content-section li {
+        line-height: 1.75;
+        color: #4d596a;
+      }
+
+      .content-section li {
+        margin-bottom: 6px;
+      }
+
+      .status {
+        min-height: 24px;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 600px) {
+        .cropper,
+        .content-section {
+          padding: 17px;
+        }
+
+        .cropper button,
+        .download-link {
+          padding: 10px 13px;
+        }
       }
     </style>
   </head>
+
   <body>
     <header class="header">
       <div class="container navbar">
@@ -110,33 +233,194 @@
     <main class="container">
       <section class="hero">
         <h1>✂️ Image Cropper</h1>
-        <p>Select an area of your image and crop it easily.</p>
+        <p>
+          Crop your images online by selecting the exact area you want to keep.
+          Preview and download the result in your preferred format.
+        </p>
       </section>
 
       <section class="cropper">
         <h2>Crop Your Image</h2>
+        <p class="help-text">
+          Select an image, drag the crop box to move it, and use the
+          bottom-right handle to resize it.
+        </p>
 
-        <label for="imageInput">Choose Image:</label>
-        <input type="file" id="imageInput" accept="image/*" />
+        <label for="imageInput">Choose an image</label>
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+        />
 
-        <p id="instructions">Upload an image to start cropping.</p>
+        <p class="help-text">
+          Supported formats: JPG, PNG, WebP, GIF and BMP. Maximum file size: 20
+          MB.
+        </p>
 
-        <div class="crop-area" id="cropArea">
-          <img id="sourceImage" alt="Image to crop" />
-          <div class="selection" id="selection"></div>
+        <div class="crop-stats" id="imageStats" hidden>
+          <div class="stat">
+            Original width
+            <strong id="originalWidth">-</strong>
+          </div>
+          <div class="stat">
+            Original height
+            <strong id="originalHeight">-</strong>
+          </div>
+          <div class="stat">
+            File size
+            <strong id="originalSize">-</strong>
+          </div>
         </div>
 
-        <label for="format">Output Format:</label>
-        <select id="format">
-          <option value="image/jpeg">JPG</option>
-          <option value="image/png">PNG</option>
-          <option value="image/webp">WebP</option>
-        </select>
+        <p id="instructions" class="help-text">
+          Upload an image to begin cropping.
+        </p>
 
-        <button id="cropButton">Crop Image</button>
+        <div class="crop-area" id="cropArea">
+          <img id="sourceImage" alt="Uploaded image for cropping" />
+          <div class="selection" id="selection">
+            <div class="resize-handle" id="resizeHandle"></div>
+          </div>
+        </div>
+
+        <div id="cropControls" hidden>
+          <button type="button" class="secondary" id="resetButton">
+            Reset Selection
+          </button>
+
+          <label for="format">Output format</label>
+          <select id="format">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+
+          <button type="button" id="cropButton">Crop Image</button>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
 
         <div id="result"></div>
-        <img id="croppedPreview" alt="Cropped image preview" />
+        <img id="croppedPreview" alt="Preview of the cropped image" />
+      </section>
+
+      <section class="content-section">
+        <h2>How to Crop an Image Online</h2>
+        <ol>
+          <li>
+            Click the image upload field and select a picture from your device.
+          </li>
+          <li>Wait for the image preview to appear.</li>
+          <li>Drag the selection box to choose the area you want to keep.</li>
+          <li>Drag the bottom-right handle to adjust the selection size.</li>
+          <li>Choose JPG, PNG or WebP as your output format.</li>
+          <li>Click Crop Image to generate your cropped picture.</li>
+          <li>Preview the result and download it to your device.</li>
+        </ol>
+      </section>
+
+      <section class="content-section">
+        <h2>What Is Image Cropping?</h2>
+        <p>
+          Image cropping removes unwanted outer portions of a picture while
+          keeping the selected area. It is useful when you want to focus on a
+          particular subject, improve image composition or prepare an image for
+          a specific layout.
+        </p>
+        <p>
+          For example, you can crop a photograph to remove unnecessary
+          background space, focus on a person's face or prepare a product image
+          for an online listing.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Understanding Image Output Formats</h2>
+
+        <h3>JPG</h3>
+        <p>
+          JPG is commonly used for photographs. It usually produces smaller
+          files, but it does not support transparent backgrounds. Transparent
+          areas are filled with white when exporting to JPG.
+        </p>
+
+        <h3>PNG</h3>
+        <p>
+          PNG supports transparency and lossless image storage. It is useful for
+          graphics, screenshots and images that need transparent areas.
+        </p>
+
+        <h3>WebP</h3>
+        <p>
+          WebP supports transparency and efficient image compression. It is
+          useful for images displayed on websites.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>When Should You Crop an Image?</h2>
+        <ul>
+          <li>Removing unwanted objects or empty space around a subject.</li>
+          <li>Preparing profile pictures and social media images.</li>
+          <li>Focusing on a product in an online store.</li>
+          <li>Adjusting photographs for presentations and documents.</li>
+          <li>Creating a cleaner composition for a website.</li>
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>1. Is this image cropper free?</h3>
+        <p>Yes. You can use this tool to crop images without paying a fee.</p>
+
+        <h3>2. Are my images uploaded to a server?</h3>
+        <p>
+          No. Image selection and cropping are processed locally in your
+          browser. Your image is not intentionally uploaded to our server.
+        </p>
+
+        <h3>3. Which image formats are supported?</h3>
+        <p>
+          The tool accepts JPG, PNG, WebP, GIF and BMP images when your browser
+          can decode them. Cropped images can be saved as JPG, PNG or WebP.
+        </p>
+
+        <h3>4. Can I move the crop selection?</h3>
+        <p>Yes. Drag inside the selection box to move it around the image.</p>
+
+        <h3>5. Can I resize the crop selection?</h3>
+        <p>
+          Yes. Drag the circular handle at the bottom-right corner to make the
+          selected area larger or smaller.
+        </p>
+
+        <h3>6. Does cropping reduce image quality?</h3>
+        <p>
+          Cropping removes pixels outside the selected area. JPG and WebP may
+          also use lossy compression during export.
+        </p>
+
+        <h3>7. Does JPG support transparency?</h3>
+        <p>
+          No. Transparent portions are filled with white when exporting as JPG.
+        </p>
+
+        <h3>8. Can I crop images on my phone?</h3>
+        <p>
+          Yes. The crop selection supports touch interaction on compatible
+          mobile browsers.
+        </p>
+
+        <h3>9. Can I crop animated GIF images?</h3>
+        <p>
+          The browser generally loads a GIF as an image frame. The cropped
+          output is a still image, not an animated GIF.
+        </p>
+
+        <h3>10. What is the maximum upload size?</h3>
+        <p>The current file size limit is 20 MB per image.</p>
       </section>
     </main>
 
@@ -151,20 +435,53 @@
       const cropArea = document.getElementById("cropArea");
       const sourceImage = document.getElementById("sourceImage");
       const selection = document.getElementById("selection");
+      const resizeHandle = document.getElementById("resizeHandle");
       const cropButton = document.getElementById("cropButton");
+      const resetButton = document.getElementById("resetButton");
       const format = document.getElementById("format");
       const result = document.getElementById("result");
+      const status = document.getElementById("status");
       const instructions = document.getElementById("instructions");
       const croppedPreview = document.getElementById("croppedPreview");
+      const cropControls = document.getElementById("cropControls");
+      const imageStats = document.getElementById("imageStats");
+
+      const MAX_SIZE = 20 * 1024 * 1024;
+      const MIN_SIZE = 25;
 
       let imageFile = null;
-      let imageWidth = 0;
-      let imageHeight = 0;
       let imageObjectUrl = null;
       let downloadUrl = null;
-
       let crop = { x: 0, y: 0, w: 0, h: 0 };
       let dragStart = null;
+      let interactionMode = null;
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "image/bmp",
+      ];
+
+      function setStatus(message, isError = false) {
+        status.textContent = message;
+        status.style.color = isError ? "#c62828" : "#287443";
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function clearOutput() {
+        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+        downloadUrl = null;
+        croppedPreview.removeAttribute("src");
+        croppedPreview.style.display = "none";
+        result.replaceChildren();
+      }
 
       function updateSelection() {
         selection.style.left = crop.x + "px";
@@ -174,115 +491,228 @@
       }
 
       function limitCrop() {
-        crop.w = Math.min(crop.w, cropArea.clientWidth);
-        crop.h = Math.min(crop.h, cropArea.clientHeight);
-        crop.x = Math.max(0, Math.min(crop.x, cropArea.clientWidth - crop.w));
-        crop.y = Math.max(0, Math.min(crop.y, cropArea.clientHeight - crop.h));
+        const maxWidth = cropArea.clientWidth;
+        const maxHeight = cropArea.clientHeight;
+
+        crop.w = Math.max(MIN_SIZE, Math.min(crop.w, maxWidth));
+        crop.h = Math.max(MIN_SIZE, Math.min(crop.h, maxHeight));
+
+        crop.x = Math.max(0, Math.min(crop.x, maxWidth - crop.w));
+        crop.y = Math.max(0, Math.min(crop.y, maxHeight - crop.h));
       }
 
-      imageInput.addEventListener("change", () => {
-        const file = imageInput.files[0];
+      function resetCrop() {
+        const width = cropArea.clientWidth;
+        const height = cropArea.clientHeight;
 
+        crop = {
+          x: width * 0.1,
+          y: height * 0.1,
+          w: width * 0.8,
+          h: height * 0.8,
+        };
+
+        updateSelection();
+        clearOutput();
+        setStatus("Crop selection has been reset.");
+      }
+
+      function loadImage(file) {
         if (!file) return;
 
-        if (!file.type.startsWith("image/") || file.type === "image/svg+xml") {
-          alert("Please select a supported image file.");
+        if (!allowedTypes.includes(file.type)) {
+          setStatus(
+            "Please select a supported JPG, PNG, WebP, GIF or BMP image.",
+            true,
+          );
           imageInput.value = "";
           return;
         }
 
-        imageFile = file;
+        if (file.size > MAX_SIZE) {
+          setStatus(
+            "Image is too large. Please choose an image under 20 MB.",
+            true,
+          );
+          imageInput.value = "";
+          return;
+        }
 
         if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
+        clearOutput();
+
+        imageFile = file;
+        cropArea.style.display = "block";
+        cropArea.style.width = "100%";
+        cropArea.style.height = "auto";
+
+        cropControls.hidden = true;
+        imageStats.hidden = true;
+        setStatus("Loading image...");
+
         imageObjectUrl = URL.createObjectURL(file);
 
         sourceImage.onload = () => {
-          imageWidth = sourceImage.naturalWidth;
-          imageHeight = sourceImage.naturalHeight;
+          const naturalWidth = sourceImage.naturalWidth;
+          const naturalHeight = sourceImage.naturalHeight;
 
-          const displayWidth = cropArea.clientWidth;
-          const displayHeight = (displayWidth * imageHeight) / imageWidth;
+          if (!naturalWidth || !naturalHeight) {
+            setStatus("This image could not be read.", true);
+            return;
+          }
 
+          const containerWidth = cropArea.parentElement.clientWidth;
+          const maxWidth = Math.min(700, containerWidth);
+          const maxHeight = 600;
+          const scale = Math.min(
+            1,
+            maxWidth / naturalWidth,
+            maxHeight / naturalHeight,
+          );
+
+          const displayWidth = naturalWidth * scale;
+          const displayHeight = naturalHeight * scale;
+
+          cropArea.style.width = displayWidth + "px";
           cropArea.style.height = displayHeight + "px";
 
-          crop = {
-            x: displayWidth * 0.1,
-            y: displayHeight * 0.1,
-            w: displayWidth * 0.8,
-            h: displayHeight * 0.8,
-          };
+          sourceImage.style.width = "100%";
+          sourceImage.style.height = "100%";
 
-          updateSelection();
-          cropArea.style.display = "block";
+          imageStats.hidden = false;
+          document.getElementById("originalWidth").textContent =
+            naturalWidth + " px";
+          document.getElementById("originalHeight").textContent =
+            naturalHeight + " px";
+          document.getElementById("originalSize").textContent = formatBytes(
+            file.size,
+          );
+
+          cropControls.hidden = false;
           instructions.textContent =
-            "Drag the blue selection to choose your crop area.";
+            "Drag the selection to move it. Use the bottom-right handle to resize it.";
 
-          result.innerHTML = "";
-          croppedPreview.style.display = "none";
-
-          if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-          downloadUrl = null;
+          resetCrop();
+          setStatus("Image loaded successfully.");
         };
 
         sourceImage.onerror = () => {
-          alert("Could not load this image.");
+          setStatus("Could not load this image. Try another file.", true);
+          cropArea.style.display = "none";
+          cropControls.hidden = true;
         };
 
         sourceImage.src = imageObjectUrl;
+      }
+
+      imageInput.addEventListener("change", () => {
+        loadImage(imageInput.files[0]);
       });
 
-      selection.addEventListener("pointerdown", (event) => {
+      function startInteraction(event, mode) {
+        if (!imageFile) return;
+
         event.preventDefault();
+        interactionMode = mode;
 
         dragStart = {
           pointerX: event.clientX,
           pointerY: event.clientY,
-          cropX: crop.x,
-          cropY: crop.y,
+          x: crop.x,
+          y: crop.y,
+          w: crop.w,
+          h: crop.h,
         };
 
         selection.setPointerCapture(event.pointerId);
+      }
+
+      selection.addEventListener("pointerdown", (event) => {
+        if (event.target === resizeHandle) return;
+        startInteraction(event, "move");
+      });
+
+      resizeHandle.addEventListener("pointerdown", (event) => {
+        event.stopPropagation();
+        startInteraction(event, "resize");
       });
 
       selection.addEventListener("pointermove", (event) => {
-        if (!dragStart) return;
+        if (!dragStart || !interactionMode) return;
 
-        const scale = cropArea.clientWidth / sourceImage.naturalWidth;
+        const dx = event.clientX - dragStart.pointerX;
+        const dy = event.clientY - dragStart.pointerY;
 
-        crop.x = dragStart.cropX + (event.clientX - dragStart.pointerX);
-        crop.y = dragStart.cropY + (event.clientY - dragStart.pointerY);
+        if (interactionMode === "move") {
+          crop.x = dragStart.x + dx;
+          crop.y = dragStart.y + dy;
+        } else {
+          crop.w = dragStart.w + dx;
+          crop.h = dragStart.h + dy;
+
+          crop.w = Math.max(MIN_SIZE, crop.w);
+          crop.h = Math.max(MIN_SIZE, crop.h);
+        }
 
         limitCrop();
         updateSelection();
+        clearOutput();
       });
 
-      selection.addEventListener("pointerup", () => {
+      function endInteraction() {
         dragStart = null;
-      });
+        interactionMode = null;
+      }
 
-      selection.addEventListener("pointercancel", () => {
-        dragStart = null;
-      });
+      selection.addEventListener("pointerup", endInteraction);
+      selection.addEventListener("pointercancel", endInteraction);
+      selection.addEventListener("lostpointercapture", endInteraction);
+
+      resetButton.addEventListener("click", resetCrop);
 
       cropButton.addEventListener("click", () => {
-        if (!imageFile || !imageWidth || !crop.w || !crop.h) {
-          alert("Please upload an image first.");
+        if (
+          !imageFile ||
+          !sourceImage.naturalWidth ||
+          crop.w <= 0 ||
+          crop.h <= 0
+        ) {
+          setStatus("Please upload a valid image first.", true);
           return;
         }
 
-        const scaleX = imageWidth / cropArea.clientWidth;
-        const scaleY = imageHeight / cropArea.clientHeight;
+        const scaleX = sourceImage.naturalWidth / cropArea.clientWidth;
+        const scaleY = sourceImage.naturalHeight / cropArea.clientHeight;
 
-        const sx = Math.round(crop.x * scaleX);
-        const sy = Math.round(crop.y * scaleY);
-        const sw = Math.max(1, Math.round(crop.w * scaleX));
-        const sh = Math.max(1, Math.round(crop.h * scaleY));
+        const sx = Math.max(0, Math.floor(crop.x * scaleX));
+        const sy = Math.max(0, Math.floor(crop.y * scaleY));
+
+        const sw = Math.min(
+          sourceImage.naturalWidth - sx,
+          Math.max(1, Math.round(crop.w * scaleX)),
+        );
+
+        const sh = Math.min(
+          sourceImage.naturalHeight - sy,
+          Math.max(1, Math.round(crop.h * scaleY)),
+        );
+
+        if (!sw || !sh) {
+          setStatus("Invalid crop area. Please adjust your selection.", true);
+          return;
+        }
 
         const canvas = document.createElement("canvas");
         canvas.width = sw;
         canvas.height = sh;
 
         const ctx = canvas.getContext("2d");
+
+        if (!ctx) {
+          setStatus("Your browser could not create the cropped image.", true);
+          return;
+        }
+
         const selectedFormat = format.value;
 
         if (selectedFormat === "image/jpeg") {
@@ -292,44 +722,62 @@
 
         ctx.drawImage(sourceImage, sx, sy, sw, sh, 0, 0, sw, sh);
 
+        cropButton.disabled = true;
+        cropButton.textContent = "Processing...";
+
         canvas.toBlob(
           (blob) => {
+            cropButton.disabled = false;
+            cropButton.textContent = "Crop Image";
+
             if (!blob) {
-              result.textContent = "Cropping failed. Please try again.";
+              setStatus("Cropping failed. Please try again.", true);
               return;
             }
 
-            if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-            downloadUrl = URL.createObjectURL(blob);
+            clearOutput();
 
+            downloadUrl = URL.createObjectURL(blob);
             croppedPreview.src = downloadUrl;
             croppedPreview.style.display = "block";
 
-            const extension =
-              selectedFormat === "image/jpeg"
-                ? "jpg"
-                : selectedFormat === "image/png"
-                  ? "png"
-                  : "webp";
+            const extension = {
+              "image/jpeg": "jpg",
+              "image/png": "png",
+              "image/webp": "webp",
+            }[selectedFormat];
 
-            const fileName = imageFile.name.replace(/\.[^/.]+$/, "");
+            const originalName = imageFile.name.replace(/\.[^/.]+$/, "");
+            const fileName = originalName + "-cropped." + extension;
 
-            result.innerHTML = `
-                <h3>Image Cropped Successfully!</h3>
-                <p>Width: ${sw} pixels</p>
-                <p>Height: ${sh} pixels</p>
-                <a class="download-link"
-                   href="${downloadUrl}"
-                   download="${fileName}-cropped.${extension}">
-                   Download Cropped Image
-                </a>
-            `;
+            const heading = document.createElement("h3");
+            heading.textContent = "Cropped Image Ready";
+
+            const dimensions = document.createElement("p");
+            dimensions.textContent =
+              "Output dimensions: " + sw + " × " + sh + " pixels";
+
+            const size = document.createElement("p");
+            size.textContent = "Output file size: " + formatBytes(blob.size);
+
+            const download = document.createElement("a");
+            download.className = "download-link";
+            download.href = downloadUrl;
+            download.download = fileName;
+            download.textContent = "Download Cropped Image";
+
+            result.replaceChildren(heading, dimensions, size, download);
+            setStatus("Your image has been cropped successfully.");
           },
           selectedFormat,
           0.92,
         );
       });
+
+      window.addEventListener("beforeunload", () => {
+        if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
+        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+      });
     </script>
   </body>
 </html>
-```
