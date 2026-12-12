@@ -3,81 +3,165 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JSON Formatter - Nepal Smart Tools</title>
+
+    <title>JSON Formatter & Validator Online - Nepal Smart Tools</title>
     <meta
       name="description"
-      content="Format, beautify, and minify JSON online for free. Validate JSON and fix formatting errors instantly."
+      content="Format, beautify, minify and validate JSON online for free. Check JSON syntax, view data statistics, copy results and download JSON files."
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/developer-tools/json-formatter.html"
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
       .tool-container {
-        max-width: 900px;
-        margin: 35px auto;
+        max-width: 1000px;
+        margin: 30px auto;
         padding: 25px;
-        background: white;
+        background: #fff;
         border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+      }
+
+      .tool-description {
+        color: #526174;
+        line-height: 1.7;
       }
 
       .json-input {
         width: 100%;
-        min-height: 280px;
+        min-height: 250px;
         padding: 15px;
-        border: 1px solid #ccc;
+        border: 1px solid #ccd5e1;
         border-radius: 8px;
-        font-family: monospace;
-        font-size: 15px;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 14px;
+        line-height: 1.6;
         resize: vertical;
         box-sizing: border-box;
+        background: #fbfcfe;
+        color: #172033;
+        tab-size: 2;
+      }
+
+      .editor-label {
+        display: block;
+        margin: 18px 0 8px;
+        font-weight: 600;
       }
 
       .json-buttons {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin: 18px 0;
+        margin: 16px 0;
       }
 
       .json-buttons button {
-        padding: 11px 18px;
+        padding: 11px 17px;
         border: none;
-        border-radius: 6px;
+        border-radius: 7px;
         background: #1769aa;
-        color: white;
+        color: #fff;
         cursor: pointer;
-        font-size: 14px;
+        font-weight: 600;
       }
 
       .json-buttons button:hover {
         background: #0d4f85;
       }
 
+      .json-buttons .secondary {
+        background: #475569;
+      }
+      .json-buttons .secondary:hover {
+        background: #334155;
+      }
+
       .json-buttons .clear-btn {
         background: #dc3545;
       }
-
       .json-buttons .clear-btn:hover {
         background: #b02a37;
       }
 
       #message {
-        margin-top: 12px;
-        font-weight: bold;
+        min-height: 24px;
+        margin: 12px 0;
+        font-weight: 600;
       }
 
       .success {
-        color: green;
+        color: #15803d;
+      }
+      .error {
+        color: #dc2626;
       }
 
-      .error {
-        color: red;
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .stat {
+        padding: 14px;
+        background: #f8fafc;
+        border: 1px solid #e1e7ef;
+        border-radius: 8px;
+      }
+
+      .stat strong {
+        display: block;
+        color: #1769aa;
+        font-size: 21px;
+      }
+
+      .content-section {
+        margin-top: 30px;
+        line-height: 1.75;
+      }
+
+      .content-section h2 {
+        margin-bottom: 10px;
+      }
+      .content-section h3 {
+        margin-top: 20px;
+      }
+
+      .example-code {
+        padding: 14px;
+        overflow-x: auto;
+        background: #f1f5f9;
+        border-radius: 8px;
+        font-family: Consolas, monospace;
+        white-space: pre-wrap;
+      }
+
+      .note {
+        padding: 13px;
+        border-left: 4px solid #1769aa;
+        background: #eff6ff;
+        border-radius: 5px;
+        line-height: 1.6;
       }
 
       @media (max-width: 600px) {
         .tool-container {
           margin: 15px;
-          padding: 15px;
+          padding: 16px;
+        }
+
+        .json-buttons button {
+          flex: 1 1 130px;
+        }
+
+        .json-input {
+          min-height: 220px;
         }
       }
     </style>
@@ -96,26 +180,206 @@
 
     <main class="container">
       <section class="tool-container">
-        <h1>JSON Formatter</h1>
-        <p>Format, beautify, minify, and validate your JSON data online.</p>
+        <h1>JSON Formatter, Beautifier and Validator</h1>
 
-        <label for="jsonInput"><strong>Enter JSON:</strong></label>
+        <p class="tool-description">
+          Format JSON data with readable indentation, minify it into a compact
+          structure, or validate its syntax to find errors. This free tool
+          processes your JSON locally in your browser.
+        </p>
+
+        <label class="editor-label" for="jsonInput">Enter JSON Data</label>
 
         <textarea
           id="jsonInput"
           class="json-input"
-          placeholder="Paste your JSON here..."
+          spellcheck="false"
+          placeholder='Paste JSON here, for example: {"name":"Nepal","capital":"Kathmandu"}'
         ></textarea>
 
         <div class="json-buttons">
-          <button onclick="formatJSON()">Format JSON</button>
-          <button onclick="minifyJSON()">Minify JSON</button>
-          <button onclick="validateJSON()">Validate JSON</button>
-          <button onclick="copyJSON()">Copy Result</button>
-          <button class="clear-btn" onclick="clearJSON()">Clear</button>
+          <button type="button" id="formatBtn">Format JSON</button>
+          <button type="button" id="minifyBtn">Minify JSON</button>
+          <button type="button" id="validateBtn">Validate JSON</button>
+          <button type="button" id="sampleBtn" class="secondary">
+            Load Example
+          </button>
+          <button type="button" id="copyBtn" class="secondary">
+            Copy Result
+          </button>
+          <button type="button" id="downloadBtn" class="secondary">
+            Download JSON
+          </button>
+          <button type="button" id="clearBtn" class="clear-btn">Clear</button>
         </div>
 
-        <p id="message" aria-live="polite"></p>
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="charCount">0</strong>
+            <span>Characters</span>
+          </div>
+          <div class="stat">
+            <strong id="lineCount">0</strong>
+            <span>Lines</span>
+          </div>
+          <div class="stat">
+            <strong id="sizeCount">0 B</strong>
+            <span>UTF-8 Size</span>
+          </div>
+          <div class="stat">
+            <strong id="itemCount">0</strong>
+            <span>Top-level Items</span>
+          </div>
+        </div>
+
+        <label class="editor-label" for="jsonOutput"
+          >Formatted or Minified Result</label
+        >
+
+        <textarea
+          id="jsonOutput"
+          class="json-input"
+          spellcheck="false"
+          placeholder="Your processed JSON will appear here..."
+          readonly
+        ></textarea>
+
+        <p class="note">
+          <strong>Privacy:</strong> JSON formatting, minification and validation
+          happen locally in your browser. Your entered JSON is not uploaded by
+          this tool. Avoid sharing sensitive information on untrusted devices.
+        </p>
+
+        <section class="content-section">
+          <h2>What Is JSON?</h2>
+          <p>
+            JSON stands for JavaScript Object Notation. It is a lightweight
+            text-based data format used to store and exchange structured
+            information between applications, servers and websites.
+          </p>
+          <p>
+            JSON is commonly used in REST APIs, web applications, configuration
+            files, databases and software integrations. It supports objects,
+            arrays, strings, numbers, Boolean values and null.
+          </p>
+
+          <h2>What Does a JSON Formatter Do?</h2>
+          <p>
+            A JSON formatter organizes compact or difficult-to-read JSON into a
+            structured layout with indentation and line breaks. This makes
+            nested objects and arrays easier to understand and inspect.
+          </p>
+
+          <h2>How to Use This JSON Tool</h2>
+          <ol>
+            <li>Paste your JSON data into the input area.</li>
+            <li>Click Format JSON to add readable indentation.</li>
+            <li>Click Minify JSON to create compact JSON.</li>
+            <li>Click Validate JSON to check whether the syntax is valid.</li>
+            <li>Copy the result or download it as a JSON file.</li>
+          </ol>
+
+          <h2>JSON Example</h2>
+          <p>Example of JSON containing information about a student:</p>
+
+          <pre class="example-code">
+{
+  "name": "Bibek",
+  "country": "Nepal",
+  "age": 21,
+  "student": true,
+  "subjects": [
+    "Java",
+    "Mathematics",
+    "Web Development"
+  ]
+}</pre
+          >
+
+          <h2>Common JSON Data Types</h2>
+          <ul>
+            <li>
+              <strong>String:</strong> Text enclosed in double quotation marks.
+            </li>
+            <li><strong>Number:</strong> Numeric values such as 25 or 3.14.</li>
+            <li><strong>Boolean:</strong> Either true or false.</li>
+            <li>
+              <strong>Array:</strong> An ordered collection of JSON values.
+            </li>
+            <li><strong>Object:</strong> A collection of key-value pairs.</li>
+            <li>
+              <strong>Null:</strong> Represents an intentionally empty value.
+            </li>
+          </ul>
+
+          <h2>Formatting vs. Minifying JSON</h2>
+          <h3>JSON Formatting</h3>
+          <p>
+            Formatting adds indentation and line breaks to make JSON easier to
+            read. Developers often use it when debugging API responses, checking
+            configuration files and inspecting application data.
+          </p>
+
+          <h3>JSON Minification</h3>
+          <p>
+            Minification removes unnecessary whitespace from JSON without
+            changing its data structure. Compact JSON can be useful when
+            transferring data or storing it in smaller text representations.
+          </p>
+
+          <h2>Common JSON Errors</h2>
+          <ul>
+            <li>Using single quotes instead of double quotes for strings.</li>
+            <li>Leaving a trailing comma after the last item.</li>
+            <li>Forgetting a closing brace or square bracket.</li>
+            <li>Leaving a property value empty.</li>
+            <li>Using unquoted property names.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <h3>1. Is this JSON formatter free?</h3>
+          <p>Yes. You can format, minify and validate JSON for free.</p>
+
+          <h3>
+            2. What is the difference between JSON and JavaScript objects?
+          </h3>
+          <p>
+            JSON is a text data format with stricter syntax rules. JavaScript
+            objects are programming-language values and can contain features
+            that JSON does not support, such as functions and undefined values.
+          </p>
+
+          <h3>3. Can this tool detect invalid JSON?</h3>
+          <p>
+            Yes. It uses the browser's JSON parser to check syntax and displays
+            an error message when the input cannot be parsed.
+          </p>
+
+          <h3>4. Does formatting change the JSON data?</h3>
+          <p>
+            Formatting changes whitespace and indentation, not the parsed JSON
+            values. However, JSON parsing and serialization can normalize number
+            representations and do not preserve the original text exactly.
+          </p>
+
+          <h3>5. Can I use JSON in APIs?</h3>
+          <p>
+            Yes. JSON is widely used as a request and response format in web
+            APIs and application integrations.
+          </p>
+
+          <h3>6. Is my JSON uploaded to a server?</h3>
+          <p>
+            No. The processing in this page happens in your browser using
+            built-in JavaScript functions.
+          </p>
+
+          <h3>7. Can I download the formatted JSON?</h3>
+          <p>Yes. Click Download JSON to save the output as a .json file.</p>
+        </section>
       </section>
     </main>
 
@@ -127,23 +391,30 @@
 
     <script>
       const jsonInput = document.getElementById("jsonInput");
+      const jsonOutput = document.getElementById("jsonOutput");
       const message = document.getElementById("message");
 
-      function getJSON() {
-        const text = jsonInput.value.trim();
+      function showMessage(text, type = "success") {
+        message.textContent = text;
+        message.className = type;
+      }
 
-        if (!text) {
-          throw new Error("Please enter some JSON data.");
+      function getParsedJSON() {
+        const source = jsonInput.value.trim();
+
+        if (!source) {
+          throw new Error("Please enter JSON data first.");
         }
 
-        return JSON.parse(text);
+        return JSON.parse(source);
       }
 
       function formatJSON() {
         try {
-          const data = getJSON();
-          jsonInput.value = JSON.stringify(data, null, 4);
-          showMessage("JSON formatted successfully!", "success");
+          const data = getParsedJSON();
+          jsonOutput.value = JSON.stringify(data, null, 4);
+          updateStats();
+          showMessage("JSON formatted successfully.");
         } catch (error) {
           showMessage("Invalid JSON: " + error.message, "error");
         }
@@ -151,9 +422,10 @@
 
       function minifyJSON() {
         try {
-          const data = getJSON();
-          jsonInput.value = JSON.stringify(data);
-          showMessage("JSON minified successfully!", "success");
+          const data = getParsedJSON();
+          jsonOutput.value = JSON.stringify(data);
+          updateStats();
+          showMessage("JSON minified successfully.");
         } catch (error) {
           showMessage("Invalid JSON: " + error.message, "error");
         }
@@ -161,43 +433,136 @@
 
       function validateJSON() {
         try {
-          getJSON();
-          showMessage("Valid JSON! No errors found.", "success");
+          getParsedJSON();
+          showMessage("Valid JSON! No syntax errors found.");
         } catch (error) {
           showMessage("Invalid JSON: " + error.message, "error");
         }
       }
 
+      function updateStats() {
+        const text = jsonInput.value;
+
+        document.getElementById("charCount").textContent = text.length;
+        document.getElementById("lineCount").textContent = text
+          ? text.split(/\r\n|\r|\n/).length
+          : 0;
+
+        document.getElementById("sizeCount").textContent = formatBytes(
+          new TextEncoder().encode(text).length,
+        );
+
+        try {
+          const data = JSON.parse(text);
+          const count = Array.isArray(data)
+            ? data.length
+            : data !== null && typeof data === "object"
+              ? Object.keys(data).length
+              : 1;
+
+          document.getElementById("itemCount").textContent = count;
+        } catch {
+          document.getElementById("itemCount").textContent = "—";
+        }
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        return (bytes / 1024).toFixed(2) + " KB";
+      }
+
       async function copyJSON() {
-        if (!jsonInput.value.trim()) {
-          showMessage("There is nothing to copy.", "error");
+        if (!jsonOutput.value) {
+          showMessage("There is no result to copy.", "error");
           return;
         }
 
         try {
-          await navigator.clipboard.writeText(jsonInput.value);
-          showMessage("Copied successfully!", "success");
-        } catch (error) {
-          jsonInput.select();
+          await navigator.clipboard.writeText(jsonOutput.value);
+          showMessage("JSON copied to clipboard.");
+        } catch {
+          jsonOutput.focus();
+          jsonOutput.select();
+
           const copied = document.execCommand("copy");
           showMessage(
             copied
-              ? "Copied successfully!"
+              ? "JSON copied to clipboard."
               : "Unable to copy. Please copy manually.",
             copied ? "success" : "error",
           );
         }
       }
 
-      function clearJSON() {
-        jsonInput.value = "";
-        showMessage("", "");
+      function downloadJSON() {
+        if (!jsonOutput.value) {
+          showMessage("There is no result to download.", "error");
+          return;
+        }
+
+        const blob = new Blob([jsonOutput.value], {
+          type: "application/json;charset=utf-8",
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "formatted.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+
+        showMessage("JSON download started.");
       }
 
-      function showMessage(text, type) {
-        message.textContent = text;
-        message.className = type;
+      function loadExample() {
+        jsonInput.value = JSON.stringify({
+          name: "Nepal",
+          capital: "Kathmandu",
+          population: 29164578,
+          independent: true,
+          languages: ["Nepali", "Maithili", "Newari"],
+          location: {
+            continent: "Asia",
+            region: "South Asia",
+          },
+        });
+
+        jsonOutput.value = "";
+        updateStats();
+        showMessage("Example JSON loaded. Click Format JSON to continue.");
       }
+
+      function clearJSON() {
+        jsonInput.value = "";
+        jsonOutput.value = "";
+        updateStats();
+        showMessage("Input and output have been cleared.");
+      }
+
+      document
+        .getElementById("formatBtn")
+        .addEventListener("click", formatJSON);
+      document
+        .getElementById("minifyBtn")
+        .addEventListener("click", minifyJSON);
+      document
+        .getElementById("validateBtn")
+        .addEventListener("click", validateJSON);
+      document.getElementById("copyBtn").addEventListener("click", copyJSON);
+      document
+        .getElementById("downloadBtn")
+        .addEventListener("click", downloadJSON);
+      document
+        .getElementById("sampleBtn")
+        .addEventListener("click", loadExample);
+      document.getElementById("clearBtn").addEventListener("click", clearJSON);
+
+      jsonInput.addEventListener("input", updateStats);
+
+      updateStats();
     </script>
   </body>
 </html>
