@@ -1,61 +1,239 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+      Image Converter Online - JPG, PNG and WebP | Nepal Smart Tools
+    </title>
     <meta
       name="description"
-      content="Convert images online between JPG, PNG and WebP formats for free."
+      content="Convert images online between JPG, PNG and WebP formats for free. Preview images, compare file sizes and download converted images securely in your browser."
     />
-    <title>Image Converter - Nepal Smart Tools</title>
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/image-tools/image-converter.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
-      .converter {
-        max-width: 650px;
-        margin: 35px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+      .converter-content {
+        max-width: 850px;
+        margin: 30px auto;
       }
 
-      .converter input,
-      .converter select {
+      .converter-card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+        margin-bottom: 25px;
+      }
+
+      .converter-card h2 {
+        margin-top: 0;
+        color: #173b70;
+      }
+
+      .field {
+        margin: 20px 0;
+      }
+
+      .field label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 9px;
+      }
+
+      .field input[type="file"],
+      .field select {
         width: 100%;
         padding: 12px;
-        margin: 10px 0 20px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
+        border: 1px solid #ccd5e0;
+        border-radius: 7px;
+        background: #fff;
       }
 
-      .converter button,
-      .download-link {
+      .help-text {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-top: 7px;
+        line-height: 1.6;
+      }
+
+      .preview-box {
+        text-align: center;
+        padding: 18px;
+        border: 1px dashed #b8c7d9;
+        border-radius: 9px;
+        margin: 20px 0;
+        background: #f8fbff;
+      }
+
+      .preview-box img {
+        display: none;
+        max-width: 100%;
+        max-height: 350px;
+        object-fit: contain;
+        margin: 0 auto;
+      }
+
+      .preview-placeholder {
+        color: #64748b;
+        padding: 35px 10px;
+      }
+
+      .image-info {
+        margin-top: 12px;
+        font-size: 0.9rem;
+        color: #475569;
+        overflow-wrap: anywhere;
+        line-height: 1.7;
+      }
+
+      .tool-button {
         display: inline-block;
         padding: 12px 20px;
-        background: #1769e0;
-        color: white;
         border: none;
-        border-radius: 6px;
+        border-radius: 7px;
+        background: #1769e0;
+        color: #fff;
+        font-weight: 600;
         cursor: pointer;
         text-decoration: none;
-        margin-top: 12px;
+        margin: 5px 5px 5px 0;
       }
 
-      .preview {
-        max-width: 100%;
-        max-height: 300px;
+      .tool-button:hover {
+        background: #1053b5;
+      }
+
+      .tool-button.secondary {
+        background: #e8eef7;
+        color: #173b70;
+      }
+
+      .tool-button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .result-box {
         display: none;
-        margin: 15px auto;
+        margin-top: 25px;
+        padding: 20px;
+        border: 1px solid #dbe5f0;
+        border-radius: 9px;
+        background: #f8fbff;
       }
 
-      #result {
-        margin-top: 20px;
+      .result-box h3 {
+        margin-top: 0;
+        color: #1769e0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .stat-item {
+        background: #fff;
+        padding: 14px;
+        border: 1px solid #e1e8f0;
+        border-radius: 8px;
+      }
+
+      .stat-item span {
+        display: block;
+        color: #64748b;
+        font-size: 0.85rem;
+      }
+
+      .stat-item strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 1.05rem;
+        color: #173b70;
+        overflow-wrap: anywhere;
+      }
+
+      .status-message {
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 7px;
+        display: none;
+        line-height: 1.6;
+      }
+
+      .status-message.error {
+        display: block;
+        background: #fff0f0;
+        color: #a52222;
+      }
+
+      .status-message.success {
+        display: block;
+        background: #ecfdf3;
+        color: #176b3a;
+      }
+
+      .content-section {
+        margin: 30px 0;
         line-height: 1.8;
+      }
+
+      .content-section h2 {
+        color: #173b70;
+        margin-bottom: 10px;
+      }
+
+      .content-section h3 {
+        margin-bottom: 5px;
+      }
+
+      .content-section ul,
+      .content-section ol {
+        padding-left: 23px;
+      }
+
+      .notice {
+        padding: 14px;
+        background: #f1f6ff;
+        border-left: 4px solid #1769e0;
+        border-radius: 5px;
+        margin: 18px 0;
+      }
+
+      .faq-item {
+        margin: 15px 0;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #e5eaf0;
+      }
+
+      .faq-item h3 {
+        font-size: 1.05rem;
+        color: #173b70;
+      }
+
+      @media (max-width: 600px) {
+        .converter-card {
+          padding: 17px;
+        }
+
+        .tool-button {
+          width: 100%;
+          text-align: center;
+          margin: 5px 0;
+        }
       }
     </style>
   </head>
+
   <body>
     <header class="header">
       <div class="container navbar">
@@ -69,29 +247,287 @@
 
     <main class="container">
       <section class="hero">
-        <h1>🔄 Image Converter</h1>
-        <p>Convert your images into JPG, PNG or WebP format.</p>
+        <h1>Image Converter Online</h1>
+        <p>
+          Convert images between JPG, PNG and WebP formats. Preview your image
+          and download the converted file for free.
+        </p>
       </section>
 
-      <section class="converter">
-        <h2>Convert Your Image</h2>
+      <div class="converter-content">
+        <section class="converter-card">
+          <h2>Convert Your Image</h2>
 
-        <label for="imageInput">Choose an image:</label>
-        <input type="file" id="imageInput" accept="image/*" />
+          <div class="field">
+            <label for="imageInput">Choose an image</label>
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+            />
+            <p class="help-text">
+              Supported input: JPG, JPEG, PNG, WebP, GIF and BMP. Maximum file
+              size: 20 MB.
+            </p>
+          </div>
 
-        <img id="preview" class="preview" alt="Image preview" />
+          <div class="preview-box">
+            <div class="preview-placeholder" id="previewPlaceholder">
+              Your selected image preview will appear here.
+            </div>
 
-        <label for="format">Choose Output Format:</label>
-        <select id="format">
-          <option value="image/jpeg">JPG</option>
-          <option value="image/png">PNG</option>
-          <option value="image/webp">WebP</option>
-        </select>
+            <img id="preview" alt="Preview of selected image" />
 
-        <button id="convertButton">Convert Image</button>
+            <div class="image-info" id="imageInfo"></div>
+          </div>
 
-        <div id="result"></div>
-      </section>
+          <div class="field">
+            <label for="format">Choose output format</label>
+            <select id="format">
+              <option value="image/jpeg">JPG (JPEG)</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+            <p class="help-text">
+              Select the format you want for your converted image.
+            </p>
+          </div>
+
+          <button class="tool-button" id="convertButton" type="button">
+            Convert Image
+          </button>
+
+          <button class="tool-button secondary" id="resetButton" type="button">
+            Reset
+          </button>
+
+          <div
+            id="status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <div id="result" class="result-box" aria-live="polite">
+            <h3>Conversion Results</h3>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span>Original format</span>
+                <strong id="originalFormat">-</strong>
+              </div>
+
+              <div class="stat-item">
+                <span>Output format</span>
+                <strong id="outputFormat">-</strong>
+              </div>
+
+              <div class="stat-item">
+                <span>Original size</span>
+                <strong id="originalSize">-</strong>
+              </div>
+
+              <div class="stat-item">
+                <span>Converted size</span>
+                <strong id="convertedSize">-</strong>
+              </div>
+
+              <div class="stat-item">
+                <span>Size difference</span>
+                <strong id="sizeDifference">-</strong>
+              </div>
+
+              <div class="stat-item">
+                <span>Image dimensions</span>
+                <strong id="dimensions">-</strong>
+              </div>
+            </div>
+
+            <p id="resultDescription"></p>
+
+            <a
+              id="downloadLink"
+              class="tool-button"
+              href="#"
+              download="converted-image.jpg"
+            >
+              Download Converted Image
+            </a>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2>What Is an Image Converter?</h2>
+
+          <p>
+            An image converter changes an image from one file format into
+            another. Different image formats are designed for different
+            purposes. For example, JPG is commonly used for photographs, PNG
+            supports transparency, and WebP is widely used for web images.
+          </p>
+
+          <p>
+            This free image converter uses your browser's built-in image
+            processing features to create a new image file. Your selected image
+            is processed locally on your device.
+          </p>
+
+          <h2>How to Convert an Image</h2>
+
+          <ol>
+            <li>Click the image selection button.</li>
+            <li>Choose a supported image from your device.</li>
+            <li>Preview the selected image and check its dimensions.</li>
+            <li>Select JPG, PNG or WebP as your output format.</li>
+            <li>Click Convert Image.</li>
+            <li>Check the conversion results.</li>
+            <li>Click Download Converted Image to save your file.</li>
+          </ol>
+
+          <h2>Understanding Image Formats</h2>
+
+          <h3>JPG / JPEG</h3>
+          <p>
+            JPG is a widely supported image format commonly used for digital
+            photographs. It uses lossy compression, which can reduce file size
+            by removing some image information. JPG does not support
+            transparency.
+          </p>
+
+          <h3>PNG</h3>
+          <p>
+            PNG uses lossless compression and supports transparent backgrounds.
+            It is useful for logos, icons, screenshots and graphics where image
+            details need to be preserved.
+          </p>
+
+          <h3>WebP</h3>
+          <p>
+            WebP supports both lossy and lossless compression and transparency.
+            It is often used for website images because it can provide good
+            image quality with efficient file sizes.
+          </p>
+
+          <h2>Which Image Format Should You Choose?</h2>
+
+          <ul>
+            <li>
+              <strong>Choose JPG:</strong> For photographs and general images
+              where transparency is not needed.
+            </li>
+            <li>
+              <strong>Choose PNG:</strong> For logos, screenshots, graphics and
+              transparent backgrounds.
+            </li>
+            <li>
+              <strong>Choose WebP:</strong> For website images and situations
+              where efficient file sizes are important.
+            </li>
+          </ul>
+
+          <div class="notice">
+            <strong>Important:</strong> Converting an image does not guarantee a
+            smaller file. The output size depends on the original image,
+            selected format, browser and encoding settings.
+          </div>
+
+          <h2>When Can You Use an Image Converter?</h2>
+
+          <ul>
+            <li>Preparing images for websites and blogs.</li>
+            <li>Changing photographs into JPG format.</li>
+            <li>Creating transparent PNG images.</li>
+            <li>Preparing WebP images for website performance.</li>
+            <li>
+              Making image formats compatible with different applications.
+            </li>
+            <li>Converting images before uploading them to online forms.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <h3>1. Is this image converter free?</h3>
+            <p>
+              Yes. You can use this tool without paying or creating an account.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>2. Which image formats can I convert?</h3>
+            <p>
+              You can select JPG, PNG, WebP, GIF and BMP images as input. The
+              available output formats are JPG, PNG and WebP.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>3. Are my images uploaded to a server?</h3>
+            <p>
+              No. This tool processes images locally in your browser. It does
+              not upload your selected image to our server.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>4. Does converting JPG to PNG improve image quality?</h3>
+            <p>
+              No. Converting JPG to PNG does not restore image details already
+              lost through JPG compression. PNG preserves the decoded image
+              during its own encoding process.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>5. Can I convert a transparent PNG to JPG?</h3>
+            <p>
+              Yes. Since JPG does not support transparency, transparent areas
+              are filled with a white background during conversion.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>6. Can I convert JPG to WebP?</h3>
+            <p>
+              Yes. Select your JPG image, choose WebP as the output format and
+              click Convert Image.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>7. Does the converter change image dimensions?</h3>
+            <p>
+              No. This tool preserves the original image width and height. It
+              changes the image format without intentionally resizing it.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>8. Can I convert animated GIF images?</h3>
+            <p>
+              The browser processes the GIF as a still image in this tool. The
+              converted JPG, PNG or WebP file will not preserve animation.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>9. Why does my converted image have a different file size?</h3>
+            <p>
+              Different formats use different encoding methods. A converted
+              image can be smaller or larger depending on the format and the
+              original image.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>10. Can I use this tool on a mobile phone?</h3>
+            <p>
+              Yes. The converter is designed to work on modern mobile and
+              desktop browsers that support HTML Canvas.
+            </p>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="footer">
@@ -103,116 +539,346 @@
     <script>
       const imageInput = document.getElementById("imageInput");
       const preview = document.getElementById("preview");
+      const previewPlaceholder = document.getElementById("previewPlaceholder");
+      const imageInfo = document.getElementById("imageInfo");
       const format = document.getElementById("format");
       const convertButton = document.getElementById("convertButton");
+      const resetButton = document.getElementById("resetButton");
       const result = document.getElementById("result");
+      const status = document.getElementById("status");
+      const downloadLink = document.getElementById("downloadLink");
+
+      const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
       let selectedImage = null;
+      let previewUrl = null;
       let downloadUrl = null;
+      let imageWidth = 0;
+      let imageHeight = 0;
+
+      const supportedInputs = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "image/bmp",
+      ];
+
+      const outputFormats = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+      };
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " bytes";
+
+        if (bytes < 1024 * 1024) {
+          return (bytes / 1024).toFixed(2) + " KB";
+        }
+
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function formatName(mimeType) {
+        const names = {
+          "image/jpeg": "JPG",
+          "image/png": "PNG",
+          "image/webp": "WebP",
+          "image/gif": "GIF",
+          "image/bmp": "BMP",
+        };
+
+        return names[mimeType] || "Unknown";
+      }
+
+      function showStatus(message, type) {
+        status.textContent = message;
+        status.className = "status-message " + type;
+      }
+
+      function clearStatus() {
+        status.textContent = "";
+        status.className = "status-message";
+      }
+
+      function clearDownload() {
+        if (downloadUrl) {
+          URL.revokeObjectURL(downloadUrl);
+          downloadUrl = null;
+        }
+
+        downloadLink.removeAttribute("href");
+      }
+
+      function clearResult() {
+        clearDownload();
+        result.style.display = "none";
+      }
+
+      function finishConversion() {
+        convertButton.disabled = false;
+        convertButton.textContent = "Convert Image";
+      }
+
+      function resetTool() {
+        selectedImage = null;
+        imageWidth = 0;
+        imageHeight = 0;
+
+        imageInput.value = "";
+
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+        }
+
+        preview.removeAttribute("src");
+        preview.style.display = "none";
+        previewPlaceholder.style.display = "block";
+        imageInfo.textContent = "";
+
+        clearResult();
+        clearStatus();
+        finishConversion();
+      }
 
       imageInput.addEventListener("change", () => {
+        clearStatus();
+        clearResult();
+
         const file = imageInput.files[0];
 
         if (!file) return;
 
-        if (!file.type.startsWith("image/") || file.type === "image/svg+xml") {
-          alert("Please choose a supported image file.");
+        if (!supportedInputs.includes(file.type)) {
+          showStatus(
+            "Unsupported image format. Choose JPG, PNG, WebP, GIF or BMP.",
+            "error",
+          );
+          imageInput.value = "";
+          return;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+          showStatus("Please select an image smaller than 20 MB.", "error");
           imageInput.value = "";
           return;
         }
 
         selectedImage = file;
 
-        const reader = new FileReader();
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+        }
 
-        reader.onload = (event) => {
-          preview.src = event.target.result;
-          preview.style.display = "block";
-          result.innerHTML = "";
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        preview.style.display = "block";
+        previewPlaceholder.style.display = "none";
+
+        preview.onload = () => {
+          imageWidth = preview.naturalWidth;
+          imageHeight = preview.naturalHeight;
+
+          imageInfo.textContent =
+            file.name +
+            " | " +
+            formatBytes(file.size) +
+            " | " +
+            imageWidth +
+            " × " +
+            imageHeight +
+            " pixels";
         };
 
-        reader.readAsDataURL(file);
+        preview.onerror = () => {
+          showStatus(
+            "The selected image could not be previewed. Please choose another image.",
+            "error",
+          );
+          resetTool();
+        };
 
-        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-        downloadUrl = null;
+        showStatus(
+          "Image selected successfully. Choose an output format to continue.",
+          "success",
+        );
       });
 
       convertButton.addEventListener("click", () => {
+        clearStatus();
+
         if (!selectedImage) {
-          alert("Please choose an image first.");
+          showStatus("Please choose an image first.", "error");
           return;
         }
 
-        const img = new Image();
-
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
-
-          const ctx = canvas.getContext("2d");
-          const selectedFormat = format.value;
-
-          if (selectedFormat === "image/jpeg") {
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-          }
-
-          ctx.drawImage(img, 0, 0);
-
-          canvas.toBlob(
-            (blob) => {
-              if (!blob) {
-                result.textContent =
-                  "Conversion failed. Please try another format.";
-                return;
-              }
-
-              // Some browsers may not support a requested output format.
-              if (blob.type !== selectedFormat) {
-                result.textContent =
-                  "This output format is not supported by your browser.";
-                return;
-              }
-
-              if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-              downloadUrl = URL.createObjectURL(blob);
-
-              const extension =
-                selectedFormat === "image/jpeg"
-                  ? "jpg"
-                  : selectedFormat === "image/png"
-                    ? "png"
-                    : "webp";
-
-              const fileName = selectedImage.name.replace(/\.[^/.]+$/, "");
-
-              result.innerHTML = `
-                    <h3>Image Converted Successfully!</h3>
-                    <p>Original format: ${selectedImage.type || "Unknown"}</p>
-                    <p>New format: ${extension.toUpperCase()}</p>
-                    <p>New file size: ${(blob.size / 1024).toFixed(2)} KB</p>
-
-                    <a class="download-link"
-                       href="${downloadUrl}"
-                       download="${fileName}-converted.${extension}">
-                       Download Converted Image
-                    </a>
-                `;
-            },
-            selectedFormat,
-            0.92,
+        if (!imageWidth || !imageHeight) {
+          showStatus(
+            "Please wait for the image preview to finish loading.",
+            "error",
           );
+          return;
+        }
+
+        const selectedFormat = format.value;
+
+        if (!outputFormats[selectedFormat]) {
+          showStatus("Please select a valid output format.", "error");
+          return;
+        }
+
+        convertButton.disabled = true;
+        convertButton.textContent = "Converting...";
+
+        const image = new Image();
+        const processingUrl = URL.createObjectURL(selectedImage);
+
+        image.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+
+            const context = canvas.getContext("2d");
+
+            if (!context) {
+              throw new Error("Your browser could not create an image canvas.");
+            }
+
+            if (selectedFormat === "image/jpeg") {
+              context.fillStyle = "#ffffff";
+              context.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            context.drawImage(image, 0, 0);
+
+            canvas.toBlob(
+              (blob) => {
+                URL.revokeObjectURL(processingUrl);
+
+                if (!blob) {
+                  showStatus(
+                    "Conversion failed. Please try another image.",
+                    "error",
+                  );
+                  finishConversion();
+                  return;
+                }
+
+                if (blob.type !== selectedFormat) {
+                  showStatus(
+                    "Your browser does not support the selected output format.",
+                    "error",
+                  );
+                  finishConversion();
+                  return;
+                }
+
+                clearDownload();
+
+                downloadUrl = URL.createObjectURL(blob);
+
+                const extension = outputFormats[selectedFormat];
+                const originalSize = selectedImage.size;
+                const convertedSize = blob.size;
+                const difference = originalSize - convertedSize;
+
+                const percentage = (Math.abs(difference) / originalSize) * 100;
+
+                document.getElementById("originalFormat").textContent =
+                  formatName(selectedImage.type);
+
+                document.getElementById("outputFormat").textContent =
+                  formatName(blob.type);
+
+                document.getElementById("originalSize").textContent =
+                  formatBytes(originalSize);
+
+                document.getElementById("convertedSize").textContent =
+                  formatBytes(convertedSize);
+
+                document.getElementById("sizeDifference").textContent =
+                  difference > 0
+                    ? percentage.toFixed(1) + "% smaller"
+                    : difference < 0
+                      ? percentage.toFixed(1) + "% larger"
+                      : "No change";
+
+                document.getElementById("dimensions").textContent =
+                  canvas.width + " × " + canvas.height;
+
+                let description;
+
+                if (difference > 0) {
+                  description =
+                    "The converted image is " +
+                    percentage.toFixed(1) +
+                    "% smaller than the original.";
+                } else if (difference < 0) {
+                  description =
+                    "The converted image is " +
+                    percentage.toFixed(1) +
+                    "% larger than the original.";
+                } else {
+                  description =
+                    "The converted image has the same file size as the original.";
+                }
+
+                document.getElementById("resultDescription").textContent =
+                  description;
+
+                const originalName = selectedImage.name.replace(
+                  /\.[^/.]+$/,
+                  "",
+                );
+
+                const safeName =
+                  originalName.replace(/[^a-zA-Z0-9_-]/g, "-") || "image";
+
+                downloadLink.href = downloadUrl;
+                downloadLink.download = safeName + "-converted." + extension;
+
+                result.style.display = "block";
+
+                showStatus(
+                  "Your image was converted successfully. You can now download it.",
+                  "success",
+                );
+
+                finishConversion();
+              },
+              selectedFormat,
+              0.92,
+            );
+          } catch (error) {
+            URL.revokeObjectURL(processingUrl);
+
+            showStatus(
+              error.message || "An unexpected conversion error occurred.",
+              "error",
+            );
+
+            finishConversion();
+          }
         };
 
-        img.onerror = () => {
-          result.textContent =
-            "Could not load this image. Please choose another file.";
+        image.onerror = () => {
+          URL.revokeObjectURL(processingUrl);
+
+          showStatus(
+            "Could not load this image. Please select another file.",
+            "error",
+          );
+
+          finishConversion();
         };
 
-        img.src = URL.createObjectURL(selectedImage);
+        image.src = processingUrl;
       });
+
+      resetButton.addEventListener("click", resetTool);
     </script>
   </body>
 </html>
-```
