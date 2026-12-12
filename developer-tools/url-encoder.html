@@ -1,38 +1,55 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>URL Encoder and Decoder - Nepal Smart Tools</title>
+    <title>URL Encoder and Decoder Online - Nepal Smart Tools</title>
     <meta
       name="description"
-      content="Encode and decode URLs online for free."
+      content="Encode and decode URLs and text online for free. Convert special characters, Nepali text and query parameters with this URL encoding tool."
     />
-
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/developer-tools/url-encoder-decoder.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
       .tool-box {
-        max-width: 850px;
+        max-width: 1000px;
         margin: 30px auto;
         padding: 25px;
-        background: white;
+        background: #fff;
         border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
       }
 
-      textarea {
+      .tool-description {
+        color: #526174;
+        line-height: 1.7;
+      }
+
+      .editor-label {
+        display: block;
+        margin: 18px 0 8px;
+        font-weight: 600;
+      }
+
+      .editor {
         width: 100%;
         min-height: 180px;
         padding: 15px;
-        border: 1px solid #ccc;
+        border: 1px solid #ccd5e1;
         border-radius: 8px;
         box-sizing: border-box;
-        font-family: monospace;
-        font-size: 15px;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 14px;
+        line-height: 1.6;
         resize: vertical;
+        background: #fbfcfe;
+        color: #172033;
       }
 
       .actions {
@@ -43,21 +60,121 @@
       }
 
       .actions button {
-        padding: 11px 18px;
-        border: none;
-        border-radius: 6px;
+        padding: 11px 17px;
+        border: 0;
+        border-radius: 7px;
         background: #0759c7;
-        color: white;
+        color: #fff;
         cursor: pointer;
+        font-weight: 600;
       }
 
       .actions button:hover {
         background: #06449a;
       }
 
+      .actions .secondary {
+        background: #475569;
+      }
+      .actions .secondary:hover {
+        background: #334155;
+      }
+
+      .actions .clear-btn {
+        background: #dc3545;
+      }
+      .actions .clear-btn:hover {
+        background: #b02a37;
+      }
+
+      .mode-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin: 15px 0;
+      }
+
+      .mode-options label {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        cursor: pointer;
+      }
+
       #status {
+        min-height: 24px;
         margin-top: 12px;
-        font-weight: bold;
+        font-weight: 600;
+      }
+
+      .success {
+        color: #15803d;
+      }
+      .error {
+        color: #dc2626;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .stat {
+        padding: 14px;
+        border: 1px solid #e1e7ef;
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+
+      .stat strong {
+        display: block;
+        color: #0759c7;
+        font-size: 21px;
+      }
+
+      .content-section {
+        margin-top: 30px;
+        line-height: 1.75;
+      }
+
+      .content-section h2 {
+        margin-bottom: 10px;
+      }
+      .content-section h3 {
+        margin-top: 20px;
+      }
+
+      .example-code {
+        padding: 14px;
+        overflow-x: auto;
+        background: #f1f5f9;
+        border-radius: 8px;
+        font-family: Consolas, monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .note {
+        padding: 13px;
+        border-left: 4px solid #0759c7;
+        background: #eff6ff;
+        border-radius: 5px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 600px) {
+        .tool-box {
+          margin: 15px;
+          padding: 16px;
+        }
+        .actions button {
+          flex: 1 1 130px;
+        }
+        .editor {
+          min-height: 160px;
+        }
       }
     </style>
   </head>
@@ -66,7 +183,6 @@
     <header class="header">
       <div class="container navbar">
         <a href="../index.html" class="logo">🇳🇵 Nepal Smart Tools</a>
-
         <nav>
           <a href="../index.html">Home</a>
           <a href="index.html">Developer Tools</a>
@@ -78,31 +194,215 @@
       <section class="tool-box">
         <h1>URL Encoder and Decoder</h1>
 
-        <p>Encode special characters in URLs or decode encoded URLs.</p>
+        <p class="tool-description">
+          Convert special characters into URL-safe encoded text or decode
+          percent-encoded strings back into readable text. This tool supports
+          query parameters, Nepali Unicode characters and emojis.
+        </p>
 
-        <h3>Enter Your Text or URL</h3>
+        <h2>Encoding Mode</h2>
+
+        <div class="mode-options">
+          <label>
+            <input type="radio" name="mode" value="component" checked />
+            URL Component
+          </label>
+
+          <label>
+            <input type="radio" name="mode" value="full" />
+            Full URL
+          </label>
+        </div>
+
+        <p>
+          URL Component is suitable for individual query parameter values. Full
+          URL preserves URL structure characters such as /, ?, # and &.
+        </p>
+
+        <label class="editor-label" for="inputText">Enter Text or URL</label>
 
         <textarea
           id="inputText"
+          class="editor"
+          spellcheck="false"
           placeholder="Example: https://example.com/search?q=hello world"
         ></textarea>
 
         <div class="actions">
-          <button onclick="encodeURL()">Encode URL</button>
-          <button onclick="decodeURL()">Decode URL</button>
-          <button onclick="copyResult()">Copy Result</button>
-          <button onclick="clearText()">Clear</button>
+          <button type="button" id="encodeBtn">Encode URL</button>
+          <button type="button" id="decodeBtn">Decode URL</button>
+          <button type="button" id="copyBtn" class="secondary">
+            Copy Result
+          </button>
+          <button type="button" id="downloadBtn" class="secondary">
+            Download Result
+          </button>
+          <button type="button" id="clearBtn" class="clear-btn">Clear</button>
         </div>
 
-        <h3>Result</h3>
+        <p id="status" role="status" aria-live="polite"></p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="inputChars">0</strong>
+            <span>Input characters</span>
+          </div>
+          <div class="stat">
+            <strong id="outputChars">0</strong>
+            <span>Result characters</span>
+          </div>
+          <div class="stat">
+            <strong id="inputBytes">0 B</strong>
+            <span>Input UTF-8 size</span>
+          </div>
+          <div class="stat">
+            <strong id="outputBytes">0 B</strong>
+            <span>Result UTF-8 size</span>
+          </div>
+        </div>
+
+        <label class="editor-label" for="outputText"
+          >Encoded or Decoded Result</label
+        >
 
         <textarea
           id="outputText"
+          class="editor"
+          spellcheck="false"
           placeholder="Your result will appear here..."
           readonly
         ></textarea>
 
-        <p id="status"></p>
+        <p class="note">
+          <strong>Important:</strong> URL encoding is not encryption. It only
+          converts characters into a representation suitable for use in URLs.
+          Never use it to protect passwords or confidential information.
+        </p>
+
+        <section class="content-section">
+          <h2>What Is URL Encoding?</h2>
+
+          <p>
+            URL encoding, also called percent encoding, is a method of
+            representing characters in a URL using percent signs followed by
+            hexadecimal values. It is used when characters need to be
+            represented safely within a URL component.
+          </p>
+
+          <p>
+            For example, a space character can be represented as %20. Characters
+            such as Nepali Unicode letters and many special symbols are
+            converted into UTF-8 bytes and then percent-encoded.
+          </p>
+
+          <h2>What Is URL Decoding?</h2>
+
+          <p>
+            URL decoding reverses percent encoding and converts encoded
+            sequences back into their original characters. It is useful when
+            inspecting query parameters, API requests and encoded links.
+          </p>
+
+          <h2>How to Use This URL Encoder</h2>
+
+          <ol>
+            <li>Enter the text, URL or query parameter.</li>
+            <li>Choose URL Component or Full URL mode.</li>
+            <li>Click Encode URL to encode your input.</li>
+            <li>
+              Click Decode URL to convert encoded text back to readable text.
+            </li>
+            <li>Copy or download the result.</li>
+          </ol>
+
+          <h2>URL Encoding Example</h2>
+
+          <p>Original text:</p>
+          <pre class="example-code">hello world</pre>
+
+          <p>Encoded URL component:</p>
+          <pre class="example-code">hello%20world</pre>
+
+          <p>Original query parameter:</p>
+          <pre class="example-code">
+https://example.com/search?q=hello world</pre
+          >
+
+          <p>Encoded full URL:</p>
+          <pre class="example-code">
+https://example.com/search?q=hello%20world</pre
+          >
+
+          <h2>URL Component vs. Full URL Encoding</h2>
+
+          <h3>URL Component Encoding</h3>
+          <p>
+            Component encoding uses JavaScript's encodeURIComponent() function.
+            It encodes reserved URL characters as well as spaces. Use it for
+            query parameter values, form values and individual pieces of a URL.
+          </p>
+
+          <h3>Full URL Encoding</h3>
+          <p>
+            Full URL encoding uses encodeURI(). It preserves characters needed
+            for URL structure, including slashes, question marks, ampersands and
+            hash symbols. It is useful when encoding a complete URL without
+            changing its basic structure.
+          </p>
+
+          <h2>Common Uses of URL Encoding</h2>
+
+          <ul>
+            <li>Preparing query parameter values for web requests.</li>
+            <li>Handling spaces and special characters in URLs.</li>
+            <li>Inspecting encoded links and API parameters.</li>
+            <li>Working with international text in web applications.</li>
+            <li>Debugging URL-related issues during development.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <h3>1. Is this URL encoder free?</h3>
+          <p>Yes. You can encode and decode text and URLs for free.</p>
+
+          <h3>2. What does %20 mean in a URL?</h3>
+          <p>
+            %20 is the percent-encoded representation of a space character in
+            UTF-8-based URL encoding.
+          </p>
+
+          <h3>3. Does URL encoding encrypt information?</h3>
+          <p>
+            No. URL encoding is a character conversion method, not encryption.
+            Encoded values can be decoded easily.
+          </p>
+
+          <h3>
+            4. What is the difference between encodeURI and encodeURIComponent?
+          </h3>
+          <p>
+            encodeURI preserves URL structure characters, while
+            encodeURIComponent also encodes reserved characters. Use the
+            component method for individual query parameter values.
+          </p>
+
+          <h3>5. Can I encode Nepali text?</h3>
+          <p>
+            Yes. This tool supports Unicode text, including Nepali characters
+            and emojis, through the browser's built-in URL encoding functions.
+          </p>
+
+          <h3>6. Why does decoding sometimes show an error?</h3>
+          <p>
+            Decoding can fail if percent-encoded sequences are incomplete or
+            contain invalid hexadecimal characters.
+          </p>
+
+          <h3>7. Is my text uploaded to a server?</h3>
+          <p>
+            No. Encoding and decoding are performed locally in your browser.
+          </p>
+        </section>
       </section>
     </main>
 
@@ -113,73 +413,149 @@
     </footer>
 
     <script>
-      function encodeURL() {
-        var input = document.getElementById("inputText").value;
-        var output = document.getElementById("outputText");
-        var status = document.getElementById("status");
+      const input = document.getElementById("inputText");
+      const output = document.getElementById("outputText");
+      const status = document.getElementById("status");
 
-        if (input === "") {
-          status.innerHTML = "Please enter some text or URL.";
-          status.style.color = "red";
+      function showStatus(text, success = true) {
+        status.textContent = text;
+        status.className = success ? "success" : "error";
+      }
+
+      function getMode() {
+        return document.querySelector('input[name="mode"]:checked').value;
+      }
+
+      function updateStats() {
+        const inputText = input.value;
+        const outputText = output.value;
+
+        document.getElementById("inputChars").textContent = inputText.length;
+        document.getElementById("outputChars").textContent = outputText.length;
+
+        document.getElementById("inputBytes").textContent = formatBytes(
+          new TextEncoder().encode(inputText).length,
+        );
+
+        document.getElementById("outputBytes").textContent = formatBytes(
+          new TextEncoder().encode(outputText).length,
+        );
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        return (bytes / 1024).toFixed(2) + " KB";
+      }
+
+      function encodeURL() {
+        if (input.value.length === 0) {
+          showStatus("Please enter text or a URL first.", false);
           return;
         }
 
         try {
-          output.value = encodeURIComponent(input);
+          const mode = getMode();
 
-          status.innerHTML = "URL encoded successfully!";
-          status.style.color = "green";
+          output.value =
+            mode === "component"
+              ? encodeURIComponent(input.value)
+              : encodeURI(input.value);
+
+          updateStats();
+          showStatus("Text encoded successfully.");
         } catch (error) {
-          status.innerHTML = "Unable to encode the text.";
-          status.style.color = "red";
+          showStatus("Unable to encode this input.", false);
         }
       }
 
       function decodeURL() {
-        var input = document.getElementById("inputText").value;
-        var output = document.getElementById("outputText");
-        var status = document.getElementById("status");
-
-        if (input === "") {
-          status.innerHTML = "Please enter encoded text.";
-          status.style.color = "red";
+        if (input.value.length === 0) {
+          showStatus("Please enter encoded text first.", false);
           return;
         }
 
         try {
-          output.value = decodeURIComponent(input);
+          const mode = getMode();
 
-          status.innerHTML = "URL decoded successfully!";
-          status.style.color = "green";
+          output.value =
+            mode === "component"
+              ? decodeURIComponent(input.value)
+              : decodeURI(input.value);
+
+          updateStats();
+          showStatus("Text decoded successfully.");
         } catch (error) {
-          status.innerHTML = "Invalid encoded URL.";
-          status.style.color = "red";
+          showStatus(
+            "Invalid encoded input. Check the percent-encoded characters.",
+            false,
+          );
         }
       }
 
-      function copyResult() {
-        var output = document.getElementById("outputText");
-        var status = document.getElementById("status");
-
-        if (output.value === "") {
-          status.innerHTML = "Nothing to copy.";
-          status.style.color = "red";
+      async function copyResult() {
+        if (!output.value) {
+          showStatus("There is no result to copy.", false);
           return;
         }
 
-        output.select();
-        document.execCommand("copy");
+        try {
+          await navigator.clipboard.writeText(output.value);
+          showStatus("Result copied to clipboard.");
+        } catch (error) {
+          output.focus();
+          output.select();
 
-        status.innerHTML = "Result copied!";
-        status.style.color = "green";
+          const copied = document.execCommand("copy");
+
+          showStatus(
+            copied
+              ? "Result copied to clipboard."
+              : "Unable to copy. Please copy manually.",
+            copied,
+          );
+        }
+      }
+
+      function downloadResult() {
+        if (!output.value) {
+          showStatus("There is no result to download.", false);
+          return;
+        }
+
+        const blob = new Blob([output.value], {
+          type: "text/plain;charset=utf-8",
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "url-result.txt";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+
+        showStatus("Result download started.");
       }
 
       function clearText() {
-        document.getElementById("inputText").value = "";
-        document.getElementById("outputText").value = "";
-        document.getElementById("status").innerHTML = "";
+        input.value = "";
+        output.value = "";
+        updateStats();
+        showStatus("Input and result have been cleared.");
       }
+
+      document.getElementById("encodeBtn").addEventListener("click", encodeURL);
+      document.getElementById("decodeBtn").addEventListener("click", decodeURL);
+      document.getElementById("copyBtn").addEventListener("click", copyResult);
+      document
+        .getElementById("downloadBtn")
+        .addEventListener("click", downloadResult);
+      document.getElementById("clearBtn").addEventListener("click", clearText);
+
+      input.addEventListener("input", updateStats);
+      updateStats();
     </script>
   </body>
 </html>
-```
