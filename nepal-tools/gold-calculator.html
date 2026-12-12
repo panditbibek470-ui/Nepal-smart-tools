@@ -1,67 +1,102 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Gold Calculator Nepal - Nepal Smart Tools</title>
     <meta
       name="description"
-      content="Calculate gold prices in Nepal using weight, purity and price per tola."
+      content="Calculate estimated gold value in Nepal using weight in tola or grams, gold purity and 24K price per tola. Free gold calculator with NPR results."
     />
-
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/nepal-tools/gold-calculator.html"
+    />
+    <title>
+      Gold Calculator Nepal - Calculate Gold Price in NPR | Nepal Smart Tools
+    </title>
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
       .tool-box {
-        max-width: 750px;
+        max-width: 800px;
         margin: 30px auto;
         padding: 25px;
-        background: white;
+        background: #fff;
         border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+      }
+
+      .tool-box h1 {
+        margin-top: 0;
       }
 
       .form-group {
         margin: 18px 0;
       }
 
-      label {
+      .tool-box label {
         display: block;
         margin-bottom: 8px;
-        font-weight: bold;
+        font-weight: 600;
       }
 
-      input,
-      select {
+      .tool-box input,
+      .tool-box select {
+        display: block;
         width: 100%;
         padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
+        border: 1px solid #ccd3df;
+        border-radius: 7px;
         box-sizing: border-box;
         font-size: 16px;
+        background: #fff;
       }
 
-      button {
+      .tool-box input:focus,
+      .tool-box select:focus {
+        outline: 2px solid rgba(23, 105, 224, 0.2);
+        border-color: #1769e0;
+      }
+
+      .tool-box button {
+        display: inline-block;
         padding: 12px 20px;
+        margin: 12px 7px 0 0;
         border: none;
-        border-radius: 6px;
-        background: #0759c7;
-        color: white;
+        border-radius: 7px;
+        background: #1769e0;
+        color: #fff;
+        font-weight: 600;
         cursor: pointer;
-        margin-top: 15px;
       }
 
-      button:hover {
-        background: #06449a;
+      .tool-box button:hover {
+        background: #1055b8;
+      }
+
+      .tool-box button.secondary {
+        background: #eef3fa;
+        color: #174a85;
+        border: 1px solid #d5e0ef;
+      }
+
+      .tool-box button.secondary:hover {
+        background: #e0eafa;
+      }
+
+      .help-text {
+        color: #657184;
+        font-size: 14px;
+        line-height: 1.65;
       }
 
       .result {
         margin-top: 25px;
         padding: 20px;
-        background: #eef5ff;
-        border-radius: 8px;
+        background: #f2f7ff;
+        border: 1px solid #dce8f8;
+        border-radius: 9px;
         line-height: 1.8;
         overflow-wrap: anywhere;
       }
@@ -70,8 +105,93 @@
         color: #0759c7;
       }
 
-      #status {
-        font-weight: bold;
+      .result-total {
+        margin: 15px 0;
+        padding: 15px;
+        background: #fff;
+        border: 1px solid #dce8f8;
+        border-radius: 8px;
+      }
+
+      .result-total strong {
+        display: block;
+        margin-top: 5px;
+        color: #0759c7;
+        font-size: 25px;
+      }
+
+      .breakdown {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+
+      .breakdown td {
+        padding: 10px 5px;
+        border-bottom: 1px solid #dce5f1;
+        text-align: left;
+      }
+
+      .breakdown td:last-child {
+        text-align: right;
+        font-weight: 600;
+      }
+
+      .status {
+        min-height: 24px;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+
+      .content-section {
+        max-width: 800px;
+        margin: 25px auto;
+        padding: 24px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .content-section h2 {
+        margin-top: 0;
+      }
+
+      .content-section h3 {
+        margin-bottom: 6px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #4d596a;
+        line-height: 1.75;
+      }
+
+      .content-section li {
+        margin-bottom: 6px;
+      }
+
+      .formula {
+        padding: 14px;
+        margin: 12px 0;
+        background: #f5f8fc;
+        border-left: 3px solid #1769e0;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 600px) {
+        .tool-box,
+        .content-section {
+          padding: 17px;
+        }
+
+        .result {
+          padding: 15px;
+        }
+
+        .result-total strong {
+          font-size: 21px;
+        }
       }
     </style>
   </head>
@@ -88,62 +208,269 @@
     </header>
 
     <main class="container">
-      <section class="tool-box">
+      <section class="hero">
         <h1>🥇 Gold Calculator Nepal</h1>
-
         <p>
-          Calculate the estimated value of gold using weight, purity and price
-          per tola.
+          Estimate the value of gold in Nepal using its weight, purity and
+          24-karat gold price per tola. Calculate values in Nepali rupees (NPR).
+        </p>
+      </section>
+
+      <section class="tool-box">
+        <h2>Calculate Gold Value</h2>
+
+        <p class="help-text">
+          Enter the 24K gold price per tola from a current market source. This
+          calculator uses your entered price to estimate the gold value.
         </p>
 
-        <div class="form-group">
-          <label for="weight">Gold Weight</label>
-          <input
-            type="number"
-            id="weight"
-            min="0"
-            step="any"
-            placeholder="Enter gold weight"
-          />
-        </div>
+        <form id="goldForm" novalidate>
+          <div class="form-group">
+            <label for="weight">Gold Weight</label>
+            <input
+              type="number"
+              id="weight"
+              min="0.000001"
+              step="any"
+              placeholder="Example: 5"
+              required
+            />
+          </div>
 
-        <div class="form-group">
-          <label for="unit">Weight Unit</label>
-          <select id="unit">
-            <option value="tola">Tola</option>
-            <option value="gram">Gram</option>
-          </select>
-        </div>
+          <div class="form-group">
+            <label for="unit">Weight Unit</label>
+            <select id="unit">
+              <option value="tola">Tola</option>
+              <option value="gram">Gram</option>
+            </select>
+          </div>
 
-        <div class="form-group">
-          <label for="purity">Gold Purity</label>
-          <select id="purity">
-            <option value="24">24 Karat (99.9%)</option>
-            <option value="22">22 Karat (91.67%)</option>
-            <option value="18">18 Karat (75%)</option>
-          </select>
-        </div>
+          <div class="form-group">
+            <label for="purity">Gold Purity</label>
+            <select id="purity">
+              <option value="24">24 Karat (24K)</option>
+              <option value="22">22 Karat (22K)</option>
+              <option value="18">18 Karat (18K)</option>
+            </select>
+            <p class="help-text">
+              Select the karat value stamped or specified for your gold.
+            </p>
+          </div>
 
-        <div class="form-group">
-          <label for="price">24K Gold Price Per Tola (NPR)</label>
-          <input
-            type="number"
-            id="price"
-            min="0"
-            step="any"
-            placeholder="Enter current 24K gold price"
-          />
-        </div>
+          <div class="form-group">
+            <label for="price">24K Gold Price Per Tola (NPR)</label>
+            <input
+              type="number"
+              id="price"
+              min="0.01"
+              step="any"
+              placeholder="Enter current 24K price"
+              required
+            />
+          </div>
 
-        <button onclick="calculateGold()">Calculate Gold Price</button>
-        <button onclick="clearCalculator()">Clear</button>
+          <button type="submit">Calculate Gold Value</button>
+          <button type="reset" class="secondary">Clear</button>
+        </form>
 
-        <div class="result" id="result">
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <div class="result" id="result" aria-live="polite">
           <h2>Calculation Result</h2>
-          Enter your details and calculate.
+          <p>
+            Enter your gold weight, purity and 24K price per tola to calculate
+            the estimated value.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>How to Use the Gold Calculator</h2>
+        <ol>
+          <li>Enter the weight of your gold jewellery or gold item.</li>
+          <li>Select whether the weight is measured in tola or grams.</li>
+          <li>Select the gold purity: 24K, 22K or 18K.</li>
+          <li>Enter the current 24K gold price per tola in Nepalese rupees.</li>
+          <li>Click Calculate Gold Value.</li>
+          <li>
+            Review the converted weight, purity-adjusted price and estimated
+            total.
+          </li>
+        </ol>
+      </section>
+
+      <section class="content-section">
+        <h2>Understanding Gold Measurement in Nepal</h2>
+        <p>
+          Gold in Nepal is commonly quoted and traded using the tola unit. Gold
+          weight can also be measured in grams, especially when weighing
+          individual jewellery items.
+        </p>
+
+        <h3>How many grams are in one tola?</h3>
+        <p>
+          One tola is approximately equal to 11.6638 grams. This calculator uses
+          that conversion to calculate gold weight in either unit.
+        </p>
+
+        <div class="formula">
+          <strong>1 Tola = 11.6638 Grams</strong>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>What Does Gold Purity Mean?</h2>
+        <p>
+          Gold purity indicates how much pure gold is present in a metal
+          mixture. Karat is a commonly used measurement of gold purity.
+        </p>
+
+        <h3>24 Karat Gold</h3>
+        <p>
+          24K represents nearly pure gold. It is commonly used as the reference
+          for quoted gold prices.
+        </p>
+
+        <h3>22 Karat Gold</h3>
+        <p>
+          22K gold contains 22 parts gold out of 24 parts. It is commonly used
+          in jewellery.
+        </p>
+
+        <h3>18 Karat Gold</h3>
+        <p>
+          18K gold contains 18 parts gold out of 24 parts, with the remaining
+          portion consisting of other metals.
+        </p>
+
+        <div class="formula">**Purity factor = Karat ÷ 24**</div>
+      </section>
+
+      <section class="content-section">
+        <h2>Gold Price Calculation Formula</h2>
+        <p>
+          The calculator first converts the entered weight into tola. It then
+          adjusts the entered 24K price according to the selected purity.
+        </p>
+
+        <div class="formula">
+          <strong>Step 1: Convert weight into tola</strong>
+          <p>Weight in tola = Weight in grams ÷ 11.6638</p>
         </div>
 
-        <p id="status"></p>
+        <div class="formula">
+          <strong>Step 2: Calculate purity-adjusted price</strong>
+          <p>Price per tola = 24K price × (Selected karat ÷ 24)</p>
+        </div>
+
+        <div class="formula">
+          <strong>Step 3: Calculate estimated gold value</strong>
+          <p>Total value = Weight in tola × Purity-adjusted price per tola</p>
+        </div>
+
+        <h3>Example calculation</h3>
+        <p>
+          Suppose the entered 24K gold price is NPR 200,000 per tola and the
+          gold weighs 2 tola at 22K purity.
+        </p>
+        <ul>
+          <li>Weight: 2 tola</li>
+          <li>Purity: 22K</li>
+          <li>Adjusted price: NPR 200,000 × 22 ÷ 24</li>
+          <li>Estimated value: NPR 366,666.67</li>
+        </ul>
+        <p class="help-text">
+          This is an illustrative calculation, not a current gold market quote.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Factors That Affect the Final Jewellery Price</h2>
+        <p>
+          The estimated gold value is not necessarily the final price you pay at
+          a jewellery shop. The final amount can depend on several additional
+          factors:
+        </p>
+        <ul>
+          <li>
+            <strong>Market rate:</strong> The gold rate used by the jeweller.
+          </li>
+          <li><strong>Purity:</strong> The actual gold content of the item.</li>
+          <li>
+            <strong>Making charges:</strong> The cost of designing and producing
+            jewellery.
+          </li>
+          <li><strong>Wastage:</strong> Any applicable wastage charge.</li>
+          <li>
+            <strong>Taxes and fees:</strong> Applicable government taxes and
+            other charges.
+          </li>
+          <li>
+            <strong>Stones and other materials:</strong> Their cost may be
+            calculated separately.
+          </li>
+        </ul>
+        <p>
+          Always ask the jeweller for a complete price breakdown before
+          purchasing or selling gold.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>1. Is this Gold Calculator Nepal free?</h3>
+        <p>Yes. You can use the calculator without paying a fee.</p>
+
+        <h3>2. Does this calculator show live gold prices?</h3>
+        <p>
+          No. You must enter the 24K price per tola yourself. The result is
+          based on the price you provide.
+        </p>
+
+        <h3>3. How many grams are in one tola?</h3>
+        <p>One tola is approximately 11.6638 grams.</p>
+
+        <h3>4. How is 22K gold value calculated?</h3>
+        <p>
+          The 24K price is multiplied by 22 and divided by 24, then multiplied
+          by the gold weight in tola.
+        </p>
+
+        <h3>5. What is the difference between 22K and 24K gold?</h3>
+        <p>
+          24K is nearly pure gold, while 22K contains 22 parts gold out of 24
+          parts.
+        </p>
+
+        <h3>6. Can I calculate gold price using grams?</h3>
+        <p>
+          Yes. Select Gram as the weight unit. The calculator automatically
+          converts grams into tola.
+        </p>
+
+        <h3>7. Does the result include jewellery making charges?</h3>
+        <p>
+          No. The result estimates the gold value only. Making charges, wastage,
+          taxes and other fees are excluded.
+        </p>
+
+        <h3>8. Can I use this calculator when selling gold?</h3>
+        <p>
+          You can use it for a basic estimated value. Actual selling prices may
+          differ because of purity testing, deductions and the buyer's rate.
+        </p>
+
+        <h3>9. Does the calculator include gemstones?</h3>
+        <p>
+          No. Gemstones and other materials are not included in the gold value.
+        </p>
+
+        <h3>10. Is the calculated price guaranteed?</h3>
+        <p>
+          No. It is an estimate based on the weight, purity and price you enter.
+          Confirm the final rate with a jeweller.
+        </p>
       </section>
     </main>
 
@@ -154,70 +481,155 @@
     </footer>
 
     <script>
-      function calculateGold() {
-        var weight = Number(document.getElementById("weight").value);
-        var unit = document.getElementById("unit").value;
-        var purity = Number(document.getElementById("purity").value);
-        var price = Number(document.getElementById("price").value);
+      const goldForm = document.getElementById("goldForm");
+      const weightInput = document.getElementById("weight");
+      const unitInput = document.getElementById("unit");
+      const purityInput = document.getElementById("purity");
+      const priceInput = document.getElementById("price");
+      const result = document.getElementById("result");
+      const status = document.getElementById("status");
 
-        var result = document.getElementById("result");
-        var status = document.getElementById("status");
+      const GRAMS_PER_TOLA = 11.6638;
 
-        if (
-          !Number.isFinite(weight) ||
-          weight <= 0 ||
-          !Number.isFinite(price) ||
-          price <= 0
-        ) {
-          status.textContent = "Please enter a valid weight and gold price.";
-          status.style.color = "red";
+      const nprFormatter = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "NPR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+
+      function formatNPR(value) {
+        return nprFormatter.format(value);
+      }
+
+      function showMessage(message, isError = false) {
+        status.textContent = message;
+        status.style.color = isError ? "#c62828" : "#287443";
+      }
+
+      function addResultRow(label, value) {
+        const row = document.createElement("tr");
+        const labelCell = document.createElement("td");
+        const valueCell = document.createElement("td");
+
+        labelCell.textContent = label;
+        valueCell.textContent = value;
+
+        row.append(labelCell, valueCell);
+        return row;
+      }
+
+      goldForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const weight = Number(weightInput.value);
+        const unit = unitInput.value;
+        const purity = Number(purityInput.value);
+        const price = Number(priceInput.value);
+
+        if (!weightInput.value.trim() || !priceInput.value.trim()) {
+          showMessage(
+            "Please enter both gold weight and 24K gold price.",
+            true,
+          );
           return;
         }
 
-        // 1 tola = approximately 11.6638 grams
-        var weightInTola = unit === "gram" ? weight / 11.6638 : weight;
+        if (!Number.isFinite(weight) || weight <= 0) {
+          showMessage(
+            "Please enter a valid gold weight greater than zero.",
+            true,
+          );
+          return;
+        }
 
-        // Adjust the 24K price according to selected purity
-        var purityFactor = purity / 24;
-        var pricePerTola = price * purityFactor;
+        if (!Number.isFinite(price) || price <= 0) {
+          showMessage(
+            "Please enter a valid 24K gold price greater than zero.",
+            true,
+          );
+          return;
+        }
 
-        var totalPrice = weightInTola * pricePerTola;
-        var weightInGrams = weightInTola * 11.6638;
+        if (![24, 22, 18].includes(purity)) {
+          showMessage("Please select a valid gold purity.", true);
+          return;
+        }
 
-        result.innerHTML =
-          "<h2>Calculation Result</h2>" +
-          "<p><strong>Gold Weight:</strong> " +
-          weight +
-          " " +
-          unit +
-          "</p>" +
-          "<p><strong>Weight in grams:</strong> " +
-          weightInGrams.toFixed(3) +
-          " g</p>" +
-          "<p><strong>Gold Purity:</strong> " +
-          purity +
-          "K</p>" +
-          "<p><strong>Adjusted Price Per Tola:</strong> NPR " +
-          pricePerTola.toLocaleString("en-IN", { maximumFractionDigits: 2 }) +
-          "</p>" +
-          "<h2>Estimated Total: NPR " +
-          totalPrice.toLocaleString("en-IN", { maximumFractionDigits: 2 }) +
-          "</h2>";
+        if (!["tola", "gram"].includes(unit)) {
+          showMessage("Please select a valid weight unit.", true);
+          return;
+        }
 
-        status.textContent = "Calculation completed successfully!";
-        status.style.color = "green";
-      }
+        const weightInTola = unit === "gram" ? weight / GRAMS_PER_TOLA : weight;
 
-      function clearCalculator() {
-        document.getElementById("weight").value = "";
-        document.getElementById("unit").value = "tola";
-        document.getElementById("purity").value = "24";
-        document.getElementById("price").value = "";
-        document.getElementById("result").innerHTML =
-          "<h2>Calculation Result</h2>Enter your details and calculate.";
-        document.getElementById("status").textContent = "";
-      }
+        const weightInGrams = weightInTola * GRAMS_PER_TOLA;
+        const purityFactor = purity / 24;
+        const adjustedPrice = price * purityFactor;
+        const totalValue = weightInTola * adjustedPrice;
+
+        if (!Number.isFinite(totalValue) || totalValue <= 0) {
+          showMessage(
+            "Unable to calculate this value. Please check your inputs.",
+            true,
+          );
+          return;
+        }
+
+        const heading = document.createElement("h2");
+        heading.textContent = "Gold Value Estimate";
+
+        const totalBox = document.createElement("div");
+        totalBox.className = "result-total";
+
+        const totalLabel = document.createElement("span");
+        totalLabel.textContent = "Estimated total gold value";
+
+        const totalAmount = document.createElement("strong");
+        totalAmount.textContent = formatNPR(totalValue);
+
+        totalBox.append(totalLabel, totalAmount);
+
+        const table = document.createElement("table");
+        table.className = "breakdown";
+
+        const tbody = document.createElement("tbody");
+
+        tbody.append(
+          addResultRow("Entered weight", weight + " " + unit),
+          addResultRow("Weight in grams", weightInGrams.toFixed(4) + " g"),
+          addResultRow("Weight in tola", weightInTola.toFixed(4) + " tola"),
+          addResultRow("Gold purity", purity + "K"),
+          addResultRow("Purity factor", (purityFactor * 100).toFixed(2) + "%"),
+          addResultRow("Entered 24K price per tola", formatNPR(price)),
+          addResultRow("Adjusted price per tola", formatNPR(adjustedPrice)),
+        );
+
+        table.appendChild(tbody);
+
+        const note = document.createElement("p");
+        note.className = "help-text";
+        note.textContent =
+          "This is an estimated gold value only. Making charges, wastage, taxes, gemstones and other fees are not included.";
+
+        result.replaceChildren(heading, totalBox, table, note);
+
+        showMessage("Gold value calculated successfully.");
+      });
+
+      goldForm.addEventListener("reset", () => {
+        result.replaceChildren();
+
+        const heading = document.createElement("h2");
+        heading.textContent = "Calculation Result";
+
+        const message = document.createElement("p");
+        message.textContent =
+          "Enter your gold weight, purity and 24K price per tola to calculate the estimated value.";
+
+        result.append(heading, message);
+        showMessage("");
+      });
     </script>
   </body>
 </html>
-```
