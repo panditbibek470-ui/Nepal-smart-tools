@@ -1,75 +1,256 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Word Counter - Nepal Smart Tools</title>
+
+    <title>
+      Word Counter Online - Count Words and Characters | Nepal Smart Tools
+    </title>
     <meta
       name="description"
-      content="Count words, characters, sentences and paragraphs online for free."
+      content="Count words, characters, sentences, paragraphs and lines online for free. Check reading time, speaking time and average word length with Nepal Smart Tools."
+    />
+    <meta
+      name="keywords"
+      content="word counter, online word counter, character counter, sentence counter, paragraph counter, reading time calculator"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/text-tools/word-counter.html"
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
-      .word-tool {
-        max-width: 750px;
-        margin: 40px auto;
-        padding: 25px;
-        background: white;
+      .word-page {
+        max-width: 900px;
+        margin: 35px auto;
+        padding: 0 16px 50px;
+        color: #243247;
+      }
+
+      .word-card,
+      .info-card {
+        background: #fff;
+        border: 1px solid #e1e8f0;
         border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px rgba(25, 55, 90, 0.05);
       }
 
-      .word-tool h1 {
-        text-align: center;
+      .word-card h1 {
+        margin: 0 0 10px;
         color: #1769aa;
+        font-size: 30px;
+        text-align: center;
       }
 
-      .word-tool textarea {
+      .page-intro {
+        max-width: 680px;
+        margin: 0 auto 24px;
+        color: #5d6b7c;
+        text-align: center;
+        line-height: 1.7;
+      }
+
+      .field-label {
+        display: block;
+        margin: 16px 0 8px;
+        font-weight: 600;
+      }
+
+      .word-page textarea {
+        display: block;
         width: 100%;
-        min-height: 220px;
-        padding: 15px;
+        min-height: 230px;
+        padding: 14px;
         box-sizing: border-box;
-        border: 1px solid #ccc;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
-        font-size: 16px;
+        background: #fff;
+        color: #243247;
+        font:
+          15px/1.7 Arial,
+          sans-serif;
         resize: vertical;
+      }
+
+      .word-page textarea:focus {
+        outline: 2px solid rgba(23, 105, 170, 0.18);
+        border-color: #1769aa;
+      }
+
+      .input-meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 7px;
+        color: #64748b;
+        font-size: 13px;
+      }
+
+      .stats-heading {
+        margin: 25px 0 12px;
+        color: #334155;
+        font-size: 19px;
       }
 
       .word-stats {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
-        margin-top: 20px;
       }
 
       .stat {
-        background: #eaf4ff;
-        padding: 18px;
-        text-align: center;
+        padding: 16px 10px;
+        background: #f0f6fc;
+        border: 1px solid #dfebf6;
         border-radius: 8px;
+        text-align: center;
       }
 
       .stat h3 {
-        color: #1769aa;
         margin: 0 0 8px;
+        color: #526174;
+        font-size: 13px;
+        font-weight: 600;
       }
 
       .stat p {
-        font-size: 24px;
-        font-weight: bold;
         margin: 0;
+        color: #1769aa;
+        font-size: 25px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
       }
 
-      .word-tool button {
-        padding: 12px 20px;
-        margin-top: 15px;
-        border: none;
+      .stat small {
+        display: block;
+        margin-top: 5px;
+        color: #64748b;
+        font-size: 11px;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .word-page button {
+        padding: 11px 17px;
+        border: 0;
         border-radius: 7px;
         background: #1769aa;
         color: white;
+        font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
+      }
+
+      .word-page button:hover {
+        filter: brightness(0.94);
+      }
+
+      .word-page button:focus-visible {
+        outline: 3px solid #94c5ed;
+        outline-offset: 2px;
+      }
+
+      .word-page button.secondary {
+        background: #526174;
+      }
+
+      .word-page button.success {
+        background: #16834a;
+      }
+
+      .status-message {
+        min-height: 22px;
+        margin-top: 12px;
+        color: #1769aa;
+        font-size: 14px;
+      }
+
+      .info-card h2 {
+        margin: 0 0 12px;
+        color: #1769aa;
+        font-size: 21px;
+      }
+
+      .info-card h3 {
+        margin: 20px 0 8px;
+        color: #334155;
+        font-size: 17px;
+      }
+
+      .info-card p,
+      .info-card li {
+        color: #526174;
+        line-height: 1.75;
+      }
+
+      .info-card ul {
+        padding-left: 22px;
+      }
+
+      .example-block {
+        padding: 14px;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+        background: #f7f9fc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font:
+          14px/1.8 Consolas,
+          "Courier New",
+          monospace;
+        white-space: pre-wrap;
+      }
+
+      .faq-item {
+        padding: 14px 0;
+        border-bottom: 1px solid #e8edf3;
+      }
+
+      .faq-item:last-child {
+        border-bottom: 0;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 7px;
+      }
+
+      .faq-item p {
+        margin: 0;
+      }
+
+      @media (max-width: 650px) {
+        .word-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 420px) {
+        .word-card,
+        .info-card {
+          padding: 17px;
+        }
+
+        .word-card h1 {
+          font-size: 25px;
+        }
+
+        .word-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .button-row button {
+          flex: 1 1 100%;
+        }
       }
     </style>
   </head>
@@ -85,79 +266,442 @@
       </div>
     </header>
 
-    <main class="word-tool">
-      <h1>Word Counter</h1>
-      <p>Enter or paste your text below to count words and characters.</p>
+    <main class="word-page">
+      <section class="word-card">
+        <h1>Word Counter</h1>
 
-      <textarea
-        id="textInput"
-        placeholder="Start typing or paste your text here..."
-      ></textarea>
+        <p class="page-intro">
+          Count words, characters, sentences and paragraphs in your text. Check
+          estimated reading time and other useful writing statistics instantly
+          as you type.
+        </p>
 
-      <div class="word-stats">
-        <div class="stat">
-          <h3>Words</h3>
-          <p id="words">0</p>
+        <label class="field-label" for="textInput"
+          >Enter or paste your text</label
+        >
+
+        <textarea
+          id="textInput"
+          placeholder="Start typing or paste your text here..."
+          spellcheck="false"
+        ></textarea>
+
+        <div class="input-meta">
+          <span id="liveWords">0 words</span>
+          <span>Statistics update automatically.</span>
         </div>
 
-        <div class="stat">
-          <h3>Characters</h3>
-          <p id="characters">0</p>
+        <h2 class="stats-heading">Text Statistics</h2>
+
+        <div class="word-stats">
+          <div class="stat">
+            <h3>Words</h3>
+            <p id="words">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Characters</h3>
+            <p id="characters">0</p>
+            <small>Including spaces</small>
+          </div>
+
+          <div class="stat">
+            <h3>Characters Without Whitespace</h3>
+            <p id="noSpaces">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Sentences</h3>
+            <p id="sentences">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Paragraphs</h3>
+            <p id="paragraphs">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Lines</h3>
+            <p id="lines">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Reading Time</h3>
+            <p id="readingTime">0 min</p>
+            <small>Based on 200 words per minute</small>
+          </div>
+
+          <div class="stat">
+            <h3>Speaking Time</h3>
+            <p id="speakingTime">0 min</p>
+            <small>Based on 130 words per minute</small>
+          </div>
+
+          <div class="stat">
+            <h3>Average Word Length</h3>
+            <p id="averageLength">0</p>
+            <small>Characters per word</small>
+          </div>
         </div>
 
-        <div class="stat">
-          <h3>No Spaces</h3>
-          <p id="noSpaces">0</p>
+        <div class="button-row">
+          <button type="button" class="success" id="copyButton">
+            Copy Text
+          </button>
+
+          <button type="button" class="secondary" id="downloadButton">
+            Download .txt
+          </button>
+
+          <button type="button" class="secondary" id="clearButton">
+            Clear Text
+          </button>
         </div>
 
-        <div class="stat">
-          <h3>Sentences</h3>
-          <p id="sentences">0</p>
+        <p
+          class="status-message"
+          id="statusMessage"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+
+      <section class="info-card">
+        <h2>What Is a Word Counter?</h2>
+
+        <p>
+          A word counter is a tool that calculates the number of words in a
+          piece of text. It can also measure characters, sentences, paragraphs
+          and other writing statistics.
+        </p>
+
+        <p>
+          Word counts are useful when preparing school assignments, college
+          reports, articles, essays, blog posts, applications and professional
+          documents. This tool updates its statistics automatically as you type
+          or edit your text.
+        </p>
+
+        <h3>How to Use This Word Counter</h3>
+
+        <ul>
+          <li>Type your text or paste it into the text box.</li>
+          <li>View the word and character counts instantly.</li>
+          <li>Check sentences, paragraphs and line statistics.</li>
+          <li>Review estimated reading and speaking times.</li>
+          <li>Copy your text or download it as a text file.</li>
+          <li>Use Clear Text to start a new calculation.</li>
+        </ul>
+
+        <h3>Understanding the Statistics</h3>
+
+        <p>
+          <strong>Word Count:</strong> Counts groups of text separated by
+          whitespace.
+        </p>
+
+        <p>
+          <strong>Character Count:</strong> Counts characters, including spaces,
+          punctuation and line breaks. Unicode grapheme counting is used when
+          supported by your browser.
+        </p>
+
+        <p>
+          <strong>Characters Without Whitespace:</strong> Counts characters
+          after removing spaces, tabs and line breaks.
+        </p>
+
+        <p>
+          <strong>Sentence Count:</strong> Estimates the number of sentences by
+          identifying common sentence-ending punctuation such as periods,
+          question marks and exclamation marks.
+        </p>
+
+        <p>
+          <strong>Paragraph Count:</strong> Counts non-empty blocks of text
+          separated by one or more blank lines.
+        </p>
+
+        <p>
+          <strong>Line Count:</strong> Counts the lines in the entered text.
+        </p>
+
+        <p>
+          <strong>Reading Time:</strong> Estimates how long an average reader
+          may need to read the text at 200 words per minute.
+        </p>
+
+        <p>
+          <strong>Speaking Time:</strong> Estimates how long it may take to
+          speak the text at 130 words per minute.
+        </p>
+
+        <h3>Example</h3>
+
+        <p>Enter this sample text into the word counter:</p>
+
+        <div class="example-block">
+          Nepal is a beautiful country. It has mountains, hills and plains.
+          People from many cultures live here.
         </div>
 
-        <div class="stat">
-          <h3>Paragraphs</h3>
-          <p id="paragraphs">0</p>
-        </div>
-      </div>
+        <p>
+          The tool calculates the word, character, sentence and paragraph
+          statistics automatically.
+        </p>
 
-      <button onclick="clearText()">Clear Text</button>
+        <h3>Who Can Use a Word Counter?</h3>
+
+        <ul>
+          <li>Students checking assignment and essay word limits.</li>
+          <li>Writers preparing articles, stories and reports.</li>
+          <li>Bloggers checking the length of online content.</li>
+          <li>Content creators preparing descriptions and captions.</li>
+          <li>Professionals preparing documents and written communication.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+          <h3>1. Is this word counter free?</h3>
+          <p>
+            Yes. You can count words, characters and other text statistics
+            without paying or creating an account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. Does the word counter update automatically?</h3>
+          <p>
+            Yes. Statistics are recalculated whenever you type, paste or remove
+            text from the input box.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Are spaces included in the character count?</h3>
+          <p>
+            The Characters statistic includes spaces and line breaks. Characters
+            Without Whitespace excludes whitespace characters.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. How is reading time calculated?</h3>
+          <p>
+            Reading time is estimated using a rate of 200 words per minute.
+            Actual reading speed varies depending on the reader and the
+            difficulty of the text.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. How is speaking time calculated?</h3>
+          <p>
+            Speaking time is estimated using a rate of 130 words per minute.
+            Your actual speaking time may be different.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Does this tool support Unicode text?</h3>
+          <p>
+            Yes. It supports Unicode text, including many non-English characters
+            and emojis. Some statistics, such as word and sentence counts, are
+            estimates and may differ from specialist language-processing
+            software.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. Is my text stored or uploaded?</h3>
+          <p>
+            No. Counting is performed directly in your browser. The
+            word-counting script does not upload your entered text to a server.
+          </p>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2>About Nepal Smart Tools</h2>
+        <p>
+          Nepal Smart Tools provides practical online tools for calculations,
+          text editing and everyday digital tasks. Our tools are designed to be
+          simple to use on desktop computers, tablets and mobile devices.
+        </p>
+      </section>
     </main>
 
     <script>
       const textInput = document.getElementById("textInput");
+      const statusMessage = document.getElementById("statusMessage");
+
+      function getGraphemeCount(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter(undefined, {
+            granularity: "grapheme",
+          });
+
+          return Array.from(segmenter.segment(text)).length;
+        }
+
+        return Array.from(text).length;
+      }
+
+      function countWords(text) {
+        const trimmed = text.trim();
+        return trimmed ? trimmed.split(/\s+/u).length : 0;
+      }
+
+      function countSentences(text) {
+        const trimmed = text.trim();
+
+        if (!trimmed) return 0;
+
+        const matches = trimmed.match(/[.!?]+(?=\s|$)/gu);
+        return matches ? matches.length : 0;
+      }
+
+      function countParagraphs(text) {
+        const trimmed = text.trim();
+
+        if (!trimmed) return 0;
+
+        return trimmed
+          .split(/\r\n\s*\r\n|\n\s*\n|\r\s*\r/u)
+          .filter((paragraph) => paragraph.trim().length > 0).length;
+      }
+
+      function countLines(text) {
+        return text.length === 0 ? 0 : text.split(/\r\n|\n|\r/).length;
+      }
+
+      function formatTime(minutes) {
+        if (minutes === 0) return "0 min";
+
+        if (minutes < 1) {
+          const seconds = Math.ceil(minutes * 60);
+          return seconds + " sec";
+        }
+
+        const totalSeconds = Math.ceil(minutes * 60);
+        const wholeMinutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+
+        if (seconds === 0) {
+          return wholeMinutes + " min";
+        }
+
+        return wholeMinutes + "m " + seconds + "s";
+      }
 
       function updateCounter() {
         const text = textInput.value;
 
-        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const words = countWords(text);
+        const characters = getGraphemeCount(text);
+        const noSpaces = getGraphemeCount(text.replace(/\s/gu, ""));
+        const sentences = countSentences(text);
+        const paragraphs = countParagraphs(text);
+        const lines = countLines(text);
 
-        const characters = text.length;
+        const wordMatches = text.trim() ? text.trim().split(/\s+/u) : [];
 
-        const noSpaces = text.replace(/\s/g, "").length;
+        const totalWordCharacters = wordMatches.reduce(
+          (total, word) => total + getGraphemeCount(word),
+          0,
+        );
 
-        const sentences = text.trim()
-          ? (text.match(/[.!?]+(?=\s|$)/g) || []).length
-          : 0;
+        const averageLength = words
+          ? (totalWordCharacters / words).toFixed(1)
+          : "0";
 
-        const paragraphs = text.trim()
-          ? text.trim().split(/\n\s*\n/).length
-          : 0;
+        const readingTime = formatTime(words / 200);
+        const speakingTime = formatTime(words / 130);
 
         document.getElementById("words").textContent = words;
         document.getElementById("characters").textContent = characters;
         document.getElementById("noSpaces").textContent = noSpaces;
         document.getElementById("sentences").textContent = sentences;
         document.getElementById("paragraphs").textContent = paragraphs;
+        document.getElementById("lines").textContent = lines;
+
+        document.getElementById("readingTime").textContent = readingTime;
+        document.getElementById("speakingTime").textContent = speakingTime;
+        document.getElementById("averageLength").textContent = averageLength;
+
+        document.getElementById("liveWords").textContent =
+          words + (words === 1 ? " word" : " words");
+      }
+
+      async function copyText() {
+        if (!textInput.value) {
+          statusMessage.textContent = "Please enter some text before copying.";
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(textInput.value);
+          statusMessage.textContent = "Text copied successfully.";
+        } catch (error) {
+          textInput.focus();
+          textInput.select();
+
+          const copied = document.execCommand("copy");
+
+          statusMessage.textContent = copied
+            ? "Text copied successfully."
+            : "Copy was unavailable. Please select and copy the text manually.";
+        }
+      }
+
+      function downloadText() {
+        if (!textInput.value) {
+          statusMessage.textContent =
+            "Please enter some text before downloading.";
+          return;
+        }
+
+        const blob = new Blob([textInput.value], {
+          type: "text/plain;charset=utf-8",
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "word-counter-text.txt";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        statusMessage.textContent = "Your text download has started.";
       }
 
       function clearText() {
         textInput.value = "";
         updateCounter();
+
+        statusMessage.textContent = "";
+        textInput.focus();
       }
 
       textInput.addEventListener("input", updateCounter);
+
+      document.getElementById("copyButton").addEventListener("click", copyText);
+
+      document
+        .getElementById("downloadButton")
+        .addEventListener("click", downloadText);
+
+      document
+        .getElementById("clearButton")
+        .addEventListener("click", clearText);
+
+      updateCounter();
     </script>
   </body>
 </html>
-```
