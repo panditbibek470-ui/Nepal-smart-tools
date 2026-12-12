@@ -1,74 +1,239 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Character Counter - Nepal Smart Tools</title>
+
+    <title>
+      Free Online Character Counter - Word & Text Counter | Nepal Smart Tools
+    </title>
     <meta
       name="description"
-      content="Count characters, letters, numbers, spaces and words online for free."
+      content="Count characters, characters without spaces, words, letters, numbers, sentences, paragraphs and reading time with this free online character counter."
+    />
+    <meta
+      name="keywords"
+      content="character counter, word counter, online text counter, letter counter, sentence counter, paragraph counter"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/text-tools/character-counter.html"
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
+      .character-page {
+        max-width: 900px;
+        margin: 35px auto 60px;
+        padding: 0 18px;
+      }
+
       .character-tool {
-        max-width: 750px;
-        margin: 40px auto;
-        padding: 25px;
-        background: white;
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
         border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
 
       .character-tool h1 {
-        text-align: center;
+        margin: 0 0 10px;
         color: #1769aa;
+        font-size: 29px;
+        text-align: center;
+      }
+
+      .tool-intro {
+        margin: 0 0 25px;
+        color: #64748b;
+        text-align: center;
+        line-height: 1.7;
+      }
+
+      .character-tool label {
+        display: block;
+        margin-bottom: 9px;
+        color: #334155;
+        font-weight: 600;
       }
 
       .character-tool textarea {
+        display: block;
         width: 100%;
-        min-height: 200px;
+        min-height: 230px;
         padding: 15px;
         box-sizing: border-box;
-        border: 1px solid #ccc;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
+        background: #fff;
+        color: #1e293b;
+        font-family: inherit;
         font-size: 16px;
+        line-height: 1.7;
+        resize: vertical;
+      }
+
+      .character-tool textarea:focus {
+        outline: 2px solid rgba(23, 105, 170, 0.18);
+        border-color: #1769aa;
+      }
+
+      .stats-heading {
+        margin: 28px 0 13px;
+        color: #334155;
+        font-size: 19px;
       }
 
       .stats {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
-        margin-top: 20px;
       }
 
       .stat {
-        background: #eaf4ff;
-        padding: 18px;
+        min-width: 0;
+        padding: 17px 10px;
+        border: 1px solid #dbeafe;
         border-radius: 8px;
+        background: #eff6ff;
         text-align: center;
       }
 
       .stat h3 {
-        color: #1769aa;
-        font-size: 15px;
+        margin: 0;
+        color: #475569;
+        font-size: 14px;
+        font-weight: 600;
       }
 
       .stat p {
-        font-size: 24px;
-        font-weight: bold;
-        margin: 8px 0 0;
+        margin: 9px 0 0;
+        color: #1769aa;
+        font-size: 25px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      .character-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 20px;
       }
 
       .character-tool button {
-        padding: 12px 20px;
-        margin-top: 15px;
-        background: #1769aa;
-        color: white;
+        min-height: 45px;
+        padding: 11px 18px;
         border: none;
         border-radius: 7px;
+        background: #1769aa;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
         cursor: pointer;
+      }
+
+      .character-tool button:hover {
+        background: #12558b;
+      }
+
+      .character-tool button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 2px;
+      }
+
+      .character-tool .clear-button {
+        background: #475569;
+      }
+
+      .character-tool .clear-button:hover {
+        background: #334155;
+      }
+
+      .tool-status {
+        min-height: 22px;
+        margin: 12px 0 0;
+        color: #166534;
+        font-size: 14px;
+      }
+
+      .character-content {
+        max-width: 780px;
+        margin: 42px auto 0;
+        color: #334155;
+        line-height: 1.8;
+      }
+
+      .character-content h2 {
+        margin-top: 30px;
+        color: #1769aa;
+        font-size: 23px;
+      }
+
+      .character-content h3 {
+        margin-top: 21px;
+        color: #1e293b;
+        font-size: 18px;
+      }
+
+      .character-content ul,
+      .character-content ol {
+        padding-left: 23px;
+      }
+
+      .character-content li {
+        margin-bottom: 8px;
+      }
+
+      .example-box {
+        margin: 13px 0;
+        padding: 14px 16px;
+        border-left: 4px solid #1769aa;
+        border-radius: 5px;
+        background: #f1f5f9;
+        overflow-wrap: anywhere;
+      }
+
+      .character-faq {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .character-faq h3 {
+        margin: 0 0 7px;
+      }
+
+      .character-faq p {
+        margin: 0;
+      }
+
+      @media (max-width: 650px) {
+        .character-page {
+          margin-top: 20px;
+          padding: 0 12px;
+        }
+
+        .character-tool {
+          padding: 20px 15px;
+        }
+
+        .character-tool h1 {
+          font-size: 25px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .character-content h2 {
+          font-size: 21px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -84,62 +249,309 @@
       </div>
     </header>
 
-    <main class="character-tool">
-      <h1>Character Counter</h1>
-      <p>Type or paste text to count its characters and other details.</p>
+    <main class="character-page">
+      <section class="character-tool" aria-labelledby="tool-title">
+        <h1 id="tool-title">Online Character Counter</h1>
 
-      <textarea
-        id="inputText"
-        placeholder="Start typing or paste your text here..."
-      ></textarea>
+        <p class="tool-intro">
+          Enter or paste your text to instantly calculate characters, words,
+          letters, numbers, sentences and other useful statistics.
+        </p>
 
-      <div class="stats">
-        <div class="stat">
-          <h3>Total Characters</h3>
-          <p id="total">0</p>
+        <label for="inputText">Enter or paste your text</label>
+
+        <textarea
+          id="inputText"
+          placeholder="Start typing or paste your text here..."
+          spellcheck="true"
+        ></textarea>
+
+        <h2 class="stats-heading">Text Statistics</h2>
+
+        <div class="stats" aria-live="polite" aria-atomic="true">
+          <div class="stat">
+            <h3>Total Characters</h3>
+            <p id="total">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Characters Without Spaces</h3>
+            <p id="withoutSpaces">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Words</h3>
+            <p id="words">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Letters</h3>
+            <p id="letters">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Numbers</h3>
+            <p id="numbers">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Spaces</h3>
+            <p id="spaces">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Sentences</h3>
+            <p id="sentences">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Paragraphs</h3>
+            <p id="paragraphs">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Lines</h3>
+            <p id="lines">0</p>
+          </div>
+
+          <div class="stat">
+            <h3>Reading Time</h3>
+            <p id="readingTime">0 min</p>
+          </div>
         </div>
 
-        <div class="stat">
-          <h3>Without Spaces</h3>
-          <p id="withoutSpaces">0</p>
+        <div class="character-actions">
+          <button type="button" id="copyButton">Copy Text</button>
+          <button type="button" class="clear-button" id="clearButton">
+            Clear Text
+          </button>
         </div>
 
-        <div class="stat">
-          <h3>Letters</h3>
-          <p id="letters">0</p>
+        <p class="tool-status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <article class="character-content">
+        <h2>What Is a Character Counter?</h2>
+
+        <p>
+          A character counter is an online tool that calculates the number of
+          characters in a piece of text. It can count letters, numbers, spaces
+          and other characters. It is useful when writing assignments, articles,
+          social media posts, messages and professional documents.
+        </p>
+
+        <p>
+          This character counter also provides word, sentence, paragraph, line
+          and estimated reading-time statistics. The results update
+          automatically as you type or paste text.
+        </p>
+
+        <h2>Features of This Character Counter</h2>
+
+        <h3>1. Total Characters</h3>
+        <p>
+          Shows the total number of characters, including letters, numbers,
+          spaces, punctuation and line breaks. Characters are counted as
+          user-perceived symbols where browser support allows.
+        </p>
+
+        <h3>2. Characters Without Spaces</h3>
+        <p>
+          Counts characters after removing whitespace such as spaces, tabs and
+          line breaks. This is useful when a writing requirement asks for a
+          character count excluding spaces.
+        </p>
+
+        <h3>3. Word Count</h3>
+        <p>
+          Counts words by separating the text using whitespace. It helps writers
+          check the approximate length of an article, essay or assignment.
+        </p>
+
+        <h3>4. Letter and Number Count</h3>
+        <p>
+          Counts alphabetic letters and numeric characters separately. This can
+          help when checking text that contains a mixture of words and numbers.
+        </p>
+
+        <h3>5. Sentence and Paragraph Count</h3>
+        <p>
+          Estimates the number of sentences using common sentence-ending
+          punctuation. Paragraphs are counted as non-empty blocks of text
+          separated by blank lines.
+        </p>
+
+        <h3>6. Reading Time</h3>
+        <p>
+          Estimates how long it may take to read the text at an assumed speed of
+          200 words per minute. Actual reading time varies depending on the
+          reader and the complexity of the content.
+        </p>
+
+        <h2>How to Use the Character Counter</h2>
+
+        <ol>
+          <li>Open the Character Counter tool.</li>
+          <li>Type your text or paste it into the text box.</li>
+          <li>View the statistics that update automatically.</li>
+          <li>Use Copy Text to copy your original text.</li>
+          <li>Use Clear Text to remove the text and begin again.</li>
+        </ol>
+
+        <h2>Why Is Character Counting Important?</h2>
+
+        <ul>
+          <li>
+            <strong>Academic writing:</strong> Check word and character
+            requirements for assignments and reports.
+          </li>
+          <li>
+            <strong>Social media:</strong> Monitor the length of captions and
+            posts against platform limits.
+          </li>
+          <li>
+            <strong>Content writing:</strong> Estimate article length and
+            reading time.
+          </li>
+          <li>
+            <strong>Professional communication:</strong> Keep messages and
+            descriptions within required limits.
+          </li>
+          <li>
+            <strong>Data preparation:</strong> Check the length of text before
+            using it in forms or software.
+          </li>
+        </ul>
+
+        <h2>Example of Character Counting</h2>
+
+        <div class="example-box">
+          <strong>Sample text:</strong> Nepal Smart Tools
+          <br />
+          <strong>Characters including spaces:</strong> 17
+          <br />
+          <strong>Characters excluding spaces:</strong> 15
+          <br />
+          <strong>Words:</strong> 3
         </div>
 
-        <div class="stat">
-          <h3>Numbers</h3>
-          <p id="numbers">0</p>
-        </div>
+        <p>
+          The character count includes the spaces between words. The count
+          without spaces removes those spaces before calculating.
+        </p>
 
-        <div class="stat">
-          <h3>Spaces</h3>
-          <p id="spaces">0</p>
-        </div>
+        <h2>Frequently Asked Questions</h2>
 
-        <div class="stat">
-          <h3>Words</h3>
-          <p id="words">0</p>
-        </div>
-      </div>
+        <section class="character-faq">
+          <h3>1. Is this character counter free?</h3>
+          <p>
+            Yes. You can use this online character counter without creating an
+            account or paying a fee.
+          </p>
+        </section>
 
-      <button onclick="clearText()">Clear Text</button>
+        <section class="character-faq">
+          <h3>2. Does the counter include spaces?</h3>
+          <p>
+            Yes. Total Characters includes whitespace. Characters Without Spaces
+            excludes spaces, tabs and line breaks.
+          </p>
+        </section>
+
+        <section class="character-faq">
+          <h3>3. Can I count words and sentences?</h3>
+          <p>
+            Yes. The tool displays word and estimated sentence counts, along
+            with several other text statistics.
+          </p>
+        </section>
+
+        <section class="character-faq">
+          <h3>4. Does this tool work on mobile devices?</h3>
+          <p>
+            Yes. The responsive layout works on smartphones, tablets and desktop
+            computers.
+          </p>
+        </section>
+
+        <section class="character-faq">
+          <h3>5. How is reading time calculated?</h3>
+          <p>
+            Reading time is estimated using 200 words per minute. It is an
+            estimate, not a measurement of your actual reading speed.
+          </p>
+        </section>
+
+        <section class="character-faq">
+          <h3>6. Is my text uploaded to a server?</h3>
+          <p>
+            No. Text counting is performed in your browser. This tool does not
+            send your text to a server for counting.
+          </p>
+        </section>
+
+        <h2>About Nepal Smart Tools</h2>
+
+        <p>
+          Nepal Smart Tools offers free online calculators and practical text
+          utilities for students, individuals and businesses. Our goal is to
+          make everyday digital tasks easier and more accessible.
+        </p>
+      </article>
     </main>
 
     <script>
       const input = document.getElementById("inputText");
+      const status = document.getElementById("status");
+
+      function countCharacters(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter(undefined, {
+            granularity: "grapheme",
+          });
+
+          return [...segmenter.segment(text)].length;
+        }
+
+        return Array.from(text).length;
+      }
 
       function updateCounter() {
         const text = input.value;
 
-        const total = [...text].length;
-        const withoutSpaces = [...text.replace(/\s/g, "")].length;
+        const total = countCharacters(text);
+        const withoutSpaces = countCharacters(text.replace(/\s/gu, ""));
+
         const letters = (text.match(/\p{L}/gu) || []).length;
         const numbers = (text.match(/\p{N}/gu) || []).length;
         const spaces = (text.match(/ /g) || []).length;
+
         const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+
+        const sentences = text.trim()
+          ? (text.match(/[.!?]+(?=\s|$)/gu) || []).length
+          : 0;
+
+        const paragraphs = text.trim()
+          ? text
+              .trim()
+              .split(/\n\s*\n/u)
+              .filter((paragraph) => paragraph.trim().length > 0).length
+          : 0;
+
+        const lines = text.length ? text.split(/\r\n|\r|\n/).length : 0;
+
+        const readingMinutes = words / 200;
+
+        let readingTime = "0 min";
+
+        if (words > 0) {
+          if (readingMinutes < 1) {
+            readingTime = "< 1 min";
+          } else {
+            readingTime = Math.ceil(readingMinutes) + " min";
+          }
+        }
 
         document.getElementById("total").textContent = total;
         document.getElementById("withoutSpaces").textContent = withoutSpaces;
@@ -147,15 +559,63 @@
         document.getElementById("numbers").textContent = numbers;
         document.getElementById("spaces").textContent = spaces;
         document.getElementById("words").textContent = words;
+        document.getElementById("sentences").textContent = sentences;
+        document.getElementById("paragraphs").textContent = paragraphs;
+        document.getElementById("lines").textContent = lines;
+        document.getElementById("readingTime").textContent = readingTime;
+      }
+
+      async function copyText() {
+        const text = input.value;
+
+        if (!text) {
+          status.textContent = "There is no text to copy.";
+          input.focus();
+          return;
+        }
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            input.focus();
+            input.select();
+
+            const copied = document.execCommand("copy");
+
+            if (!copied) {
+              throw new Error("Copy failed");
+            }
+
+            input.setSelectionRange(text.length, text.length);
+          }
+
+          status.textContent = "Text copied successfully.";
+        } catch {
+          status.textContent =
+            "Unable to copy automatically. Please select and copy the text manually.";
+        }
       }
 
       function clearText() {
         input.value = "";
         updateCounter();
+        status.textContent = "Text cleared.";
+        input.focus();
       }
 
-      input.addEventListener("input", updateCounter);
+      input.addEventListener("input", () => {
+        updateCounter();
+        status.textContent = "";
+      });
+
+      document.getElementById("copyButton").addEventListener("click", copyText);
+
+      document
+        .getElementById("clearButton")
+        .addEventListener("click", clearText);
+
+      updateCounter();
     </script>
   </body>
 </html>
-```
