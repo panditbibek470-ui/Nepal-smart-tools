@@ -3,216 +3,970 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scientific Calculator - Nepal Smart Tools</title>
+
+    <title>Scientific Calculator Online - Nepal Smart Tools</title>
+    <meta
+      name="description"
+      content="Use this free online scientific calculator for trigonometry, square roots, logarithms, powers, factorials and basic mathematical calculations."
+    />
+    <meta
+      name="keywords"
+      content="scientific calculator, online calculator, trigonometry calculator, logarithm calculator, factorial calculator, Nepal Smart Tools"
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/calculators/scientific-calculator.html"
+    />
+
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
-      .calculator {
-        max-width: 430px;
-        margin: 40px auto;
-        padding: 20px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+      .scientific-page {
+        max-width: 950px;
+        margin: 40px auto 60px;
       }
 
-      .calculator h1 {
+      .calculator-card {
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 25px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      }
+
+      .calculator-heading {
         text-align: center;
-        color: #1769aa;
+        margin-bottom: 20px;
+      }
+
+      .calculator-heading h1 {
+        color: #155eef;
+        font-size: 28px;
+        margin-bottom: 9px;
+      }
+
+      .calculator-heading p {
+        color: #64748b;
+        line-height: 1.7;
+      }
+
+      .mode-label {
+        display: block;
+        color: #334155;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 7px;
+      }
+
+      #angleMode {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        background: #ffffff;
+        font-size: 15px;
+        margin-bottom: 12px;
       }
 
       #display {
         width: 100%;
-        padding: 18px;
-        margin: 15px 0;
-        font-size: 24px;
+        min-height: 65px;
+        padding: 15px;
+        margin: 5px 0 15px;
+        font-size: 25px;
         text-align: right;
         box-sizing: border-box;
-        border: 1px solid #ccc;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+
+      #display:focus {
+        outline: 2px solid rgba(21, 94, 239, 0.2);
+        border-color: #155eef;
       }
 
       .buttons {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 9px;
       }
 
       .buttons button {
-        padding: 16px 5px;
-        font-size: 17px;
-        border: none;
+        min-height: 49px;
+        padding: 10px 4px;
+        font-size: 16px;
+        font-weight: 600;
+        border: 1px solid #e2e8f0;
         border-radius: 7px;
-        background: #eaf2fb;
+        background: #f1f5f9;
+        color: #1e293b;
         cursor: pointer;
+        transition: background 0.15s ease;
       }
 
       .buttons button:hover {
-        background: #cfe3f8;
+        background: #dbeafe;
+      }
+
+      .buttons button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 2px;
       }
 
       .buttons .operator {
-        background: #d6e9ff;
+        background: #e0edff;
+        color: #174ea6;
       }
 
       .buttons .clear {
-        background: #ffdada;
+        background: #fee2e2;
+        color: #b91c1c;
       }
 
       .buttons .equal {
-        background: #1769aa;
-        color: white;
+        background: #155eef;
+        color: #ffffff;
+        border-color: #155eef;
+      }
+
+      .buttons .equal:hover {
+        background: #0847c7;
       }
 
       .calculator-note {
+        margin-top: 17px;
         text-align: center;
-        color: #666;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .calculator-error {
+        display: none;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 7px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .content-section {
+        margin-top: 30px;
+        padding: 25px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+      }
+
+      .content-section h2 {
+        color: #1e293b;
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+
+      .content-section h3 {
+        color: #334155;
+        font-size: 17px;
+        margin: 20px 0 8px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #475569;
+        line-height: 1.8;
+      }
+
+      .content-section ul,
+      .content-section ol {
+        padding-left: 22px;
+        margin: 12px 0;
+      }
+
+      .formula-box {
+        padding: 14px;
+        margin: 12px 0;
+        background: #f1f5f9;
+        border-left: 4px solid #155eef;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+      }
+
+      .formula-box p {
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .example-table {
+        width: 100%;
+        border-collapse: collapse;
         margin-top: 15px;
+      }
+
+      .example-table th,
+      .example-table td {
+        padding: 11px;
+        border: 1px solid #e2e8f0;
+        text-align: left;
+        color: #475569;
+      }
+
+      .example-table th {
+        background: #f1f5f9;
+        color: #1e293b;
+      }
+
+      .faq-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .faq-item:last-child {
+        border-bottom: none;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 7px;
+      }
+
+      .faq-item p {
+        margin: 0;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 22px;
+        color: #155eef;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .scientific-page {
+          margin: 22px auto 40px;
+        }
+
+        .calculator-card {
+          padding: 18px 14px;
+        }
+
+        .calculator-heading h1 {
+          font-size: 24px;
+        }
+
+        .buttons {
+          gap: 7px;
+        }
+
+        .buttons button {
+          min-height: 45px;
+          font-size: 14px;
+        }
+
+        #display {
+          font-size: 22px;
+        }
+
+        .content-section {
+          padding: 20px 16px;
+        }
+
+        .example-table th,
+        .example-table td {
+          padding: 8px;
+          font-size: 13px;
+        }
       }
     </style>
   </head>
 
   <body>
-    <header>
-      <h2>🇳🇵 Nepal Smart Tools</h2>
-      <nav>
-        <a href="../index.html">Home</a>
-        <a href="index.html">Calculators</a>
-      </nav>
+    <header class="header">
+      <div class="container navbar">
+        <a href="../index.html" class="logo">🇳🇵 Nepal Smart Tools</a>
+        <nav>
+          <a href="../index.html">Home</a>
+          <a href="index.html">Calculators</a>
+        </nav>
+      </div>
     </header>
 
-    <main class="calculator">
-      <h1>Scientific Calculator</h1>
+    <main class="container scientific-page">
+      <section class="calculator-card">
+        <div class="calculator-heading">
+          <h1>Scientific Calculator</h1>
+          <p>
+            Perform basic arithmetic and advanced mathematical calculations
+            using trigonometric, logarithmic and other scientific functions.
+          </p>
+        </div>
 
-      <input type="text" id="display" placeholder="0" readonly />
+        <label class="mode-label" for="angleMode">Angle Mode</label>
+        <select id="angleMode">
+          <option value="DEG">Degrees (DEG)</option>
+          <option value="RAD">Radians (RAD)</option>
+        </select>
 
-      ```html
-      <div class="buttons">
-        <button onclick="clearDisplay()">AC</button>
-        <button onclick="deleteLast()">DEL</button>
-        <button onclick="append('(')">(</button>
-        <button onclick="append(')')">)</button>
+        <input
+          type="text"
+          id="display"
+          placeholder="Enter a calculation"
+          readonly
+          aria-label="Calculator display"
+          aria-live="polite"
+        />
 
-        <button onclick="scientific('sin')">sin</button>
-        <button onclick="scientific('cos')">cos</button>
-        <button onclick="scientific('tan')">tan</button>
-        <button onclick="append('/')">÷</button>
+        <div class="buttons" id="calculatorButtons">
+          <button type="button" class="clear" data-action="clear">AC</button>
+          <button type="button" class="clear" data-action="delete">DEL</button>
+          <button type="button" class="operator" data-value="(">(</button>
+          <button type="button" class="operator" data-value=")">)</button>
 
-        <button onclick="scientific('sqrt')">√</button>
-        <button onclick="scientific('log')">log</button>
-        <button onclick="scientific('ln')">ln</button>
-        <button onclick="append('*')">×</button>
+          <button type="button" class="operator" data-value="sin(">sin</button>
+          <button type="button" class="operator" data-value="cos(">cos</button>
+          <button type="button" class="operator" data-value="tan(">tan</button>
+          <button type="button" class="operator" data-value="/">÷</button>
 
-        <button onclick="append('7')">7</button>
-        <button onclick="append('8')">8</button>
-        <button onclick="append('9')">9</button>
-        <button onclick="append('-')">−</button>
+          <button type="button" class="operator" data-value="sqrt(">√</button>
+          <button type="button" class="operator" data-value="log(">log</button>
+          <button type="button" class="operator" data-value="ln(">ln</button>
+          <button type="button" class="operator" data-value="*">×</button>
 
-        <button onclick="append('4')">4</button>
-        <button onclick="append('5')">5</button>
-        <button onclick="append('6')">6</button>
-        <button onclick="append('+')">+</button>
+          <button type="button" data-value="7">7</button>
+          <button type="button" data-value="8">8</button>
+          <button type="button" data-value="9">9</button>
+          <button type="button" class="operator" data-value="-">−</button>
 
-        <button onclick="append('1')">1</button>
-        <button onclick="append('2')">2</button>
-        <button onclick="append('3')">3</button>
-        <button onclick="append('^')">xʸ</button>
+          <button type="button" data-value="4">4</button>
+          <button type="button" data-value="5">5</button>
+          <button type="button" data-value="6">6</button>
+          <button type="button" class="operator" data-value="+">+</button>
 
-        <button onclick="append('0')">0</button>
-        <button onclick="append('.')">.</button>
-        <button onclick="append('pi')">π</button>
-        <button onclick="append('e')">e</button>
+          <button type="button" data-value="1">1</button>
+          <button type="button" data-value="2">2</button>
+          <button type="button" data-value="3">3</button>
+          <button type="button" class="operator" data-value="^">xʸ</button>
 
-        <button onclick="append('%')">%</button>
-        <button onclick="append('!')">n!</button>
-        <button onclick="append('00')">00</button>
-        <button onclick="calculate()">=</button>
-      </div>
+          <button type="button" data-value="0">0</button>
+          <button type="button" data-value=".">.</button>
+          <button type="button" class="operator" data-value="pi">π</button>
+          <button type="button" class="operator" data-value="e">e</button>
 
-      <p class="calculator-note">Trigonometric functions use degrees.</p>
+          <button type="button" class="operator" data-value="%">%</button>
+          <button type="button" class="operator" data-value="!">n!</button>
+          <button type="button" data-value="00">00</button>
+          <button type="button" class="equal" data-action="calculate">=</button>
+        </div>
+
+        <div id="calculatorError" class="calculator-error" role="alert"></div>
+
+        <p class="calculator-note">
+          Trigonometric functions use the selected angle mode. Use brackets to
+          group mathematical expressions.
+        </p>
+
+        <a href="../index.html" class="back-link">← Back to Home</a>
+      </section>
+
+      <section class="content-section">
+        <h2>What Is a Scientific Calculator?</h2>
+        <p>
+          A scientific calculator is a mathematical tool designed to perform
+          more than basic addition, subtraction, multiplication and division. It
+          also supports functions such as trigonometry, logarithms, powers,
+          roots and factorials.
+        </p>
+        <p>
+          Students use scientific calculators in mathematics, physics,
+          engineering and other subjects that require mathematical operations.
+          This online calculator provides common scientific functions in a
+          simple browser-based interface.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>How to Use This Scientific Calculator</h2>
+        <ol>
+          <li>Select Degrees or Radians for trigonometric calculations.</li>
+          <li>Click the number buttons to enter your values.</li>
+          <li>Choose an operator or scientific function.</li>
+          <li>Use brackets when you need to group expressions.</li>
+          <li>Press the equals button to calculate the result.</li>
+          <li>
+            Use AC to clear the display or DEL to remove the last character.
+          </li>
+        </ol>
+        <p>
+          For example, to calculate the sine of 30 degrees, select Degrees,
+          enter sin(30), and press equals. The result is 0.5.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Scientific Calculator Functions Explained</h2>
+
+        <h3>Trigonometric Functions</h3>
+        <p>
+          Sine (sin), cosine (cos) and tangent (tan) are used in trigonometry to
+          study relationships between angles and sides of triangles.
+        </p>
+
+        <div class="formula-box">
+          <p>sin(30°) = 0.5</p>
+          <p>cos(60°) = 0.5</p>
+          <p>tan(45°) = 1</p>
+        </div>
+
+        <h3>Square Root</h3>
+        <p>
+          The square root of a non-negative number is a value that, when
+          multiplied by itself, produces the original number.
+        </p>
+        <div class="formula-box">
+          <p>√25 = 5</p>
+        </div>
+
+        <h3>Logarithms</h3>
+        <p>
+          The common logarithm (log) uses base 10, while the natural logarithm
+          (ln) uses the mathematical constant e as its base.
+        </p>
+        <div class="formula-box">
+          <p>log(100) = 2</p>
+          <p>ln(e) = 1</p>
+        </div>
+
+        <h3>Power and Factorial</h3>
+        <p>
+          The power operator calculates exponents. Factorial calculates the
+          product of positive integers up to a given non-negative integer.
+        </p>
+        <div class="formula-box">
+          <p>2³ = 8</p>
+          <p>5! = 5 × 4 × 3 × 2 × 1 = 120</p>
+        </div>
+
+        <h3>Percentage</h3>
+        <p>
+          The percentage operator converts a number into its decimal equivalent.
+          For example, 25% is equal to 0.25.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Mathematical Examples</h2>
+        <p>Use these examples to check your understanding of the calculator.</p>
+
+        <table class="example-table">
+          <thead>
+            <tr>
+              <th>Expression</th>
+              <th>Expected Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>25 + 15</td>
+              <td>40</td>
+            </tr>
+            <tr>
+              <td>100 / 4</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>sqrt(81)</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <td>sin(30)</td>
+              <td>0.5 (DEG)</td>
+            </tr>
+            <tr>
+              <td>cos(60)</td>
+              <td>0.5 (DEG)</td>
+            </tr>
+            <tr>
+              <td>log(1000)</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>5!</td>
+              <td>120</td>
+            </tr>
+            <tr>
+              <td>2^3</td>
+              <td>8</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="content-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>Is this scientific calculator free?</h3>
+          <p>
+            Yes. You can use this online scientific calculator for free without
+            creating an account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the difference between DEG and RAD?</h3>
+          <p>
+            DEG means degrees and RAD means radians. Both are units used to
+            measure angles. Make sure you select the correct mode before
+            calculating trigonometric functions.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I calculate a square root?</h3>
+          <p>
+            Press the square root button, enter the number and close the
+            bracket. For example, sqrt(25) gives 5.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What does the factorial button do?</h3>
+          <p>
+            Factorial multiplies a non-negative integer by all positive integers
+            below it. For example, 4! equals 24.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why does the calculator show an error?</h3>
+          <p>
+            An error may appear when an expression is incomplete, a mathematical
+            operation is undefined, or a function receives an invalid input. For
+            example, the logarithm of zero is undefined.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I use this calculator on my mobile phone?</h3>
+          <p>
+            Yes. The calculator is responsive and can be used on supported
+            mobile phones, tablets and desktop browsers.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>About Nepal Smart Tools</h2>
+        <p>
+          Nepal Smart Tools provides free online calculators and practical
+          digital tools. Our scientific calculator helps students and other
+          users perform common mathematical calculations directly in a web
+          browser.
+        </p>
+        <p>
+          Results are provided for general mathematical use. Users should
+          independently verify results when working on important academic or
+          professional calculations.
+        </p>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="container">
+        <h3>🇳🇵 Nepal Smart Tools</h3>
+        <p>Free online calculators and useful digital tools.</p>
+        <p>© <span id="currentYear"></span> Nepal Smart Tools</p>
+      </div>
+    </footer>
 
     <script>
       const display = document.getElementById("display");
+      const buttons = document.getElementById("calculatorButtons");
+      const errorBox = document.getElementById("calculatorError");
+      const angleMode = document.getElementById("angleMode");
 
       function append(value) {
-        if (display.value === "Error") display.value = "";
+        if (display.value === "Error") {
+          display.value = "";
+        }
+
         display.value += value;
+        hideError();
       }
 
       function clearDisplay() {
         display.value = "";
+        hideError();
       }
 
       function deleteLast() {
+        if (display.value === "Error") {
+          clearDisplay();
+          return;
+        }
+
         display.value = display.value.slice(0, -1);
+        hideError();
       }
 
-      function scientific(type) {
-        const value = display.value;
-        if (!value) return;
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.style.display = "block";
+        display.value = "Error";
+      }
 
-        display.value +=
-          type === "sqrt"
-            ? "sqrt("
-            : type === "sin"
-              ? "sin("
-              : type === "cos"
-                ? "cos("
-                : type === "tan"
-                  ? "tan("
-                  : type === "log"
-                    ? "log("
-                    : "ln(";
+      function hideError() {
+        errorBox.textContent = "";
+        errorBox.style.display = "none";
+      }
+
+      function tokenize(expression) {
+        const tokens = [];
+        let position = 0;
+
+        while (position < expression.length) {
+          const remaining = expression.slice(position);
+
+          if (/^\s/.test(remaining)) {
+            position++;
+            continue;
+          }
+
+          const number = remaining.match(
+            /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/,
+          );
+
+          if (number) {
+            tokens.push({
+              type: "number",
+              value: Number(number[0]),
+            });
+
+            position += number[0].length;
+            continue;
+          }
+
+          const identifier = remaining.match(/^[a-zA-Z]+/);
+
+          if (identifier) {
+            tokens.push({
+              type: "identifier",
+              value: identifier[0].toLowerCase(),
+            });
+
+            position += identifier[0].length;
+            continue;
+          }
+
+          const character = expression[position];
+
+          if ("+-*/^()%!".includes(character)) {
+            tokens.push({
+              type: "operator",
+              value: character,
+            });
+
+            position++;
+            continue;
+          }
+
+          throw new Error("Invalid character in expression.");
+        }
+
+        return tokens;
+      }
+
+      function evaluateExpression(expression) {
+        if (!expression || !expression.trim()) {
+          throw new Error("Please enter a calculation.");
+        }
+
+        if (expression.length > 200) {
+          throw new Error("Expression is too long.");
+        }
+
+        const tokens = tokenize(expression);
+        let index = 0;
+
+        function current() {
+          return tokens[index];
+        }
+
+        function match(value) {
+          if (current() && current().value === value) {
+            index++;
+            return true;
+          }
+
+          return false;
+        }
+
+        function expect(value) {
+          if (!match(value)) {
+            throw new Error("Missing " + value + ".");
+          }
+        }
+
+        function parseExpression() {
+          let value = parseTerm();
+
+          while (current() && ["+", "-"].includes(current().value)) {
+            const operator = current().value;
+            index++;
+
+            const right = parseTerm();
+
+            value = operator === "+" ? value + right : value - right;
+          }
+
+          return value;
+        }
+
+        function parseTerm() {
+          let value = parseUnary();
+
+          while (current() && ["*", "/"].includes(current().value)) {
+            const operator = current().value;
+            index++;
+
+            const right = parseUnary();
+
+            if (operator === "/" && right === 0) {
+              throw new Error("Division by zero is not allowed.");
+            }
+
+            value = operator === "*" ? value * right : value / right;
+          }
+
+          return value;
+        }
+
+        function parseUnary() {
+          if (match("+")) {
+            return parseUnary();
+          }
+
+          if (match("-")) {
+            return -parseUnary();
+          }
+
+          return parsePower();
+        }
+
+        function parsePower() {
+          const base = parsePostfix();
+
+          if (match("^")) {
+            const exponent = parseUnary();
+            return Math.pow(base, exponent);
+          }
+
+          return base;
+        }
+
+        function parsePostfix() {
+          let value = parsePrimary();
+
+          while (current() && ["!", "%"].includes(current().value)) {
+            const operator = current().value;
+            index++;
+
+            if (operator === "%") {
+              value = value / 100;
+            } else {
+              if (!Number.isInteger(value) || value < 0 || value > 170) {
+                throw new Error(
+                  "Factorial requires an integer between 0 and 170.",
+                );
+              }
+
+              let factorial = 1;
+
+              for (let i = 2; i <= value; i++) {
+                factorial *= i;
+              }
+
+              value = factorial;
+            }
+          }
+
+          return value;
+        }
+
+        function parsePrimary() {
+          const token = current();
+
+          if (!token) {
+            throw new Error("Incomplete expression.");
+          }
+
+          if (token.type === "number") {
+            index++;
+            return token.value;
+          }
+
+          if (match("(")) {
+            const value = parseExpression();
+            expect(")");
+            return value;
+          }
+
+          if (token.type === "identifier") {
+            index++;
+
+            if (token.value === "pi") {
+              return Math.PI;
+            }
+
+            if (token.value === "e") {
+              return Math.E;
+            }
+
+            const supportedFunctions = [
+              "sin",
+              "cos",
+              "tan",
+              "sqrt",
+              "log",
+              "ln",
+            ];
+
+            if (!supportedFunctions.includes(token.value)) {
+              throw new Error("Unknown mathematical function.");
+            }
+
+            expect("(");
+
+            const argument = parseExpression();
+
+            expect(")");
+
+            return calculateFunction(token.value, argument);
+          }
+
+          throw new Error("Invalid mathematical expression.");
+        }
+
+        const result = parseExpression();
+
+        if (index !== tokens.length) {
+          throw new Error("Please check the expression.");
+        }
+
+        if (!Number.isFinite(result)) {
+          throw new Error("The result is outside the supported range.");
+        }
+
+        return result;
+      }
+
+      function calculateFunction(name, value) {
+        let angle = value;
+
+        if (angleMode.value === "DEG") {
+          angle = (value * Math.PI) / 180;
+        }
+
+        switch (name) {
+          case "sin":
+            return Math.sin(angle);
+
+          case "cos":
+            return Math.cos(angle);
+
+          case "tan":
+            if (Math.abs(Math.cos(angle)) < 1e-12) {
+              throw new Error("Tangent is undefined for this angle.");
+            }
+            return Math.tan(angle);
+
+          case "sqrt":
+            if (value < 0) {
+              throw new Error(
+                "Square root of a negative number is not supported.",
+              );
+            }
+            return Math.sqrt(value);
+
+          case "log":
+            if (value <= 0) {
+              throw new Error("Logarithm requires a positive number.");
+            }
+            return Math.log10(value);
+
+          case "ln":
+            if (value <= 0) {
+              throw new Error("Natural logarithm requires a positive number.");
+            }
+            return Math.log(value);
+
+          default:
+            throw new Error("Unsupported function.");
+        }
       }
 
       function calculate() {
         try {
-          let expression = display.value;
+          const result = evaluateExpression(display.value);
 
-          expression = expression.replace(/pi/g, "Math.PI");
-          expression = expression.replace(/\be\b/g, "Math.E");
-          expression = expression.replace(/\^/g, "**");
-          expression = expression.replace(/sqrt\(/g, "Math.sqrt(");
-          expression = expression.replace(/sin\(/g, "Math.sin(Math.PI/180*(");
-          expression = expression.replace(/cos\(/g, "Math.cos(Math.PI/180*(");
-          expression = expression.replace(/tan\(/g, "Math.tan(Math.PI/180*(");
-          expression = expression.replace(/log\(/g, "Math.log10(");
-          expression = expression.replace(/ln\(/g, "Math.log(");
+          const rounded = Number(result.toPrecision(12));
 
-          if (!/^[0-9+\-*/().%!<>=\sA-Za-z]*$/.test(expression)) {
-            throw new Error("Invalid input");
-          }
+          display.value = Object.is(rounded, -0) ? "0" : String(rounded);
 
-          if (expression.includes("!")) {
-            expression = expression.replace(/(\d+(?:\.\d+)?)!/g, (_, n) => {
-              let number = Number(n);
-              if (!Number.isInteger(number) || number < 0 || number > 170) {
-                throw new Error("Invalid factorial");
-              }
-              let result = 1;
-              for (let i = 2; i <= number; i++) result *= i;
-              return result;
-            });
-          }
-
-          if (expression.includes("%")) {
-            expression = expression.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
-          }
-
-          const result = Function(
-            '"use strict"; return (' + expression + ")",
-          )();
-
-          if (!Number.isFinite(result)) {
-            throw new Error("Invalid result");
-          }
-
-          display.value = Number(result.toFixed(10)).toString();
+          hideError();
         } catch (error) {
-          display.value = "Error";
+          showError(error.message || "Unable to calculate this expression.");
         }
       }
+
+      buttons.addEventListener("click", function (event) {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const action = button.dataset.action;
+        const value = button.dataset.value;
+
+        if (action === "clear") {
+          clearDisplay();
+        } else if (action === "delete") {
+          deleteLast();
+        } else if (action === "calculate") {
+          calculate();
+        } else if (value !== undefined) {
+          append(value);
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+        if (/^[0-9.+\-*/^()%!]$/.test(event.key)) {
+          append(event.key);
+        } else if (event.key === "Enter" || event.key === "=") {
+          event.preventDefault();
+          calculate();
+        } else if (event.key === "Backspace") {
+          deleteLast();
+        } else if (event.key === "Escape") {
+          clearDisplay();
+        }
+      });
+
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
     </script>
   </body>
 </html>
