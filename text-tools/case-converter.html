@@ -1,67 +1,240 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Case Converter - Nepal Smart Tools</title>
+
+    <title>
+      Free Online Case Converter - Uppercase, Lowercase & More | Nepal Smart
+      Tools
+    </title>
     <meta
       name="description"
-      content="Convert text to uppercase, lowercase, title case and sentence case for free."
+      content="Convert text to uppercase, lowercase, title case, sentence case and alternate case. Reverse and copy text instantly with this free online case converter."
+    />
+    <meta
+      name="keywords"
+      content="case converter, uppercase converter, lowercase converter, title case converter, sentence case, reverse text"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/text-tools/case-converter.html"
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
+      .case-page {
+        max-width: 900px;
+        margin: 35px auto 60px;
+        padding: 0 18px;
+      }
+
       .converter {
-        max-width: 750px;
-        margin: 40px auto;
-        padding: 25px;
-        background: white;
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
         border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
 
       .converter h1 {
-        text-align: center;
+        margin: 0 0 10px;
         color: #1769aa;
+        font-size: 29px;
+        text-align: center;
+      }
+
+      .converter-intro {
+        margin: 0 0 25px;
+        color: #64748b;
+        text-align: center;
+        line-height: 1.7;
+      }
+
+      .text-label {
+        display: block;
+        margin-bottom: 9px;
+        color: #334155;
+        font-weight: 600;
       }
 
       .converter textarea {
+        display: block;
         width: 100%;
-        min-height: 200px;
+        min-height: 230px;
         padding: 15px;
         box-sizing: border-box;
-        border: 1px solid #ccc;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
+        background: #fff;
+        color: #1e293b;
+        font-family: inherit;
         font-size: 16px;
+        line-height: 1.7;
+        resize: vertical;
+      }
+
+      .converter textarea:focus {
+        outline: 2px solid rgba(23, 105, 170, 0.18);
+        border-color: #1769aa;
+      }
+
+      .text-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 9px;
+        color: #64748b;
+        font-size: 13px;
+      }
+
+      .converter h2 {
+        margin: 27px 0 12px;
+        color: #334155;
+        font-size: 17px;
       }
 
       .converter-buttons {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
-        margin-top: 15px;
       }
 
       .converter button {
-        padding: 12px;
+        min-height: 44px;
+        padding: 11px 10px;
         border: none;
         border-radius: 7px;
         background: #1769aa;
         color: white;
+        font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
+        transition: background 0.15s ease;
       }
 
       .converter button:hover {
-        background: #0d4f85;
+        background: #12558b;
       }
 
-      .converter .secondary {
-        background: #555;
+      .converter button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 2px;
       }
 
       .converter .copy {
         background: #16834a;
+      }
+
+      .converter .copy:hover {
+        background: #116b3c;
+      }
+
+      .converter .secondary {
+        background: #475569;
+      }
+
+      .converter .secondary:hover {
+        background: #334155;
+      }
+
+      .converter .action-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .converter .action-row button {
+        min-height: 46px;
+      }
+
+      .case-status {
+        min-height: 22px;
+        margin-top: 13px;
+        color: #166534;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .case-content {
+        max-width: 780px;
+        margin: 42px auto 0;
+        color: #334155;
+        line-height: 1.8;
+      }
+
+      .case-content h2 {
+        margin-top: 30px;
+        color: #1769aa;
+        font-size: 23px;
+      }
+
+      .case-content h3 {
+        margin-top: 21px;
+        color: #1e293b;
+        font-size: 18px;
+      }
+
+      .case-content ul,
+      .case-content ol {
+        padding-left: 23px;
+      }
+
+      .case-content li {
+        margin-bottom: 8px;
+      }
+
+      .case-example {
+        margin: 12px 0;
+        padding: 13px 16px;
+        border-left: 4px solid #1769aa;
+        border-radius: 5px;
+        background: #f1f5f9;
+        overflow-wrap: anywhere;
+      }
+
+      .case-faq {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .case-faq h3 {
+        margin: 0 0 7px;
+      }
+
+      .case-faq p {
+        margin: 0;
+      }
+
+      @media (max-width: 650px) {
+        .case-page {
+          margin-top: 20px;
+          padding: 0 12px;
+        }
+
+        .converter {
+          padding: 20px 15px;
+        }
+
+        .converter h1 {
+          font-size: 25px;
+        }
+
+        .converter-buttons {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .case-content h2 {
+          font-size: 21px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .converter-buttons {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -77,35 +250,260 @@
       </div>
     </header>
 
-    <main class="converter">
-      <h1>Case Converter</h1>
-      <p>Convert your text into different letter cases instantly.</p>
+    <main class="case-page">
+      <section class="converter" aria-labelledby="case-title">
+        <h1 id="case-title">Online Case Converter</h1>
 
-      <textarea
-        id="inputText"
-        placeholder="Enter or paste your text here..."
-      ></textarea>
+        <p class="converter-intro">
+          Change the capitalization of your text instantly. Choose a conversion
+          style, copy the result, or clear the text to start again.
+        </p>
 
-      <div class="converter-buttons">
-        <button onclick="convertCase('upper')">UPPERCASE</button>
-        <button onclick="convertCase('lower')">lowercase</button>
-        <button onclick="convertCase('title')">Title Case</button>
-        <button onclick="convertCase('sentence')">Sentence case</button>
-        <button onclick="convertCase('alternate')">aLtErNaTe CaSe</button>
-        <button onclick="convertCase('reverse')">Reverse Text</button>
-        <button class="copy" onclick="copyText()">Copy Text</button>
-        <button class="secondary" onclick="clearText()">Clear</button>
-      </div>
+        <label class="text-label" for="inputText">
+          Enter or paste your text
+        </label>
+
+        <textarea
+          id="inputText"
+          placeholder="Type or paste your text here..."
+          spellcheck="true"
+        ></textarea>
+
+        <div class="text-stats">
+          <span id="characterCount">Characters: 0</span>
+          <span id="wordCount">Words: 0</span>
+          <span id="lineCount">Lines: 0</span>
+        </div>
+
+        <h2>Choose a text conversion</h2>
+
+        <div class="converter-buttons">
+          <button type="button" data-case="upper">UPPERCASE</button>
+          <button type="button" data-case="lower">lowercase</button>
+          <button type="button" data-case="title">Title Case</button>
+          <button type="button" data-case="sentence">Sentence case</button>
+          <button type="button" data-case="alternate">aLtErNaTe CaSe</button>
+          <button type="button" data-case="reverse">Reverse Text</button>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="copy" id="copyButton">Copy Text</button>
+          <button type="button" class="secondary" id="clearButton">
+            Clear Text
+          </button>
+        </div>
+
+        <p class="case-status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <article class="case-content">
+        <h2>What Is a Case Converter?</h2>
+
+        <p>
+          A case converter is an online text tool that changes the
+          capitalization of letters without requiring you to rewrite your text
+          manually. It can convert an entire paragraph, sentence, heading or
+          individual words into different letter styles.
+        </p>
+
+        <p>
+          This tool is useful for students, writers, bloggers, office workers,
+          developers and anyone who regularly works with text documents.
+        </p>
+
+        <h2>Available Text Conversion Options</h2>
+
+        <h3>1. Uppercase</h3>
+        <p>
+          Uppercase changes every lowercase English letter into a capital
+          letter.
+        </p>
+        <div class="case-example">
+          Input: nepal smart tools<br />
+          Output: NEPAL SMART TOOLS
+        </div>
+
+        <h3>2. Lowercase</h3>
+        <p>Lowercase changes capital English letters into small letters.</p>
+        <div class="case-example">
+          Input: NEPAL SMART TOOLS<br />
+          Output: nepal smart tools
+        </div>
+
+        <h3>3. Title Case</h3>
+        <p>
+          Title Case capitalizes the first letter of each word. It is useful for
+          headings and titles.
+        </p>
+        <div class="case-example">
+          Input: welcome to nepal smart tools<br />
+          Output: Welcome To Nepal Smart Tools
+        </div>
+
+        <h3>4. Sentence Case</h3>
+        <p>
+          Sentence case makes the text lowercase first and then capitalizes the
+          first letter of each sentence.
+        </p>
+        <div class="case-example">
+          Input: HELLO WORLD. WELCOME TO NEPAL.<br />
+          Output: Hello world. Welcome to nepal.
+        </div>
+
+        <h3>5. Alternate Case</h3>
+        <p>
+          Alternate case changes English letters between lowercase and
+          uppercase, starting with lowercase. Spaces and punctuation do not
+          affect the alternation.
+        </p>
+        <div class="case-example">
+          Input: nepal smart tools<br />
+          Output: nEpAl sMaRt tOoLs
+        </div>
+
+        <h3>6. Reverse Text</h3>
+        <p>
+          Reverse Text changes the order of characters from the end to the
+          beginning. It does not change the capitalization.
+        </p>
+        <div class="case-example">
+          Input: Nepal<br />
+          Output: laceN
+        </div>
+
+        <h2>How to Use the Case Converter</h2>
+
+        <ol>
+          <li>Type or paste your text into the text area.</li>
+          <li>Choose the conversion style you need.</li>
+          <li>The text will be converted immediately in the text area.</li>
+          <li>Click Copy Text to copy the converted result.</li>
+          <li>Click Clear Text to remove the text and start again.</li>
+        </ol>
+
+        <h2>Where Can You Use a Case Converter?</h2>
+
+        <ul>
+          <li>
+            <strong>Education:</strong> Format assignments, notes and project
+            headings.
+          </li>
+          <li>
+            <strong>Writing:</strong> Correct capitalization in articles,
+            paragraphs and documents.
+          </li>
+          <li>
+            <strong>Social media:</strong> Change the appearance of captions and
+            posts.
+          </li>
+          <li>
+            <strong>Programming:</strong> Quickly change text capitalization
+            while preparing sample data.
+          </li>
+          <li>
+            <strong>Office work:</strong> Format lists, titles and copied text.
+          </li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <section class="case-faq">
+          <h3>1. Is this case converter free?</h3>
+          <p>
+            Yes. You can use all six conversion options without paying a fee.
+          </p>
+        </section>
+
+        <section class="case-faq">
+          <h3>2. Can I convert a complete paragraph?</h3>
+          <p>
+            Yes. Paste a complete paragraph or longer text into the text area
+            and select your preferred conversion.
+          </p>
+        </section>
+
+        <section class="case-faq">
+          <h3>3. Does the tool work on mobile phones?</h3>
+          <p>
+            Yes. The page is responsive and can be used on smartphones, tablets
+            and desktop computers.
+          </p>
+        </section>
+
+        <section class="case-faq">
+          <h3>4. Can I copy the converted text?</h3>
+          <p>
+            Yes. Use the Copy Text button to copy the current text to your
+            clipboard.
+          </p>
+        </section>
+
+        <section class="case-faq">
+          <h3>5. Does the converter change the meaning of text?</h3>
+          <p>
+            No. It changes letter capitalization or character order. It does not
+            translate, summarize or rewrite the meaning.
+          </p>
+        </section>
+
+        <section class="case-faq">
+          <h3>6. Is my text uploaded to a server?</h3>
+          <p>
+            The conversion functions run in your browser. This page does not
+            send your text to a server for conversion.
+          </p>
+        </section>
+
+        <h2>About Nepal Smart Tools</h2>
+
+        <p>
+          Nepal Smart Tools provides free online calculators and practical text
+          utilities for students, individuals and businesses. Our aim is to make
+          everyday digital tasks simpler and easier to access.
+        </p>
+      </article>
     </main>
 
     <script>
       const inputText = document.getElementById("inputText");
+      const status = document.getElementById("status");
+
+      function updateStats() {
+        const text = inputText.value;
+
+        const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+
+        const lines = text.length ? text.split(/\r\n|\r|\n/).length : 0;
+
+        document.getElementById("characterCount").textContent =
+          "Characters: " + text.length;
+
+        document.getElementById("wordCount").textContent = "Words: " + words;
+
+        document.getElementById("lineCount").textContent = "Lines: " + lines;
+      }
+
+      function reverseCharacters(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter(undefined, {
+            granularity: "grapheme",
+          });
+
+          return [...segmenter.segment(text)]
+            .map((item) => item.segment)
+            .reverse()
+            .join("");
+        }
+
+        return Array.from(text).reverse().join("");
+      }
 
       function convertCase(type) {
         let text = inputText.value;
 
-        if (!text) {
-          alert("Please enter some text first.");
+        if (!text.trim()) {
+          status.textContent = "Please enter some text first.";
+          inputText.focus();
           return;
         }
 
@@ -121,58 +519,108 @@
           case "title":
             text = text
               .toLowerCase()
-              .replace(/\b\w/g, (char) => char.toUpperCase());
+              .replace(/\b([a-z])/gi, (match) => match.toUpperCase());
             break;
 
           case "sentence":
             text = text
               .toLowerCase()
-              .replace(/(^\s*\w|[.!?]\s+\w)/g, (char) => char.toUpperCase());
+              .replace(
+                /(^|[.!?]\s+)(["'“‘(\[]*\s*[a-z])/g,
+                (match, prefix, letter) => prefix + letter.toUpperCase(),
+              );
             break;
 
-          case "alternate":
+          case "alternate": {
             let index = 0;
-            text = [...text]
+
+            text = Array.from(text)
               .map((char) => {
                 if (/[a-z]/i.test(char)) {
-                  const result =
+                  const converted =
                     index % 2 === 0 ? char.toLowerCase() : char.toUpperCase();
+
                   index++;
-                  return result;
+                  return converted;
                 }
+
                 return char;
               })
               .join("");
             break;
+          }
 
           case "reverse":
-            text = [...text].reverse().join("");
+            text = reverseCharacters(text);
             break;
+
+          default:
+            return;
         }
 
         inputText.value = text;
+        updateStats();
+
+        status.textContent = "Text converted successfully.";
       }
 
+      document.querySelectorAll("[data-case]").forEach((button) => {
+        button.addEventListener("click", () => {
+          convertCase(button.dataset.case);
+        });
+      });
+
       async function copyText() {
-        if (!inputText.value) {
-          alert("There is no text to copy.");
+        const text = inputText.value;
+
+        if (!text) {
+          status.textContent = "There is no text to copy.";
+          inputText.focus();
           return;
         }
 
         try {
-          await navigator.clipboard.writeText(inputText.value);
-          alert("Text copied successfully!");
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            inputText.focus();
+            inputText.select();
+
+            const copied = document.execCommand("copy");
+
+            if (!copied) {
+              throw new Error("Copy command failed");
+            }
+
+            inputText.setSelectionRange(text.length, text.length);
+          }
+
+          status.textContent = "Text copied successfully.";
         } catch {
-          inputText.select();
-          document.execCommand("copy");
-          alert("Text copied!");
+          status.textContent =
+            "Unable to copy automatically. Please select and copy the text manually.";
         }
       }
 
       function clearText() {
         inputText.value = "";
+        updateStats();
+        status.textContent = "Text cleared.";
+        inputText.focus();
       }
+
+      document.getElementById("copyButton").addEventListener("click", copyText);
+
+      document
+        .getElementById("clearButton")
+        .addEventListener("click", clearText);
+
+      inputText.addEventListener("input", () => {
+        updateStats();
+        status.textContent = "";
+      });
+
+      updateStats();
     </script>
   </body>
 </html>
-```
