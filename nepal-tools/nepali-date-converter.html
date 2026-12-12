@@ -1,81 +1,226 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Nepali Date Converter - Nepal Smart Tools</title>
+    <title>
+      Nepali Date Converter (BS to AD and AD to BS) - Nepal Smart Tools
+    </title>
     <meta
       name="description"
-      content="Convert Nepali Bikram Sambat dates to English Gregorian dates and vice versa."
+      content="Convert Nepali Bikram Sambat (BS) dates to English Gregorian (AD) dates and AD dates to BS. Free online Nepali calendar date converter."
     />
-
+    <meta
+      name="keywords"
+      content="Nepali date converter, BS to AD, AD to BS, Bikram Sambat converter, Nepali calendar"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/nepal-tools/nepali-date-converter.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <script src="https://cdn.jsdelivr.net/npm/nepali-date-converter/dist/nepali-date-converter.umd.js"></script>
 
     <style>
-      .tool-box {
-        max-width: 750px;
+      .date-tool {
+        max-width: 850px;
         margin: 30px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
 
-      .form-group {
+      .tool-intro {
+        color: #526174;
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+
+      .converter-section {
+        padding: 20px;
+        margin: 20px 0;
+        border: 1px solid #e5eaf2;
+        border-radius: 10px;
+        background: #f8faff;
+      }
+
+      .converter-section h2 {
+        font-size: 19px;
+        margin: 0 0 8px;
+        color: #17365f;
+      }
+
+      .converter-section p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .date-field {
         margin: 18px 0;
       }
 
-      label {
+      .date-field label {
         display: block;
         margin-bottom: 8px;
-        font-weight: bold;
+        font-weight: 600;
+        color: #26364a;
       }
 
-      input {
+      .date-field input {
         width: 100%;
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
         box-sizing: border-box;
+        padding: 13px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
         font-size: 16px;
+        background: #fff;
       }
 
-      .actions {
+      .date-field input:focus {
+        outline: 2px solid rgba(7, 89, 199, 0.15);
+        border-color: #0759c7;
+      }
+
+      .tool-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin: 20px 0;
+        margin-top: 16px;
       }
 
-      button {
+      .tool-actions button {
         padding: 12px 18px;
-        border: none;
-        border-radius: 6px;
+        border: 0;
+        border-radius: 7px;
         background: #0759c7;
-        color: white;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
         cursor: pointer;
       }
 
-      button:hover {
+      .tool-actions button:hover {
         background: #06449a;
       }
 
-      .result {
-        margin-top: 20px;
-        padding: 18px;
-        border-radius: 8px;
+      .tool-actions .secondary-button {
+        background: #e8eef7;
+        color: #26364a;
+      }
+
+      .tool-actions .secondary-button:hover {
+        background: #d8e2f0;
+      }
+
+      .result-box {
+        margin-top: 22px;
+        padding: 20px;
+        border: 1px solid #d6e5fa;
+        border-radius: 10px;
         background: #eef5ff;
-        font-size: 18px;
-        font-weight: bold;
         overflow-wrap: anywhere;
       }
 
-      #status {
-        font-weight: bold;
+      .result-box h3 {
+        margin: 0 0 10px;
+        color: #17365f;
+        font-size: 16px;
+      }
+
+      .result-date {
+        font-size: 24px;
+        font-weight: 700;
+        color: #0759c7;
+        margin: 8px 0;
+      }
+
+      .result-description {
+        color: #526174;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .status-message {
+        min-height: 22px;
+        margin-top: 14px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .content-section {
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 0 5px;
+      }
+
+      .content-section h2 {
+        color: #17365f;
+        margin-top: 28px;
+        font-size: 22px;
+      }
+
+      .content-section h3 {
+        color: #26364a;
+        margin-top: 20px;
+        font-size: 17px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #526174;
+        line-height: 1.8;
+      }
+
+      .content-section ul,
+      .content-section ol {
+        padding-left: 22px;
+      }
+
+      .example-box {
+        padding: 15px 18px;
+        margin: 15px 0;
+        background: #f8faff;
+        border-left: 4px solid #0759c7;
+        border-radius: 6px;
+        line-height: 1.8;
+        color: #334155;
+      }
+
+      .faq-item {
+        padding: 16px 0;
+        border-bottom: 1px solid #e5eaf2;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 8px;
+      }
+
+      .faq-item p {
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .date-tool {
+          padding: 18px;
+          margin: 18px auto;
+        }
+
+        .converter-section {
+          padding: 15px;
+        }
+
+        .tool-actions button {
+          width: 100%;
+        }
+
+        .result-date {
+          font-size: 21px;
+        }
       }
     </style>
   </head>
@@ -92,42 +237,226 @@
     </header>
 
     <main class="container">
-      <section class="tool-box">
+      <section class="date-tool">
         <h1>📅 Nepali Date Converter</h1>
 
-        <p>
-          Convert Bikram Sambat (BS) dates into Gregorian (AD) dates and vice
-          versa.
+        <p class="tool-intro">
+          Convert dates between the Nepali Bikram Sambat (BS) calendar and the
+          English Gregorian (AD) calendar. Enter a date below to calculate its
+          equivalent in the other calendar.
         </p>
 
-        <div class="form-group">
-          <label for="bsDate">Bikram Sambat Date (BS)</label>
-          <input
-            type="text"
-            id="bsDate"
-            placeholder="YYYY-MM-DD (e.g. 2083-08-09)"
-          />
+        <section class="converter-section">
+          <h2>Convert BS to AD</h2>
+          <p>
+            Enter a Nepali date using the year-month-day format. For example:
+            2083-08-09.
+          </p>
+
+          <div class="date-field">
+            <label for="bsDate">Bikram Sambat date (BS)</label>
+            <input
+              type="text"
+              id="bsDate"
+              placeholder="YYYY-MM-DD (e.g. 2083-08-09)"
+              autocomplete="off"
+              inputmode="numeric"
+            />
+          </div>
+
+          <div class="tool-actions">
+            <button type="button" id="bsConvertButton">Convert BS to AD</button>
+          </div>
+        </section>
+
+        <section class="converter-section">
+          <h2>Convert AD to BS</h2>
+          <p>
+            Select an English Gregorian calendar date to find its equivalent
+            Bikram Sambat date.
+          </p>
+
+          <div class="date-field">
+            <label for="adDate">Gregorian date (AD)</label>
+            <input type="date" id="adDate" />
+          </div>
+
+          <div class="tool-actions">
+            <button type="button" id="adConvertButton">Convert AD to BS</button>
+            <button type="button" class="secondary-button" id="clearButton">
+              Clear
+            </button>
+          </div>
+        </section>
+
+        <div class="result-box" aria-live="polite">
+          <h3>Conversion Result</h3>
+          <div class="result-date" id="resultDate">
+            Your converted date will appear here.
+          </div>
+          <p class="result-description" id="resultDescription">
+            Choose a date and click the appropriate conversion button.
+          </p>
         </div>
 
-        <div class="actions">
-          <button onclick="convertBSToAD()">Convert BS to AD</button>
+        <p
+          class="status-message"
+          id="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+
+      <section class="content-section">
+        <h2>About the Nepali Date Converter</h2>
+
+        <p>
+          Nepal officially uses the Bikram Sambat calendar for many national,
+          administrative, cultural, and everyday purposes. The Gregorian
+          calendar, commonly called the English calendar, is also widely used
+          for international communication, business, travel, and technology.
+        </p>
+
+        <p>
+          This online Nepali Date Converter helps users find the corresponding
+          date between the two calendar systems. It supports conversion from BS
+          to AD and from AD to BS.
+        </p>
+
+        <h2>What are BS and AD dates?</h2>
+
+        <h3>Bikram Sambat (BS)</h3>
+        <p>
+          Bikram Sambat is the calendar system commonly used in Nepal. Its year
+          numbering differs from the Gregorian calendar. Nepali months also have
+          different lengths, which can vary between years.
+        </p>
+
+        <h3>Anno Domini (AD)</h3>
+        <p>
+          Anno Domini (AD) refers to the Gregorian calendar year numbering
+          widely used around the world. It includes twelve months, with February
+          having 28 or 29 days.
+        </p>
+
+        <h2>How to use this date converter</h2>
+        <ol>
+          <li>
+            To convert BS to AD, enter the Nepali year, month, and day in
+            YYYY-MM-DD format.
+          </li>
+          <li>Click the Convert BS to AD button.</li>
+          <li>
+            To convert AD to BS, select a date using the English calendar date
+            picker.
+          </li>
+          <li>Click Convert AD to BS to see the equivalent Nepali date.</li>
+          <li>Use Clear to reset both date fields and the result.</li>
+        </ol>
+
+        <h2>Understanding the date format</h2>
+        <p>
+          The BS input uses the year-month-day format. Always enter the year
+          first, followed by the month and then the day.
+        </p>
+
+        <div class="example-box">
+          <strong>Example BS input:</strong> 2083-08-09
+          <br />
+          <strong>Format:</strong> YYYY-MM-DD
+          <br />
+          <strong>Meaning:</strong> Year 2083, month 08, day 09.
         </div>
 
-        <div class="form-group">
-          <label for="adDate">Gregorian Date (AD)</label>
-          <input type="date" id="adDate" />
+        <h2>Why use a Nepali date converter?</h2>
+        <ul>
+          <li>Check equivalent dates between BS and AD calendars.</li>
+          <li>Understand dates used in Nepali documents and records.</li>
+          <li>Help with travel and international scheduling.</li>
+          <li>Convert dates for school, college, and personal use.</li>
+          <li>Reduce manual date conversion errors.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>1. What is a Nepali Date Converter?</h3>
+          <p>
+            It is an online tool that converts dates between the Bikram Sambat
+            (BS) calendar and the Gregorian (AD) calendar.
+          </p>
         </div>
 
-        <div class="actions">
-          <button onclick="convertADToBS()">Convert AD to BS</button>
-          <button onclick="clearDates()">Clear</button>
+        <div class="faq-item">
+          <h3>2. Can I convert BS dates to AD dates?</h3>
+          <p>
+            Yes. Enter a valid BS date in YYYY-MM-DD format and select Convert
+            BS to AD.
+          </p>
         </div>
 
-        <div class="result" id="result">
-          Your converted date will appear here.
+        <div class="faq-item">
+          <h3>3. Can I convert AD dates to BS dates?</h3>
+          <p>Yes. Select an English date and click Convert AD to BS.</p>
         </div>
 
-        <p id="status"></p>
+        <div class="faq-item">
+          <h3>4. What date format should I use for BS?</h3>
+          <p>
+            Use YYYY-MM-DD. For example, 2083-08-09 represents year 2083, month
+            08, and day 09.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Is this converter free?</h3>
+          <p>
+            Yes. You can use this date converter without paying a fee or
+            creating an account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Does the converter require an internet connection?</h3>
+          <p>
+            Yes. The conversion library is loaded from a public content delivery
+            network, so an internet connection is required to use the converter.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. Why might a date be rejected?</h3>
+          <p>
+            The entered date may have an invalid month or day, an unsupported
+            year, or a format that the converter cannot recognize.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>8. Are BS and AD months the same?</h3>
+          <p>
+            No. The two calendars have different month names, starting dates,
+            and month lengths.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>9. Is the result suitable for official documents?</h3>
+          <p>
+            Use the result as a reference. For legal, government, or official
+            records, verify important dates with an authoritative Nepali
+            calendar or the relevant office.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>10. Does this tool provide live Nepali calendar updates?</h3>
+          <p>
+            No. It uses a date conversion library rather than fetching live
+            calendar information. Its supported conversion range depends on the
+            library.
+          </p>
+        </div>
       </section>
     </main>
 
@@ -137,93 +466,172 @@
       </div>
     </footer>
 
-    ```html
     <script>
+      const bsInput = document.getElementById("bsDate");
+      const adInput = document.getElementById("adDate");
+      const resultDate = document.getElementById("resultDate");
+      const resultDescription = document.getElementById("resultDescription");
+      const status = document.getElementById("status");
+
+      function showStatus(message, type) {
+        status.textContent = message;
+        status.style.color = type === "success" ? "#15803d" : "#dc2626";
+      }
+
+      function showResult(date, description) {
+        resultDate.textContent = date;
+        resultDescription.textContent = description;
+      }
+
+      function getNepaliDateLibrary() {
+        if (typeof NepaliDate === "undefined") {
+          throw new Error(
+            "The date conversion library could not be loaded. Check your internet connection and reload the page.",
+          );
+        }
+
+        return NepaliDate;
+      }
+
+      function formatADDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatBSDate(date) {
+        const year = date.getYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+      }
+
       function convertBSToAD() {
-        var input = document.getElementById("bsDate").value.trim();
-        var result = document.getElementById("result");
-        var status = document.getElementById("status");
-
         try {
-          if (typeof NepaliDate === "undefined") {
-            throw new Error(
-              "Library not loaded. Check your internet connection.",
-            );
+          const NepaliDateClass = getNepaliDateLibrary();
+          const input = bsInput.value.trim();
+
+          if (!input) {
+            throw new Error("Please enter a BS date.");
           }
 
-          if (!/^\d{4}-\d{1,2}-\d{1,2}$/.test(input)) {
-            throw new Error("Enter date as YYYY-MM-DD.");
+          const match = input.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+
+          if (!match) {
+            throw new Error("Enter the BS date in YYYY-MM-DD format.");
           }
 
-          var date = new NepaliDate(input);
-          var ad = date.toJsDate();
+          const year = Number(match[1]);
+          const month = Number(match[2]);
+          const day = Number(match[3]);
 
-          if (isNaN(ad.getTime())) {
-            throw new Error("Invalid BS date.");
+          if (month < 1 || month > 12 || day < 1 || day > 32) {
+            throw new Error("Enter a valid BS month and day.");
           }
 
-          var formatted =
-            ad.getFullYear() +
-            "-" +
-            String(ad.getMonth() + 1).padStart(2, "0") +
-            "-" +
-            String(ad.getDate()).padStart(2, "0");
+          const nepaliDate = new NepaliDateClass(input);
+          const adDate = nepaliDate.toJsDate();
 
-          result.textContent = "AD Date: " + formatted;
-          status.textContent = "Conversion successful!";
-          status.style.color = "green";
+          if (!adDate || Number.isNaN(adDate.getTime())) {
+            throw new Error("The entered BS date could not be converted.");
+          }
+
+          // Confirm that the library did not normalize an invalid date.
+          if (
+            nepaliDate.getYear() !== year ||
+            nepaliDate.getMonth() + 1 !== month ||
+            nepaliDate.getDate() !== day
+          ) {
+            throw new Error("This BS date is not valid in the selected year.");
+          }
+
+          const formatted = formatADDate(adDate);
+
+          showResult(
+            formatted,
+            `Equivalent Gregorian (AD) date for BS ${input}.`,
+          );
+
+          showStatus("Conversion successful!", "success");
         } catch (error) {
-          result.textContent = "Conversion failed.";
-          status.textContent = error.message;
-          status.style.color = "red";
+          showResult("Conversion failed.", "error");
+          showStatus(error.message, "error");
         }
       }
 
       function convertADToBS() {
-        var input = document.getElementById("adDate").value;
-        var result = document.getElementById("result");
-        var status = document.getElementById("status");
-
         try {
-          if (typeof NepaliDate === "undefined") {
-            throw new Error(
-              "Library not loaded. Check your internet connection.",
-            );
-          }
+          const NepaliDateClass = getNepaliDateLibrary();
+          const input = adInput.value;
 
           if (!input) {
             throw new Error("Please select an AD date.");
           }
 
-          var date = new Date(input + "T12:00:00");
-          var nepali = new NepaliDate(date);
+          const parts = input.split("-").map(Number);
 
-          var formatted =
-            nepali.getYear() +
-            "-" +
-            String(nepali.getMonth() + 1).padStart(2, "0") +
-            "-" +
-            String(nepali.getDate()).padStart(2, "0");
+          if (parts.length !== 3) {
+            throw new Error("Please select a valid AD date.");
+          }
 
-          result.textContent = "BS Date: " + formatted;
-          status.textContent = "Conversion successful!";
-          status.style.color = "green";
+          const [year, month, day] = parts;
+          const adDate = new Date(year, month - 1, day, 12, 0, 0);
+
+          if (
+            adDate.getFullYear() !== year ||
+            adDate.getMonth() !== month - 1 ||
+            adDate.getDate() !== day
+          ) {
+            throw new Error("Please select a valid Gregorian date.");
+          }
+
+          const nepaliDate = new NepaliDateClass(adDate);
+          const formatted = formatBSDate(nepaliDate);
+
+          showResult(
+            formatted,
+            `Equivalent Bikram Sambat (BS) date for AD ${input}.`,
+          );
+
+          showStatus("Conversion successful!", "success");
         } catch (error) {
-          result.textContent = "Conversion failed.";
-          status.textContent = error.message;
-          status.style.color = "red";
+          showResult("Conversion failed.", "error");
+          showStatus(error.message, "error");
         }
       }
 
       function clearDates() {
-        document.getElementById("bsDate").value = "";
-        document.getElementById("adDate").value = "";
-        document.getElementById("result").textContent =
-          "Your converted date will appear here.";
-        document.getElementById("status").textContent = "";
+        bsInput.value = "";
+        adInput.value = "";
+
+        showResult(
+          "Your converted date will appear here.",
+          "Choose a date and click the appropriate conversion button.",
+        );
+
+        status.textContent = "";
       }
+
+      document
+        .getElementById("bsConvertButton")
+        .addEventListener("click", convertBSToAD);
+
+      document
+        .getElementById("adConvertButton")
+        .addEventListener("click", convertADToBS);
+
+      document
+        .getElementById("clearButton")
+        .addEventListener("click", clearDates);
+
+      bsInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          convertBSToAD();
+        }
+      });
     </script>
-    ```
   </body>
 </html>
-```
