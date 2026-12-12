@@ -4,59 +4,113 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Loan EMI Calculator - Nepal Smart Tools</title>
+    <title>
+      Loan EMI Calculator - Calculate Monthly Payments | Nepal Smart Tools
+    </title>
     <meta
       name="description"
-      content="Calculate monthly loan EMI, interest and total repayment with our free loan calculator."
+      content="Calculate your monthly loan EMI, total interest and repayment amount with this free online loan calculator. Supports NPR, USD and INR."
+    />
+    <meta
+      name="keywords"
+      content="loan EMI calculator, monthly loan calculator, interest calculator, Nepal loan calculator, EMI calculator NPR"
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/calculators/loan-calculator.html"
     />
 
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
-      .loan-container {
-        max-width: 700px;
-        margin: 60px auto;
+      .loan-page {
+        max-width: 850px;
+        margin: 45px auto 60px;
+      }
+
+      .loan-card {
+        background: #ffffff;
         padding: 30px;
-        background: white;
-        border-radius: 15px;
-        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
       }
 
-      .loan-container h1 {
+      .loan-heading {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .loan-heading h1 {
         color: #155eef;
-        text-align: center;
+        font-size: 30px;
+        margin-bottom: 10px;
       }
 
-      .intro {
-        text-align: center;
+      .loan-heading p {
         color: #64748b;
-        margin: 12px 0 25px;
+        line-height: 1.7;
       }
 
-      .loan-container label {
-        display: block;
-        font-weight: bold;
-        margin: 18px 0 8px;
+      .loan-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
       }
 
-      .loan-container input,
-      .loan-container select {
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        color: #334155;
+        font-size: 14px;
+      }
+
+      .form-group input,
+      .form-group select {
         width: 100%;
-        padding: 13px;
+        min-height: 47px;
+        padding: 11px 13px;
         border: 1px solid #cbd5e1;
-        border-radius: 8px;
+        border-radius: 7px;
         font-size: 16px;
+        background: #ffffff;
+        color: #0f172a;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: 2px solid rgba(21, 94, 239, 0.2);
+        border-color: #155eef;
+      }
+
+      .field-help {
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.5;
       }
 
       .calculate-btn {
+        grid-column: 1 / -1;
         width: 100%;
-        padding: 15px;
-        margin-top: 25px;
+        min-height: 49px;
+        margin-top: 5px;
+        padding: 13px;
         background: #155eef;
-        color: white;
+        color: #ffffff;
         border: none;
-        border-radius: 8px;
+        border-radius: 7px;
         font-size: 16px;
+        font-weight: 600;
         cursor: pointer;
       }
 
@@ -64,40 +118,165 @@
         background: #0847c7;
       }
 
+      .calculate-btn:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+
+      #error {
+        display: none;
+        margin-top: 18px;
+        padding: 12px 15px;
+        color: #b91c1c;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 7px;
+        line-height: 1.6;
+      }
+
       #result {
         display: none;
         margin-top: 25px;
         padding: 22px;
-        background: #eff6ff;
+        background: #f8fafc;
+        border: 1px solid #dbeafe;
         border-radius: 10px;
       }
 
       #result h2 {
         text-align: center;
-        color: #155eef;
+        color: #1e293b;
+        font-size: 21px;
+        margin-bottom: 18px;
+      }
+
+      .emi-label {
+        text-align: center;
+        color: #64748b;
+        font-size: 14px;
       }
 
       .emi {
-        font-size: 32px;
-        font-weight: bold;
         color: #155eef;
+        font-size: 32px;
+        font-weight: 700;
         text-align: center;
-        margin: 15px 0;
+        margin: 8px 0 22px;
+        overflow-wrap: anywhere;
       }
 
       .result-row {
         display: flex;
         justify-content: space-between;
-        gap: 10px;
-        padding: 12px 0;
-        border-bottom: 1px solid #dbeafe;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 13px 0;
+        border-bottom: 1px solid #e2e8f0;
+        line-height: 1.5;
       }
 
-      #error {
-        display: none;
-        color: #dc2626;
+      .result-row:last-of-type {
+        border-bottom: none;
+      }
+
+      .result-row strong {
+        color: #334155;
+        font-weight: 600;
+      }
+
+      .result-row span {
+        text-align: right;
+        color: #0f172a;
+        overflow-wrap: anywhere;
+      }
+
+      .estimate-note {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 18px;
+      }
+
+      .content-section {
+        margin-top: 35px;
+        padding: 25px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+      }
+
+      .content-section h2 {
+        color: #1e293b;
+        font-size: 22px;
+        margin-bottom: 15px;
+      }
+
+      .content-section h3 {
+        color: #334155;
+        font-size: 17px;
+        margin: 20px 0 8px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #475569;
+        line-height: 1.8;
+      }
+
+      .content-section ul,
+      .content-section ol {
+        padding-left: 22px;
+        margin: 12px 0;
+      }
+
+      .formula-box {
+        padding: 16px;
+        margin: 15px 0;
+        background: #f1f5f9;
+        border-left: 4px solid #155eef;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+      }
+
+      .formula-box p {
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      .example-table {
+        width: 100%;
+        border-collapse: collapse;
         margin-top: 15px;
-        text-align: center;
+      }
+
+      .example-table th,
+      .example-table td {
+        padding: 11px;
+        border: 1px solid #e2e8f0;
+        text-align: left;
+        color: #475569;
+      }
+
+      .example-table th {
+        background: #f1f5f9;
+        color: #1e293b;
+      }
+
+      .faq-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .faq-item:last-child {
+        border-bottom: none;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 7px;
+      }
+
+      .faq-item p {
+        margin: 0;
       }
 
       .back-link {
@@ -105,6 +284,52 @@
         margin-top: 25px;
         color: #155eef;
         text-decoration: none;
+        font-weight: 600;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .loan-page {
+          margin: 25px auto 40px;
+        }
+
+        .loan-card {
+          padding: 20px 16px;
+        }
+
+        .loan-heading h1 {
+          font-size: 25px;
+        }
+
+        .loan-form {
+          grid-template-columns: 1fr;
+        }
+
+        .form-group.full-width,
+        .calculate-btn {
+          grid-column: auto;
+        }
+
+        .emi {
+          font-size: 26px;
+        }
+
+        .content-section {
+          padding: 20px 16px;
+        }
+
+        .result-row {
+          font-size: 14px;
+        }
+
+        .example-table th,
+        .example-table td {
+          padding: 8px;
+          font-size: 13px;
+        }
       }
     </style>
   </head>
@@ -120,57 +345,87 @@
       </div>
     </header>
 
-    <main class="container">
-      <div class="loan-container">
-        <h1>🏦 Loan EMI Calculator</h1>
-        <p class="intro">Calculate your monthly loan payment and interest.</p>
+    <main class="container loan-page">
+      <section class="loan-card">
+        <div class="loan-heading">
+          <h1>Loan EMI Calculator</h1>
+          <p>
+            Estimate your monthly loan installment, total interest and total
+            repayment before planning a loan.
+          </p>
+        </div>
 
-        <label for="currency">Currency</label>
-        <select id="currency">
-          <option value="NPR">Nepalese Rupee (NPR)</option>
-          <option value="USD">US Dollar (USD)</option>
-          <option value="INR">Indian Rupee (INR)</option>
-        </select>
+        <form id="loanForm" class="loan-form">
+          <div class="form-group full-width">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="NPR">Nepalese Rupee (NPR)</option>
+              <option value="USD">US Dollar (USD)</option>
+              <option value="INR">Indian Rupee (INR)</option>
+            </select>
+          </div>
 
-        <label for="loanAmount">Loan Amount</label>
-        <input
-          type="number"
-          id="loanAmount"
-          placeholder="Example: 1000000"
-          min="0"
-        />
+          <div class="form-group full-width">
+            <label for="loanAmount">Loan Amount</label>
+            <input
+              type="number"
+              id="loanAmount"
+              placeholder="Example: 1000000"
+              min="0.01"
+              max="1000000000000"
+              step="any"
+              required
+            />
+            <span class="field-help">
+              Enter the amount you plan to borrow.
+            </span>
+          </div>
 
-        <label for="interestRate">Annual Interest Rate (%)</label>
-        <input
-          type="number"
-          id="interestRate"
-          placeholder="Example: 10"
-          min="0"
-          step="any"
-        />
+          <div class="form-group">
+            <label for="interestRate">Annual Interest Rate (%)</label>
+            <input
+              type="number"
+              id="interestRate"
+              placeholder="Example: 10"
+              min="0"
+              max="100"
+              step="any"
+              required
+            />
+            <span class="field-help"> Enter the yearly interest rate. </span>
+          </div>
 
-        <label for="loanYears">Loan Duration (Years)</label>
-        <input
-          type="number"
-          id="loanYears"
-          placeholder="Example: 5"
-          min="0"
-          step="any"
-        />
+          <div class="form-group">
+            <label for="loanYears">Loan Duration (Years)</label>
+            <input
+              type="number"
+              id="loanYears"
+              placeholder="Example: 5"
+              min="0.01"
+              max="100"
+              step="any"
+              required
+            />
+            <span class="field-help">
+              Duration is converted to the nearest whole month.
+            </span>
+          </div>
 
-        <button class="calculate-btn" onclick="calculateLoan()">
-          Calculate EMI
-        </button>
+          <button type="submit" class="calculate-btn">
+            Calculate Monthly EMI
+          </button>
+        </form>
 
         <div id="error" role="alert"></div>
 
-        <div id="result" aria-live="polite">
-          <h2>Loan Summary</h2>
+        <section id="result" aria-live="polite" aria-atomic="true">
+          <h2>Loan Repayment Summary</h2>
 
+          <p class="emi-label">Estimated Monthly EMI</p>
           <div class="emi" id="monthlyEMI"></div>
 
           <div class="result-row">
-            <strong>Loan Amount</strong>
+            <strong>Principal Loan Amount</strong>
             <span id="principal"></span>
           </div>
 
@@ -189,34 +444,250 @@
             <span id="payments"></span>
           </div>
 
-          <p style="font-size: 13px; color: #64748b; margin-top: 15px">
-            Estimate only. Actual bank EMI may differ due to fees, payment dates
-            and loan terms.
+          <p class="estimate-note">
+            This is an estimate based on a fixed annual interest rate and
+            monthly reducing-balance repayments. Actual bank payments may differ
+            due to fees, insurance, changing interest rates, payment dates and
+            other loan conditions.
+          </p>
+        </section>
+
+        <a href="../index.html" class="back-link">← Back to Home</a>
+      </section>
+
+      <section class="content-section">
+        <h2>What Is a Loan EMI?</h2>
+        <p>
+          EMI stands for Equated Monthly Instalment. It is the regular monthly
+          payment a borrower makes to repay a loan over an agreed period. Each
+          EMI generally includes two components: repayment of the principal
+          amount and interest charged by the lender.
+        </p>
+        <p>
+          At the beginning of a typical reducing-balance loan, a larger
+          proportion of the EMI goes towards interest. As the outstanding
+          principal decreases, the interest portion usually becomes smaller.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>How to Use This Loan EMI Calculator</h2>
+        <ol>
+          <li>Select your preferred currency: NPR, USD or INR.</li>
+          <li>Enter the principal amount you want to borrow.</li>
+          <li>Enter the annual interest rate offered by your lender.</li>
+          <li>Enter the loan duration in years.</li>
+          <li>Click Calculate Monthly EMI to view your estimated repayment.</li>
+        </ol>
+        <p>
+          The result displays your monthly installment, principal amount,
+          estimated interest, total repayment and number of monthly payments.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Loan EMI Formula</h2>
+        <p>This calculator uses the standard reducing-balance EMI formula:</p>
+
+        <div class="formula-box">
+          <p>EMI = P × r × (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1)</p>
+        </div>
+
+        <p>Where:</p>
+        <ul>
+          <li><strong>P</strong> = Principal loan amount.</li>
+          <li><strong>r</strong> = Monthly interest rate in decimal form.</li>
+          <li><strong>n</strong> = Total number of monthly payments.</li>
+        </ul>
+
+        <p>
+          To calculate the monthly interest rate, divide the annual interest
+          rate by 12 and then by 100. The loan duration in years is converted
+          into the nearest whole number of months.
+        </p>
+
+        <h3>What if the interest rate is zero?</h3>
+        <p>
+          When the interest rate is zero, the monthly installment is simply the
+          principal amount divided by the total number of payments.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Loan EMI Calculation Example</h2>
+        <p>
+          Suppose you borrow NPR 1,000,000 at an annual interest rate of 10% for
+          5 years, with monthly repayments and a fixed reducing-balance interest
+          rate.
+        </p>
+
+        <table class="example-table">
+          <thead>
+            <tr>
+              <th>Loan Detail</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Principal</td>
+              <td>NPR 1,000,000</td>
+            </tr>
+            <tr>
+              <td>Annual interest rate</td>
+              <td>10%</td>
+            </tr>
+            <tr>
+              <td>Loan duration</td>
+              <td>5 years (60 months)</td>
+            </tr>
+            <tr>
+              <td>Estimated monthly EMI</td>
+              <td>NPR 21,247.04</td>
+            </tr>
+            <tr>
+              <td>Estimated total repayment</td>
+              <td>NPR 1,274,822.40</td>
+            </tr>
+            <tr>
+              <td>Estimated total interest</td>
+              <td>NPR 274,822.40</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          These figures are illustrative and rounded. Your calculator result may
+          differ slightly because of rounding.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Factors That Affect Your Loan EMI</h2>
+
+        <h3>1. Loan Amount</h3>
+        <p>
+          A larger principal generally results in a higher monthly installment
+          when the interest rate and duration remain unchanged.
+        </p>
+
+        <h3>2. Interest Rate</h3>
+        <p>
+          A higher interest rate generally increases the EMI and the total
+          interest paid over the loan period.
+        </p>
+
+        <h3>3. Loan Duration</h3>
+        <p>
+          A longer repayment period can reduce the monthly EMI, but it may
+          increase the total interest paid over the life of the loan.
+        </p>
+
+        <h3>4. Additional Charges</h3>
+        <p>
+          Processing fees, insurance, service charges and other lender
+          conditions can affect the actual cost of borrowing. These charges are
+          not included in this calculator.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>What does EMI mean?</h3>
+          <p>
+            EMI means Equated Monthly Instalment. It is the amount paid
+            regularly each month to repay a loan, including principal and
+            interest.
           </p>
         </div>
 
-        <a href="../index.html" class="back-link">← Back to Home</a>
-      </div>
+        <div class="faq-item">
+          <h3>Is this calculator free?</h3>
+          <p>
+            Yes. You can use the Nepal Smart Tools Loan EMI Calculator without
+            paying a fee or creating an account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I calculate a loan with zero interest?</h3>
+          <p>
+            Yes. Enter 0 as the annual interest rate. The calculator divides the
+            principal amount across the monthly payments.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Does this calculator support Nepalese Rupees?</h3>
+          <p>
+            Yes. Select Nepalese Rupee (NPR) to display your estimated loan
+            results in NPR. USD and INR are also available.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Is the calculated EMI exactly the same as a bank EMI?</h3>
+          <p>
+            Not necessarily. Banks may use different interest calculation
+            methods, payment schedules, fees, insurance and changing interest
+            rates. Always check the official repayment schedule from your
+            lender.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Does a longer loan duration reduce total interest?</h3>
+          <p>
+            Usually not. A longer duration can lower the monthly installment,
+            but it generally increases the total interest paid when the interest
+            rate remains unchanged.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>About Nepal Smart Tools</h2>
+        <p>
+          Nepal Smart Tools provides free online calculators and practical
+          digital tools. This loan calculator helps users estimate monthly loan
+          payments and understand the relationship between loan amount, interest
+          rate and repayment duration.
+        </p>
+        <p>
+          The calculator is for educational and planning purposes. It does not
+          provide loan approval, financial advice or an official bank quotation.
+        </p>
+      </section>
     </main>
 
     <footer class="footer">
       <div class="container">
         <h3>🇳🇵 Nepal Smart Tools</h3>
-        <p>Free online tools for everyone.</p>
+        <p>Free online calculators and useful digital tools.</p>
         <p>© <span id="currentYear"></span> Nepal Smart Tools</p>
       </div>
     </footer>
 
     <script>
+      const loanForm = document.getElementById("loanForm");
+
+      loanForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        calculateLoan();
+      });
+
       function calculateLoan() {
         const amountInput = document.getElementById("loanAmount").value.trim();
+
         const rateInput = document.getElementById("interestRate").value.trim();
+
         const yearsInput = document.getElementById("loanYears").value.trim();
 
         const amount = Number(amountInput);
         const annualRate = Number(rateInput);
         const years = Number(yearsInput);
-
         const currency = document.getElementById("currency").value;
 
         if (
@@ -236,16 +707,14 @@
           return;
         }
 
-        if (amount > 1e15 || annualRate > 100 || years > 100) {
-          showError(
-            "Please enter realistic values within the supported limits.",
-          );
+        if (amount > 1e12 || annualRate > 100 || years > 100) {
+          showError("Please enter values within the supported limits.");
           return;
         }
 
         const months = Math.round(years * 12);
 
-        if (months < 1) {
+        if (months < 1 || !Number.isSafeInteger(months)) {
           showError("Loan duration must be at least one month.");
           return;
         }
@@ -263,7 +732,18 @@
         }
 
         const totalPayment = emi * months;
-        const interest = totalPayment - amount;
+        const totalInterest = totalPayment - amount;
+
+        if (
+          !Number.isFinite(emi) ||
+          !Number.isFinite(totalPayment) ||
+          !Number.isFinite(totalInterest)
+        ) {
+          showError(
+            "Unable to calculate this loan. Please check your input values.",
+          );
+          return;
+        }
 
         const formatter = new Intl.NumberFormat("en", {
           minimumFractionDigits: 2,
@@ -279,7 +759,8 @@
 
         document.getElementById("principal").textContent = money(amount);
 
-        document.getElementById("totalInterest").textContent = money(interest);
+        document.getElementById("totalInterest").textContent =
+          money(totalInterest);
 
         document.getElementById("totalPayment").textContent =
           money(totalPayment);
@@ -291,8 +772,11 @@
       }
 
       function showError(message) {
-        document.getElementById("error").textContent = message;
-        document.getElementById("error").style.display = "block";
+        const error = document.getElementById("error");
+
+        error.textContent = message;
+        error.style.display = "block";
+
         document.getElementById("result").style.display = "none";
       }
 
