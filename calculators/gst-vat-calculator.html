@@ -1,66 +1,265 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GST VAT Calculator - Nepal Smart Tools</title>
+
+    <title>
+      GST & VAT Calculator - Calculate Tax Online | Nepal Smart Tools
+    </title>
+    <meta
+      name="description"
+      content="Calculate VAT, GST, tax amounts and final prices online. Add or remove tax using customizable rates with Nepal's standard 13% VAT rate."
+    />
+    <meta
+      name="keywords"
+      content="VAT calculator Nepal, 13 percent VAT calculator, GST calculator, tax calculator, add VAT, remove VAT"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/calculators/gst-calculator.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
+      .tax-page {
+        max-width: 850px;
+        margin: 35px auto 60px;
+        padding: 0 18px;
+      }
+
       .tax-calculator {
-        max-width: 550px;
-        margin: 40px auto;
-        padding: 25px;
-        background: white;
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
         border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
 
       .tax-calculator h1 {
-        text-align: center;
+        margin: 0 0 10px;
         color: #1769aa;
+        font-size: 29px;
+        text-align: center;
+      }
+
+      .tax-intro {
+        margin: 0 0 25px;
+        color: #64748b;
+        text-align: center;
+        line-height: 1.7;
       }
 
       .tax-calculator label {
         display: block;
-        margin-top: 15px;
-        font-weight: bold;
+        margin: 17px 0 7px;
+        color: #334155;
+        font-weight: 600;
       }
 
       .tax-calculator input,
       .tax-calculator select {
         width: 100%;
-        padding: 12px;
-        margin-top: 7px;
+        min-height: 46px;
+        padding: 11px 12px;
         box-sizing: border-box;
-        border: 1px solid #ccc;
+        border: 1px solid #cbd5e1;
         border-radius: 7px;
+        background: #fff;
+        color: #1e293b;
         font-size: 16px;
+      }
+
+      .tax-calculator input:focus,
+      .tax-calculator select:focus {
+        outline: 2px solid rgba(23, 105, 170, 0.18);
+        border-color: #1769aa;
+      }
+
+      .tax-help {
+        margin: 6px 0 0;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.5;
       }
 
       .tax-calculator button {
         width: 100%;
-        padding: 13px;
-        margin-top: 20px;
-        background: #1769aa;
-        color: white;
+        min-height: 47px;
+        margin-top: 23px;
+        padding: 12px;
         border: none;
         border-radius: 7px;
+        background: #1769aa;
+        color: #fff;
         font-size: 16px;
+        font-weight: 600;
         cursor: pointer;
+      }
+
+      .tax-calculator button:hover {
+        background: #12558b;
+      }
+
+      .tax-calculator button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 2px;
+      }
+
+      .tax-error {
+        display: none;
+        margin-top: 15px;
+        padding: 12px;
+        border: 1px solid #fecaca;
+        border-radius: 7px;
+        background: #fef2f2;
+        color: #991b1b;
+        line-height: 1.5;
       }
 
       .tax-result {
         display: none;
-        margin-top: 20px;
-        padding: 18px;
-        background: #eaf4ff;
-        border-radius: 8px;
+        margin-top: 24px;
+        padding: 20px;
+        border: 1px solid #bfdbfe;
+        border-radius: 9px;
+        background: #eff6ff;
       }
 
-      .tax-result p {
-        margin: 10px 0;
+      .tax-result h2 {
+        margin: 0 0 17px;
+        color: #174f83;
+        font-size: 20px;
+      }
+
+      .result-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 11px 0;
+        border-bottom: 1px solid #dbeafe;
+        color: #334155;
+      }
+
+      .result-row:last-child {
+        border-bottom: none;
+      }
+
+      .result-row strong {
+        text-align: right;
+        color: #0f172a;
+        overflow-wrap: anywhere;
+      }
+
+      .result-total {
+        margin-top: 7px;
+        padding-top: 15px;
+        border-top: 1px solid #93c5fd;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .tax-note {
+        margin-top: 15px;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .tax-content {
+        max-width: 760px;
+        margin: 45px auto 0;
+        color: #334155;
+        line-height: 1.8;
+      }
+
+      .tax-content h2 {
+        margin-top: 30px;
+        color: #1769aa;
+        font-size: 23px;
+      }
+
+      .tax-content h3 {
+        margin-top: 22px;
+        color: #1e293b;
+        font-size: 18px;
+      }
+
+      .tax-content ul,
+      .tax-content ol {
+        padding-left: 23px;
+      }
+
+      .tax-content li {
+        margin-bottom: 8px;
+      }
+
+      .tax-formula {
+        margin: 15px 0;
+        padding: 15px;
+        border-left: 4px solid #1769aa;
+        border-radius: 5px;
+        background: #f1f5f9;
+        overflow-wrap: anywhere;
+      }
+
+      .tax-table-wrap {
+        overflow-x: auto;
+      }
+
+      .tax-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+      }
+
+      .tax-content th,
+      .tax-content td {
+        padding: 11px;
+        border: 1px solid #e2e8f0;
+        text-align: left;
+      }
+
+      .tax-content th {
+        background: #f1f5f9;
+      }
+
+      .tax-faq {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .tax-faq h3 {
+        margin: 0 0 7px;
+      }
+
+      .tax-faq p {
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .tax-page {
+          margin-top: 20px;
+          padding: 0 12px;
+        }
+
+        .tax-calculator {
+          padding: 20px 16px;
+        }
+
+        .tax-calculator h1 {
+          font-size: 25px;
+        }
+
+        .result-row {
+          font-size: 14px;
+        }
+
+        .tax-content h2 {
+          font-size: 21px;
+        }
       }
     </style>
   </head>
@@ -76,80 +275,364 @@
       </div>
     </header>
 
-    <main class="tax-calculator">
-      <h1>GST / VAT Calculator</h1>
-      <p>Calculate tax and final price easily.</p>
+    <main class="tax-page">
+      <section class="tax-calculator" aria-labelledby="calculator-title">
+        <h1 id="calculator-title">GST / VAT Calculator</h1>
 
-      <label for="amount">Product Price (NPR)</label>
-      <input
-        type="number"
-        id="amount"
-        placeholder="Enter product price"
-        min="0"
-        step="any"
-      />
+        <p class="tax-intro">
+          Calculate tax amounts and final product prices. Add tax to a price or
+          extract the included tax from an existing price.
+        </p>
 
-      <label for="taxRate">Tax Rate (%)</label>
-      <select id="taxRate">
-        <option value="13">Nepal VAT (13%)</option>
-        <option value="5">5% GST</option>
-        <option value="10">10% GST</option>
-        <option value="18">18% GST</option>
-        <option value="28">28% GST</option>
-        <option value="0">0% Tax</option>
-      </select>
+        <form id="taxForm" novalidate>
+          <label for="amount">Product Price (NPR)</label>
+          <input
+            type="number"
+            id="amount"
+            placeholder="Example: 1000"
+            min="0"
+            step="any"
+            inputmode="decimal"
+            required
+          />
+          <p class="tax-help">
+            Enter the price before tax when adding tax, or the tax-inclusive
+            price when removing tax.
+          </p>
 
-      <label for="taxType">Calculation Type</label>
-      <select id="taxType">
-        <option value="add">Add tax to price</option>
-        <option value="remove">Remove tax from price</option>
-      </select>
+          <label for="taxRate">Tax Rate (%)</label>
+          <select id="taxRate">
+            <option value="13">Nepal VAT (13%)</option>
+            <option value="5">5% GST / Tax</option>
+            <option value="10">10% GST / Tax</option>
+            <option value="18">18% GST / Tax</option>
+            <option value="28">28% GST / Tax</option>
+            <option value="0">0% Tax</option>
+            <option value="custom">Custom Tax Rate</option>
+          </select>
 
-      <button onclick="calculateTax()">Calculate Tax</button>
+          <div id="customRateGroup" hidden>
+            <label for="customRate">Custom Tax Rate (%)</label>
+            <input
+              type="number"
+              id="customRate"
+              placeholder="Enter tax percentage"
+              min="0"
+              max="1000"
+              step="any"
+              inputmode="decimal"
+            />
+          </div>
 
-      <div class="tax-result" id="result">
-        <h3>Calculation Result</h3>
-        <p>Original / Entered Price: NPR <strong id="original"></strong></p>
-        <p>Tax Amount: NPR <strong id="tax"></strong></p>
-        <p>Final Price: NPR <strong id="final"></strong></p>
-      </div>
+          <label for="taxType">Calculation Type</label>
+          <select id="taxType">
+            <option value="add">Add tax to price</option>
+            <option value="remove">Remove included tax from price</option>
+          </select>
+
+          <button type="submit">Calculate Tax</button>
+        </form>
+
+        <div class="tax-error" id="error" role="alert"></div>
+
+        <section
+          class="tax-result"
+          id="result"
+          aria-live="polite"
+          aria-labelledby="result-title"
+        >
+          <h2 id="result-title">Calculation Result</h2>
+
+          <div class="result-row">
+            <span>Price before tax</span>
+            <strong id="original"></strong>
+          </div>
+
+          <div class="result-row">
+            <span>Tax rate</span>
+            <strong id="rateResult"></strong>
+          </div>
+
+          <div class="result-row">
+            <span>Tax amount</span>
+            <strong id="tax"></strong>
+          </div>
+
+          <div class="result-row result-total">
+            <span>Final price</span>
+            <strong id="final"></strong>
+          </div>
+
+          <p class="tax-note">
+            This result is a mathematical estimate. Actual tax treatment depends
+            on applicable tax laws, exemptions and transaction details.
+          </p>
+        </section>
+      </section>
+
+      <article class="tax-content">
+        <h2>What Is a VAT / GST Calculator?</h2>
+
+        <p>
+          A VAT or GST calculator helps you determine the tax amount on a
+          product or service and calculate its final price. It can also separate
+          the tax component from a price that already includes tax. This is
+          useful for shoppers, business owners, students and people preparing
+          basic price estimates.
+        </p>
+
+        <h2>VAT in Nepal</h2>
+
+        <p>
+          Value Added Tax (VAT) is a consumption tax applied to taxable goods
+          and services in Nepal. The standard VAT rate is 13%. However, not
+          every product or service is necessarily subject to VAT at the standard
+          rate. Some transactions may have different tax treatment or
+          exemptions.
+        </p>
+
+        <p>
+          This calculator provides a general mathematical calculation. It does
+          not determine whether a particular product or transaction is legally
+          taxable.
+        </p>
+
+        <h2>How to Use This VAT Calculator</h2>
+
+        <ol>
+          <li>Enter the product price in NPR.</li>
+          <li>Select a tax rate, such as Nepal VAT at 13%.</li>
+          <li>Choose whether you want to add tax or remove included tax.</li>
+          <li>If necessary, select Custom Tax Rate and enter your rate.</li>
+          <li>Click Calculate Tax to view the result.</li>
+        </ol>
+
+        <h2>VAT Calculation Formulas</h2>
+
+        <h3>1. Adding VAT to a price</h3>
+        <div class="tax-formula">
+          VAT Amount = Original Price × (VAT Rate ÷ 100)
+        </div>
+        <div class="tax-formula">Final Price = Original Price + VAT Amount</div>
+
+        <h3>2. Removing VAT from a tax-inclusive price</h3>
+        <div class="tax-formula">
+          Original Price = Tax-Inclusive Price ÷ (1 + VAT Rate ÷ 100)
+        </div>
+        <div class="tax-formula">
+          VAT Amount = Tax-Inclusive Price − Original Price
+        </div>
+
+        <h2>Example: Calculating 13% VAT in Nepal</h2>
+
+        <p>Suppose a product costs NPR 1,000 before VAT. At a 13% VAT rate:</p>
+
+        <div class="tax-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Original price</td>
+                <td>NPR 1,000.00</td>
+              </tr>
+              <tr>
+                <td>VAT rate</td>
+                <td>13%</td>
+              </tr>
+              <tr>
+                <td>VAT amount</td>
+                <td>NPR 130.00</td>
+              </tr>
+              <tr>
+                <td><strong>Final price</strong></td>
+                <td><strong>NPR 1,130.00</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          If NPR 1,130 is already VAT-inclusive, the calculator separates it
+          into NPR 1,000 before tax and NPR 130 VAT.
+        </p>
+
+        <h2>Difference Between VAT and GST</h2>
+
+        <p>
+          VAT (Value Added Tax) and GST (Goods and Services Tax) are forms of
+          consumption taxation. Different countries use different tax systems,
+          names and rules. Nepal uses VAT terminology, while countries such as
+          India use GST.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <section class="tax-faq">
+          <h3>1. What is the standard VAT rate in Nepal?</h3>
+          <p>
+            Nepal's standard VAT rate is 13%. Some goods and services may be
+            exempt or subject to different tax treatment.
+          </p>
+        </section>
+
+        <section class="tax-faq">
+          <h3>2. How do I calculate 13% VAT on NPR 1,000?</h3>
+          <p>
+            Multiply NPR 1,000 by 13%. The VAT amount is NPR 130 and the total
+            price is NPR 1,130.
+          </p>
+        </section>
+
+        <section class="tax-faq">
+          <h3>3. Can I remove VAT from an existing price?</h3>
+          <p>
+            Yes. Select Remove included tax from price. The calculator separates
+            the original price and the included tax amount.
+          </p>
+        </section>
+
+        <section class="tax-faq">
+          <h3>4. Can I use a custom tax rate?</h3>
+          <p>
+            Yes. Select Custom Tax Rate and enter the percentage you want to
+            calculate.
+          </p>
+        </section>
+
+        <section class="tax-faq">
+          <h3>5. Is this calculator suitable for official tax filing?</h3>
+          <p>
+            No. It provides general calculations only. Consult the relevant tax
+            authority or a qualified tax professional for official accounting
+            and tax filing.
+          </p>
+        </section>
+
+        <h2>About Nepal Smart Tools</h2>
+
+        <p>
+          Nepal Smart Tools provides free online calculators and practical
+          utilities designed to make everyday calculations easier. Our goal is
+          to offer simple, accessible tools for students, individuals and
+          businesses in Nepal.
+        </p>
+      </article>
     </main>
 
     <script>
-      function calculateTax() {
-        const amount = Number(document.getElementById("amount").value);
-        const rate = Number(document.getElementById("taxRate").value);
-        const type = document.getElementById("taxType").value;
+      const taxForm = document.getElementById("taxForm");
+      const amountInput = document.getElementById("amount");
+      const taxRateSelect = document.getElementById("taxRate");
+      const customRateGroup = document.getElementById("customRateGroup");
+      const customRateInput = document.getElementById("customRate");
+      const taxTypeSelect = document.getElementById("taxType");
+      const resultBox = document.getElementById("result");
+      const errorBox = document.getElementById("error");
 
-        if (!Number.isFinite(amount) || amount <= 0) {
-          alert("Please enter a valid price greater than zero.");
+      const formatNPR = (value) =>
+        new Intl.NumberFormat("en-IN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(value);
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.style.display = "block";
+        resultBox.style.display = "none";
+      }
+
+      function hideError() {
+        errorBox.textContent = "";
+        errorBox.style.display = "none";
+      }
+
+      taxRateSelect.addEventListener("change", () => {
+        const isCustom = taxRateSelect.value === "custom";
+        customRateGroup.hidden = !isCustom;
+        customRateInput.required = isCustom;
+
+        hideError();
+        resultBox.style.display = "none";
+      });
+
+      taxForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        hideError();
+
+        const amount = Number(amountInput.value);
+        const type = taxTypeSelect.value;
+
+        if (
+          amountInput.value.trim() === "" ||
+          !Number.isFinite(amount) ||
+          amount <= 0
+        ) {
+          showError("Please enter a valid price greater than zero.");
+          amountInput.focus();
           return;
         }
 
-        let tax;
-        let finalPrice;
+        let rate;
+
+        if (taxRateSelect.value === "custom") {
+          if (customRateInput.value.trim() === "") {
+            showError("Please enter your custom tax rate.");
+            customRateInput.focus();
+            return;
+          }
+
+          rate = Number(customRateInput.value);
+
+          if (!Number.isFinite(rate) || rate < 0 || rate > 1000) {
+            showError("Please enter a tax rate between 0 and 1000.");
+            customRateInput.focus();
+            return;
+          }
+        } else {
+          rate = Number(taxRateSelect.value);
+        }
+
         let originalPrice;
+        let taxAmount;
+        let finalPrice;
 
         if (type === "add") {
           originalPrice = amount;
-          tax = (amount * rate) / 100;
-          finalPrice = amount + tax;
+          taxAmount = (amount * rate) / 100;
+          finalPrice = amount + taxAmount;
         } else {
           finalPrice = amount;
           originalPrice = amount / (1 + rate / 100);
-          tax = amount - originalPrice;
+          taxAmount = amount - originalPrice;
+        }
+
+        if (
+          !Number.isFinite(originalPrice) ||
+          !Number.isFinite(taxAmount) ||
+          !Number.isFinite(finalPrice)
+        ) {
+          showError("The entered values are too large to calculate.");
+          return;
         }
 
         document.getElementById("original").textContent =
-          originalPrice.toFixed(2);
+          "NPR " + formatNPR(originalPrice);
 
-        document.getElementById("tax").textContent = tax.toFixed(2);
+        document.getElementById("rateResult").textContent = rate + "%";
 
-        document.getElementById("final").textContent = finalPrice.toFixed(2);
+        document.getElementById("tax").textContent =
+          "NPR " + formatNPR(taxAmount);
 
-        document.getElementById("result").style.display = "block";
-      }
+        document.getElementById("final").textContent =
+          "NPR " + formatNPR(finalPrice);
+
+        resultBox.style.display = "block";
+      });
     </script>
   </body>
 </html>
-```
