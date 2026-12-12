@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,69 +7,103 @@
     <title>Percentage Calculator - Nepal Smart Tools</title>
     <meta
       name="description"
-      content="Calculate percentages, percentage increases, decreases and changes for free."
+      content="Free online percentage calculator. Calculate percentages, percentage increases, decreases and differences with simple formulas and examples."
+    />
+    <meta
+      name="keywords"
+      content="percentage calculator, percentage increase calculator, percentage decrease calculator, percentage difference, online calculator Nepal"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/calculators/percentage-calculator.html"
     />
 
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
+      .percentage-page {
+        max-width: 850px;
+        margin: 40px auto 60px;
+      }
+
       .calculator {
-        max-width: 650px;
-        margin: 60px auto;
+        max-width: 680px;
+        margin: 0 auto 35px;
         padding: 30px;
-        background: white;
-        border-radius: 15px;
-        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
       }
 
       .calculator h1 {
         text-align: center;
         color: #155eef;
+        margin-bottom: 10px;
       }
 
       .calculator .intro {
         text-align: center;
         color: #64748b;
+        line-height: 1.7;
         margin: 12px 0 25px;
       }
 
       .calculation-box {
         padding: 20px;
-        margin: 18px 0;
-        background: #f5f8ff;
-        border: 1px solid #e5eaf5;
-        border-radius: 10px;
+        margin: 20px 0;
+        background: #f8faff;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
       }
 
-      .calculation-box h3 {
+      .calculation-box h2 {
         color: #155eef;
+        font-size: 19px;
+        margin-bottom: 10px;
+      }
+
+      .calculation-box .description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
         margin-bottom: 15px;
       }
 
       .calculation-box label {
         display: block;
-        font-weight: bold;
-        margin: 12px 0 6px;
+        font-weight: 600;
+        margin: 14px 0 7px;
+        color: #334155;
       }
 
       .calculation-box input {
         width: 100%;
-        padding: 12px;
+        min-height: 45px;
+        padding: 11px 13px;
         border: 1px solid #cbd5e1;
         border-radius: 7px;
         font-size: 16px;
+        color: #1e293b;
+        background: #fff;
+      }
+
+      .calculation-box input:focus {
+        outline: 2px solid #bfdbfe;
+        border-color: #155eef;
       }
 
       .calculate-btn {
         width: 100%;
         padding: 13px;
-        margin-top: 15px;
+        margin-top: 18px;
         background: #155eef;
-        color: white;
+        color: #fff;
         border: none;
         border-radius: 7px;
         cursor: pointer;
         font-size: 16px;
+        font-weight: 600;
       }
 
       .calculate-btn:hover {
@@ -80,20 +113,28 @@
       .result {
         display: none;
         margin-top: 15px;
-        padding: 14px;
-        background: #dbeafe;
+        padding: 15px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
         color: #155eef;
         border-radius: 7px;
-        font-size: 18px;
-        font-weight: bold;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.6;
         text-align: center;
+        overflow-wrap: anywhere;
       }
 
       .error {
         display: none;
-        color: #dc2626;
-        margin-top: 10px;
+        color: #b91c1c;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        padding: 11px;
+        border-radius: 7px;
+        margin-top: 12px;
         font-size: 14px;
+        line-height: 1.5;
       }
 
       .back-link {
@@ -101,6 +142,87 @@
         margin-top: 20px;
         color: #155eef;
         text-decoration: none;
+        font-weight: 500;
+      }
+
+      .content-section {
+        margin: 30px 0;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+      }
+
+      .content-section h2 {
+        color: #1e293b;
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+
+      .content-section h3 {
+        color: #334155;
+        font-size: 17px;
+        margin: 20px 0 8px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #475569;
+        line-height: 1.8;
+      }
+
+      .content-section ul {
+        padding-left: 22px;
+      }
+
+      .content-section li {
+        margin-bottom: 8px;
+      }
+
+      .formula-box {
+        padding: 15px;
+        margin: 12px 0;
+        background: #f8fafc;
+        border-left: 3px solid #155eef;
+        border-radius: 5px;
+        color: #334155;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .faq-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .faq-item:last-child {
+        border-bottom: none;
+      }
+
+      .faq-item h3 {
+        margin-top: 0;
+      }
+
+      .faq-item p {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 520px) {
+        .calculator {
+          padding: 20px;
+        }
+
+        .calculation-box {
+          padding: 16px;
+        }
+
+        .content-section {
+          padding: 20px;
+        }
+
+        .calculation-box h2 {
+          font-size: 17px;
+        }
       }
     </style>
   </head>
@@ -116,85 +238,330 @@
       </div>
     </header>
 
-    <main class="container">
-      <div class="calculator">
-        <h1>📊 Percentage Calculator</h1>
-        <p class="intro">Calculate percentages quickly and easily.</p>
+    <main class="container percentage-page">
+      <section class="calculator">
+        <h1>Percentage Calculator</h1>
+
+        <p class="intro">
+          Calculate percentages, percentage increases, decreases and differences
+          using these five simple calculators.
+        </p>
 
         <!-- CALCULATION 1 -->
         <div class="calculation-box">
-          <h3>1. What is X% of Y?</h3>
+          <h2>1. What is X% of Y?</h2>
+          <p class="description">Find a percentage of any number.</p>
 
           <label for="percent1">Percentage (%)</label>
-          <input type="number" id="percent1" placeholder="Example: 20" />
+          <input
+            type="number"
+            id="percent1"
+            placeholder="Example: 20"
+            step="any"
+          />
 
           <label for="number1">Number</label>
-          <input type="number" id="number1" placeholder="Example: 500" />
+          <input
+            type="number"
+            id="number1"
+            placeholder="Example: 500"
+            step="any"
+          />
 
-          <button class="calculate-btn" onclick="calculateOne()">
+          <button class="calculate-btn" type="button" onclick="calculateOne()">
             Calculate
           </button>
 
-          <div class="result" id="result1"></div>
-          <div class="error" id="error1"></div>
+          <div class="result" id="result1" aria-live="polite"></div>
+          <div class="error" id="error1" role="alert"></div>
         </div>
 
         <!-- CALCULATION 2 -->
         <div class="calculation-box">
-          <h3>2. X is what percentage of Y?</h3>
+          <h2>2. X is what percentage of Y?</h2>
+          <p class="description">
+            Find what percentage one number represents of another.
+          </p>
 
           <label for="number2">First Number (X)</label>
-          <input type="number" id="number2" placeholder="Example: 50" />
+          <input
+            type="number"
+            id="number2"
+            placeholder="Example: 50"
+            step="any"
+          />
 
           <label for="number3">Second Number (Y)</label>
-          <input type="number" id="number3" placeholder="Example: 200" />
+          <input
+            type="number"
+            id="number3"
+            placeholder="Example: 200"
+            step="any"
+          />
 
-          <button class="calculate-btn" onclick="calculateTwo()">
+          <button class="calculate-btn" type="button" onclick="calculateTwo()">
             Calculate
           </button>
 
-          <div class="result" id="result2"></div>
-          <div class="error" id="error2"></div>
+          <div class="result" id="result2" aria-live="polite"></div>
+          <div class="error" id="error2" role="alert"></div>
         </div>
 
         <!-- CALCULATION 3 -->
         <div class="calculation-box">
-          <h3>3. Percentage Increase</h3>
+          <h2>3. Percentage Increase</h2>
+          <p class="description">
+            Calculate how much a value has increased compared with its original
+            value.
+          </p>
 
           <label for="oldValue">Original Value</label>
-          <input type="number" id="oldValue" placeholder="Example: 100" />
+          <input
+            type="number"
+            id="oldValue"
+            placeholder="Example: 100"
+            step="any"
+          />
 
           <label for="newValue">New Value</label>
-          <input type="number" id="newValue" placeholder="Example: 150" />
+          <input
+            type="number"
+            id="newValue"
+            placeholder="Example: 150"
+            step="any"
+          />
 
-          <button class="calculate-btn" onclick="calculateIncrease()">
+          <button
+            class="calculate-btn"
+            type="button"
+            onclick="calculateIncrease()"
+          >
             Calculate Increase
           </button>
 
-          <div class="result" id="result3"></div>
-          <div class="error" id="error3"></div>
+          <div class="result" id="result3" aria-live="polite"></div>
+          <div class="error" id="error3" role="alert"></div>
         </div>
 
         <!-- CALCULATION 4 -->
         <div class="calculation-box">
-          <h3>4. Percentage Decrease</h3>
+          <h2>4. Percentage Decrease</h2>
+          <p class="description">
+            Calculate how much a value has decreased compared with its original
+            value.
+          </p>
 
           <label for="originalValue">Original Value</label>
-          <input type="number" id="originalValue" placeholder="Example: 200" />
+          <input
+            type="number"
+            id="originalValue"
+            placeholder="Example: 200"
+            step="any"
+          />
 
           <label for="reducedValue">Reduced Value</label>
-          <input type="number" id="reducedValue" placeholder="Example: 150" />
+          <input
+            type="number"
+            id="reducedValue"
+            placeholder="Example: 150"
+            step="any"
+          />
 
-          <button class="calculate-btn" onclick="calculateDecrease()">
+          <button
+            class="calculate-btn"
+            type="button"
+            onclick="calculateDecrease()"
+          >
             Calculate Decrease
           </button>
 
-          <div class="result" id="result4"></div>
-          <div class="error" id="error4"></div>
+          <div class="result" id="result4" aria-live="polite"></div>
+          <div class="error" id="error4" role="alert"></div>
+        </div>
+
+        <!-- CALCULATION 5 -->
+        <div class="calculation-box">
+          <h2>5. Percentage Difference</h2>
+          <p class="description">
+            Compare two values using their average as the reference.
+          </p>
+
+          <label for="difference1">First Value</label>
+          <input
+            type="number"
+            id="difference1"
+            placeholder="Example: 100"
+            step="any"
+          />
+
+          <label for="difference2">Second Value</label>
+          <input
+            type="number"
+            id="difference2"
+            placeholder="Example: 120"
+            step="any"
+          />
+
+          <button
+            class="calculate-btn"
+            type="button"
+            onclick="calculateDifference()"
+          >
+            Calculate Difference
+          </button>
+
+          <div class="result" id="result5" aria-live="polite"></div>
+          <div class="error" id="error5" role="alert"></div>
         </div>
 
         <a href="../index.html" class="back-link">← Back to Home</a>
-      </div>
+      </section>
+
+      <section class="content-section">
+        <h2>What Is a Percentage?</h2>
+
+        <p>
+          A percentage is a way of expressing a number as a fraction of 100. The
+          symbol used for percentage is %. It is commonly used in mathematics,
+          shopping, business, finance and examinations.
+        </p>
+
+        <p>
+          For example, 25% means 25 out of every 100. If you score 80 marks out
+          of 100, your percentage is 80%.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Percentage Formulas</h2>
+
+        <h3>1. Find a percentage of a number</h3>
+        <div class="formula-box">
+          Answer = (Percentage ÷ 100) × Number
+          <br />
+          Example: 20% of 500 = (20 ÷ 100) × 500 = 100
+        </div>
+
+        <h3>2. Find what percentage X is of Y</h3>
+        <div class="formula-box">
+          Percentage = (X ÷ Y) × 100
+          <br />
+          Example: (50 ÷ 200) × 100 = 25%
+        </div>
+
+        <h3>3. Percentage increase</h3>
+        <div class="formula-box">
+          Percentage Increase = ((New Value − Original Value) ÷ Original Value)
+          × 100
+          <br />
+          Example: From 100 to 150 = 50% increase
+        </div>
+
+        <h3>4. Percentage decrease</h3>
+        <div class="formula-box">
+          Percentage Decrease = ((Original Value − Reduced Value) ÷ Original
+          Value) × 100
+          <br />
+          Example: From 200 to 150 = 25% decrease
+        </div>
+
+        <h3>5. Percentage difference</h3>
+        <div class="formula-box">
+          Percentage Difference = (Absolute Difference ÷ Average of Both Values)
+          × 100
+          <br />
+          Example: Difference between 100 and 120 = approximately 18.18%
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Practical Uses of Percentage Calculations</h2>
+
+        <ul>
+          <li>
+            <strong>Examinations:</strong> Calculate marks obtained as a
+            percentage of total marks.
+          </li>
+          <li>
+            <strong>Shopping:</strong> Calculate discounts and price reductions.
+          </li>
+          <li>
+            <strong>Business:</strong> Calculate increases or decreases in sales
+            and expenses.
+          </li>
+          <li>
+            <strong>Education:</strong> Calculate student results and academic
+            performance.
+          </li>
+          <li>
+            <strong>Finance:</strong> Understand percentage changes in amounts
+            and values.
+          </li>
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>1. How do I calculate 20% of 500?</h3>
+          <p>Divide 20 by 100 and multiply by 500. The answer is 100.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. How do I calculate my exam percentage?</h3>
+          <p>
+            Divide your marks obtained by the total possible marks and multiply
+            the result by 100.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. How do I calculate percentage increase?</h3>
+          <p>
+            Subtract the original value from the new value, divide by the
+            original value and multiply by 100.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. What is percentage decrease?</h3>
+          <p>
+            Percentage decrease measures how much a value has reduced relative
+            to its original value.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. What is percentage difference?</h3>
+          <p>
+            It compares two values relative to their average. It is useful when
+            neither value is treated as the original value.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Is this percentage calculator free?</h3>
+          <p>
+            Yes. All five calculations are available free of charge without
+            creating an account.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>About Nepal Smart Tools</h2>
+
+        <p>
+          Nepal Smart Tools provides free online calculators and practical
+          digital tools for students, professionals and everyday users.
+        </p>
+
+        <p>
+          Explore more tools in our
+          <a href="index.html">Calculators section</a>.
+        </p>
+      </section>
     </main>
 
     <footer class="footer">
@@ -210,6 +577,12 @@
         return ids.map((id) => {
           const input = document.getElementById(id);
           return input.value.trim() === "" ? NaN : Number(input.value);
+        });
+      }
+
+      function formatNumber(number) {
+        return number.toLocaleString(undefined, {
+          maximumFractionDigits: 8,
         });
       }
 
@@ -239,13 +612,14 @@
         }
 
         const answer = (percentage / 100) * number;
+
+        if (!Number.isFinite(answer)) {
+          return showError(1, "The result is too large to calculate.");
+        }
+
         showResult(
           1,
-          percentage +
-            "% of " +
-            number +
-            " = " +
-            answer.toLocaleString(undefined, { maximumFractionDigits: 8 }),
+          percentage + "% of " + number + " = " + formatNumber(answer),
         );
       }
 
@@ -261,6 +635,11 @@
         }
 
         const answer = (x / y) * 100;
+
+        if (!Number.isFinite(answer)) {
+          return showError(2, "The result is too large to calculate.");
+        }
+
         showResult(2, x + " is " + answer.toFixed(2) + "% of " + y);
       }
 
@@ -279,6 +658,11 @@
         }
 
         const increase = ((newValue - oldValue) / oldValue) * 100;
+
+        if (!Number.isFinite(increase)) {
+          return showError(3, "The result is too large to calculate.");
+        }
+
         showResult(3, "Percentage Increase: " + increase.toFixed(2) + "%");
       }
 
@@ -300,7 +684,37 @@
         }
 
         const decrease = ((original - reduced) / original) * 100;
+
+        if (!Number.isFinite(decrease)) {
+          return showError(4, "The result is too large to calculate.");
+        }
+
         showResult(4, "Percentage Decrease: " + decrease.toFixed(2) + "%");
+      }
+
+      function calculateDifference() {
+        const [first, second] = getValues(["difference1", "difference2"]);
+
+        if (!Number.isFinite(first) || !Number.isFinite(second)) {
+          return showError(5, "Please enter both values.");
+        }
+
+        const average = (Math.abs(first) + Math.abs(second)) / 2;
+
+        if (average === 0) {
+          return showError(
+            5,
+            "Percentage difference cannot be calculated when both values are zero.",
+          );
+        }
+
+        const difference = (Math.abs(first - second) / average) * 100;
+
+        if (!Number.isFinite(difference)) {
+          return showError(5, "The result is too large to calculate.");
+        }
+
+        showResult(5, "Percentage Difference: " + difference.toFixed(2) + "%");
       }
 
       document.getElementById("currentYear").textContent =
@@ -308,4 +722,3 @@
     </script>
   </body>
 </html>
-```
