@@ -1,67 +1,237 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Text Reverser - Nepal Smart Tools</title>
+
+    <title>
+      Text Reverser Online - Reverse Text and Words | Nepal Smart Tools
+    </title>
     <meta
       name="description"
-      content="Reverse text, words and sentences online for free."
+      content="Reverse text characters, word order and line order online for free. Use this simple text reverser to transform and copy text instantly."
+    />
+    <meta
+      name="keywords"
+      content="text reverser, reverse text online, reverse words, reverse characters, reverse lines, text tools"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/text-tools/text-reverser.html"
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
-      .reverser {
-        max-width: 750px;
-        margin: 40px auto;
-        padding: 25px;
-        background: white;
+      .reverser-page {
+        max-width: 900px;
+        margin: 35px auto;
+        padding: 0 16px 50px;
+        color: #243247;
+      }
+
+      .reverser-card,
+      .info-card {
+        background: #fff;
+        border: 1px solid #e1e8f0;
         border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px rgba(25, 55, 90, 0.05);
       }
 
-      .reverser h1 {
-        text-align: center;
+      .reverser-card h1 {
+        margin: 0 0 10px;
         color: #1769aa;
+        font-size: 30px;
+        text-align: center;
       }
 
-      .reverser textarea {
+      .page-intro {
+        max-width: 680px;
+        margin: 0 auto 24px;
+        color: #5d6b7c;
+        text-align: center;
+        line-height: 1.7;
+      }
+
+      .field-label {
+        display: block;
+        margin: 16px 0 8px;
+        font-weight: 600;
+      }
+
+      .reverser-page textarea {
+        display: block;
         width: 100%;
-        min-height: 180px;
-        padding: 15px;
+        min-height: 190px;
+        padding: 14px;
         box-sizing: border-box;
-        border: 1px solid #ccc;
+        border: 1px solid #cbd5e1;
         border-radius: 8px;
-        font-size: 16px;
+        background: #fff;
+        color: #243247;
+        font:
+          15px/1.6 Consolas,
+          "Courier New",
+          monospace;
+        resize: vertical;
+      }
+
+      .reverser-page textarea:focus {
+        outline: 2px solid rgba(23, 105, 170, 0.18);
+        border-color: #1769aa;
+      }
+
+      .input-meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 7px;
+        color: #64748b;
+        font-size: 13px;
       }
 
       .reverser-buttons {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: 10px;
-        margin: 15px 0;
+        margin: 18px 0;
       }
 
-      .reverser button {
-        padding: 12px;
-        border: none;
+      .reverser-page button {
+        padding: 11px 15px;
+        border: 0;
         border-radius: 7px;
         background: #1769aa;
         color: white;
+        font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
       }
 
-      .reverser .copy {
+      .reverser-page button:hover {
+        filter: brightness(0.94);
+      }
+
+      .reverser-page button:focus-visible {
+        outline: 3px solid #94c5ed;
+        outline-offset: 2px;
+      }
+
+      .reverser-page button.secondary {
+        background: #526174;
+      }
+
+      .reverser-page button.success {
         background: #16834a;
       }
 
-      .reverser .clear {
-        background: #555;
+      .status-message {
+        min-height: 22px;
+        margin-top: 12px;
+        color: #1769aa;
+        font-size: 14px;
       }
 
-      .reverser h3 {
-        margin-top: 20px;
+      .result-section {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .result-section h2 {
+        color: #1769aa;
+        font-size: 21px;
+        margin: 0 0 12px;
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .result-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 10px;
+        color: #64748b;
+        font-size: 13px;
+      }
+
+      .info-card h2 {
+        margin: 0 0 12px;
+        color: #1769aa;
+        font-size: 21px;
+      }
+
+      .info-card h3 {
+        margin: 20px 0 8px;
+        color: #334155;
+        font-size: 17px;
+      }
+
+      .info-card p,
+      .info-card li {
+        color: #526174;
+        line-height: 1.75;
+      }
+
+      .info-card ul {
+        padding-left: 22px;
+      }
+
+      .example-block {
+        padding: 14px;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+        background: #f7f9fc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font:
+          14px/1.8 Consolas,
+          "Courier New",
+          monospace;
+        white-space: pre-wrap;
+      }
+
+      .faq-item {
+        padding: 14px 0;
+        border-bottom: 1px solid #e8edf3;
+      }
+
+      .faq-item:last-child {
+        border-bottom: 0;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 7px;
+      }
+
+      .faq-item p {
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .reverser-card,
+        .info-card {
+          padding: 17px;
+        }
+
+        .reverser-card h1 {
+          font-size: 25px;
+        }
+
+        .reverser-buttons {
+          grid-template-columns: 1fr;
+        }
+
+        .result-actions button {
+          flex: 1 1 100%;
+        }
       }
     </style>
   </head>
@@ -77,97 +247,454 @@
       </div>
     </header>
 
-    <main class="reverser">
-      <h1>Text Reverser</h1>
-      <p>Reverse your text, words or sentence order instantly.</p>
+    <main class="reverser-page">
+      <section class="reverser-card">
+        <h1>Text Reverser</h1>
 
-      <h3>Enter Your Text</h3>
-      <textarea
-        id="inputText"
-        placeholder="Type or paste your text here..."
-      ></textarea>
+        <p class="page-intro">
+          Reverse characters, words or lines in your text with a few clicks.
+          Enter your text, choose a reversing method and copy or download the
+          transformed result.
+        </p>
 
-      <div class="reverser-buttons">
-        <button onclick="reverseText()">Reverse Characters</button>
-        <button onclick="reverseWords()">Reverse Word Order</button>
-        <button onclick="reverseLines()">Reverse Line Order</button>
-        <button onclick="copyResult()" class="copy">Copy Result</button>
-        <button onclick="clearText()" class="clear">Clear</button>
-      </div>
+        <label class="field-label" for="inputText">Enter your text</label>
 
-      <h3>Result</h3>
-      <textarea
-        id="outputText"
-        placeholder="Your reversed text will appear here..."
-        readonly
-      ></textarea>
+        <textarea
+          id="inputText"
+          placeholder="Type or paste your text here..."
+          spellcheck="false"
+        ></textarea>
+
+        <div class="input-meta">
+          <span id="inputCharacters">0 characters</span>
+          <span id="inputWords">0 words</span>
+          <span id="inputLines">0 lines</span>
+        </div>
+
+        <h2 style="font-size: 18px; margin-top: 22px">
+          Choose a reversing method
+        </h2>
+
+        <div class="reverser-buttons">
+          <button type="button" id="reverseCharacters">
+            Reverse Characters
+          </button>
+
+          <button type="button" id="reverseWords">Reverse Word Order</button>
+
+          <button type="button" id="reverseLines">Reverse Line Order</button>
+
+          <button type="button" id="reverseEachLine">Reverse Each Line</button>
+        </div>
+
+        <p
+          class="status-message"
+          id="statusMessage"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <section class="result-section">
+          <h2>Reversed Result</h2>
+
+          <label class="field-label" for="outputText">Your result</label>
+
+          <textarea
+            id="outputText"
+            placeholder="Your reversed text will appear here..."
+            readonly
+            spellcheck="false"
+          ></textarea>
+
+          <div class="result-stats">
+            <span id="outputCharacters">0 characters</span>
+            <span id="outputWords">0 words</span>
+            <span id="outputLines">0 lines</span>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="success" id="copyButton">
+              Copy Result
+            </button>
+
+            <button type="button" class="secondary" id="downloadButton">
+              Download .txt
+            </button>
+
+            <button type="button" class="secondary" id="clearButton">
+              Clear All
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="info-card">
+        <h2>What Is a Text Reverser?</h2>
+
+        <p>
+          A text reverser is an online utility that changes the order of
+          characters, words or lines in a piece of text. It can help with text
+          formatting, simple experiments, word games and other tasks that
+          require changing the order of written content.
+        </p>
+
+        <p>
+          Different reversing methods produce different results. Reversing
+          characters changes the position of individual characters, while
+          reversing word order changes the sequence of words without reversing
+          the spelling of each word.
+        </p>
+
+        <h3>How to Use the Text Reverser</h3>
+
+        <ul>
+          <li>Enter or paste your text into the input box.</li>
+          <li>Choose the reversing method you want to use.</li>
+          <li>View the transformed text in the result box.</li>
+          <li>Copy the result or download it as a text file.</li>
+          <li>Click Clear All to start with new text.</li>
+        </ul>
+
+        <h3>Available Reversing Methods</h3>
+
+        <p><strong>1. Reverse Characters</strong></p>
+        <p>
+          Changes the order of characters from the end of the text to the
+          beginning.
+        </p>
+
+        <div class="example-block">Input: Nepal Output: lapeN</div>
+
+        <p><strong>2. Reverse Word Order</strong></p>
+        <p>
+          Changes the order of words while keeping the spelling of each word
+          unchanged. Whitespace between words is normalized to single spaces.
+        </p>
+
+        <div class="example-block">
+          Input: Nepal Smart Tools Output: Tools Smart Nepal
+        </div>
+
+        <p><strong>3. Reverse Line Order</strong></p>
+        <p>
+          Changes the sequence of lines while keeping the contents of each line
+          unchanged.
+        </p>
+
+        <div class="example-block">
+          Input: Apple Banana Orange Output: Orange Banana Apple
+        </div>
+
+        <p><strong>4. Reverse Each Line</strong></p>
+        <p>
+          Reverses the characters in every line separately without changing the
+          order of the lines.
+        </p>
+
+        <div class="example-block">
+          Input: Apple Banana Output: elppA ananaB
+        </div>
+
+        <h3>Common Uses of a Text Reverser</h3>
+
+        <ul>
+          <li>Creating reversed text for word games and puzzles.</li>
+          <li>Changing the order of words in a sentence.</li>
+          <li>Reorganizing lines in a text list.</li>
+          <li>Testing text-processing and programming logic.</li>
+          <li>Experimenting with different text formats.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+          <h3>1. Is this text reverser free?</h3>
+          <p>
+            Yes. You can reverse characters, words and lines without paying or
+            creating an account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. Does reversing characters change word order?</h3>
+          <p>
+            Yes. Reverse Characters reverses the complete sequence of
+            characters, including spaces and punctuation. Use Reverse Word Order
+            if you only want to change the order of words.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Can I reverse multiple lines?</h3>
+          <p>
+            Yes. You can reverse the order of all lines or reverse the
+            characters inside each line individually.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. Does this tool support emojis?</h3>
+          <p>
+            The character-reversing function uses Unicode grapheme segmentation
+            when supported by the browser, helping keep many emojis and combined
+            characters together.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Is my text uploaded to a server?</h3>
+          <p>
+            No. Text transformations happen directly in your browser. Your
+            entered text is not uploaded to a server for processing.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Can I save my reversed text?</h3>
+          <p>
+            Yes. Use Copy Result to copy the output or Download .txt to save it
+            as a plain text file.
+          </p>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h2>About Nepal Smart Tools</h2>
+        <p>
+          Nepal Smart Tools provides practical online tools for calculations,
+          text editing and everyday digital tasks. Our tools are designed to be
+          simple to use on desktop computers, tablets and mobile devices.
+        </p>
+      </section>
     </main>
 
     <script>
-      function getInput() {
-        const text = document.getElementById("inputText").value;
+      const inputText = document.getElementById("inputText");
+      const outputText = document.getElementById("outputText");
+      const statusMessage = document.getElementById("statusMessage");
 
-        if (!text) {
-          alert("Please enter some text first.");
+      function getGraphemes(text) {
+        if (typeof Intl !== "undefined" && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter(undefined, {
+            granularity: "grapheme",
+          });
+
+          return Array.from(segmenter.segment(text), (item) => item.segment);
+        }
+
+        return Array.from(text);
+      }
+
+      function countWords(text) {
+        const trimmed = text.trim();
+        return trimmed ? trimmed.split(/\s+/u).length : 0;
+      }
+
+      function countLines(text) {
+        return text.length === 0 ? 0 : text.split(/\r\n|\n|\r/).length;
+      }
+
+      function formatCount(value, singular, plural) {
+        return value + " " + (value === 1 ? singular : plural);
+      }
+
+      function updateInputStats() {
+        const text = inputText.value;
+
+        const characters = getGraphemes(text).length;
+        const words = countWords(text);
+        const lines = countLines(text);
+
+        document.getElementById("inputCharacters").textContent = formatCount(
+          characters,
+          "character",
+          "characters",
+        );
+
+        document.getElementById("inputWords").textContent = formatCount(
+          words,
+          "word",
+          "words",
+        );
+
+        document.getElementById("inputLines").textContent = formatCount(
+          lines,
+          "line",
+          "lines",
+        );
+      }
+
+      function updateOutputStats() {
+        const text = outputText.value;
+
+        document.getElementById("outputCharacters").textContent = formatCount(
+          getGraphemes(text).length,
+          "character",
+          "characters",
+        );
+
+        document.getElementById("outputWords").textContent = formatCount(
+          countWords(text),
+          "word",
+          "words",
+        );
+
+        document.getElementById("outputLines").textContent = formatCount(
+          countLines(text),
+          "line",
+          "lines",
+        );
+      }
+
+      function getInput() {
+        const text = inputText.value;
+
+        if (!text.trim()) {
+          statusMessage.textContent =
+            "Please enter some text before choosing a reversing method.";
           return null;
         }
 
         return text;
       }
 
-      function reverseText() {
+      function showResult(result, method) {
+        outputText.value = result;
+        updateOutputStats();
+
+        statusMessage.textContent = method + " completed successfully.";
+      }
+
+      function reverseCharacters() {
         const text = getInput();
         if (text === null) return;
 
-        document.getElementById("outputText").value = [...text]
-          .reverse()
-          .join("");
+        const result = getGraphemes(text).reverse().join("");
+        showResult(result, "Character reversing");
       }
 
       function reverseWords() {
         const text = getInput();
         if (text === null) return;
 
-        document.getElementById("outputText").value = text
-          .trim()
-          .split(/\s+/)
-          .reverse()
-          .join(" ");
+        const result = text.trim().split(/\s+/u).reverse().join(" ");
+        showResult(result, "Word order reversing");
       }
 
       function reverseLines() {
         const text = getInput();
         if (text === null) return;
 
-        document.getElementById("outputText").value = text
-          .split(/\r?\n/)
+        const result = text
+          .split(/\r\n|\n|\r/)
           .reverse()
           .join("\n");
+        showResult(result, "Line order reversing");
+      }
+
+      function reverseEachLine() {
+        const text = getInput();
+        if (text === null) return;
+
+        const result = text
+          .split(/\r\n|\n|\r/)
+          .map((line) => getGraphemes(line).reverse().join(""))
+          .join("\n");
+
+        showResult(result, "Each-line reversing");
       }
 
       async function copyResult() {
-        const output = document.getElementById("outputText");
-
-        if (!output.value) {
-          alert("Please generate a result first.");
+        if (!outputText.value) {
+          statusMessage.textContent =
+            "Generate a result before trying to copy it.";
           return;
         }
 
         try {
-          await navigator.clipboard.writeText(output.value);
-          alert("Result copied successfully!");
-        } catch {
-          output.select();
-          document.execCommand("copy");
-          alert("Result copied!");
+          await navigator.clipboard.writeText(outputText.value);
+          statusMessage.textContent = "Result copied successfully.";
+        } catch (error) {
+          outputText.focus();
+          outputText.select();
+
+          const copied = document.execCommand("copy");
+
+          statusMessage.textContent = copied
+            ? "Result copied successfully."
+            : "Copy was unavailable. Please select and copy the result manually.";
         }
       }
 
-      function clearText() {
-        document.getElementById("inputText").value = "";
-        document.getElementById("outputText").value = "";
+      function downloadResult() {
+        if (!outputText.value) {
+          statusMessage.textContent =
+            "Generate a result before downloading it.";
+          return;
+        }
+
+        const blob = new Blob([outputText.value], {
+          type: "text/plain;charset=utf-8",
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "reversed-text.txt";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        statusMessage.textContent = "Your text download has started.";
       }
+
+      function clearText() {
+        inputText.value = "";
+        outputText.value = "";
+
+        updateInputStats();
+        updateOutputStats();
+
+        statusMessage.textContent = "";
+        inputText.focus();
+      }
+
+      document
+        .getElementById("reverseCharacters")
+        .addEventListener("click", reverseCharacters);
+
+      document
+        .getElementById("reverseWords")
+        .addEventListener("click", reverseWords);
+
+      document
+        .getElementById("reverseLines")
+        .addEventListener("click", reverseLines);
+
+      document
+        .getElementById("reverseEachLine")
+        .addEventListener("click", reverseEachLine);
+
+      document
+        .getElementById("copyButton")
+        .addEventListener("click", copyResult);
+
+      document
+        .getElementById("downloadButton")
+        .addEventListener("click", downloadResult);
+
+      document
+        .getElementById("clearButton")
+        .addEventListener("click", clearText);
+
+      inputText.addEventListener("input", updateInputStats);
+
+      updateInputStats();
+      updateOutputStats();
     </script>
   </body>
 </html>
-```
