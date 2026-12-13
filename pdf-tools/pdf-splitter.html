@@ -1,53 +1,237 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PDF Splitter - Extract PDF Pages Online | Nepal Smart Tools</title>
     <meta
       name="description"
-      content="Split PDF files online and extract selected pages for free."
+      content="Split PDF files online and extract individual pages or selected page ranges. Use this free PDF splitter directly in your browser."
     />
-    <title>PDF Splitter - Nepal Smart Tools</title>
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/pdf-tools/pdf-splitter.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
       .pdf-tool {
-        max-width: 650px;
+        max-width: 760px;
         margin: 35px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
       }
 
-      .pdf-tool input {
+      .pdf-tool h2 {
+        margin-bottom: 10px;
+      }
+
+      .tool-description {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 22px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .form-group input {
         width: 100%;
         padding: 12px;
-        margin: 10px 0 20px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        font-size: 15px;
+        box-sizing: border-box;
       }
 
-      .pdf-tool button,
+      .form-group input:focus {
+        outline: 2px solid rgba(23, 105, 224, 0.2);
+        border-color: #1769e0;
+      }
+
+      .help-text {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 7px;
+        line-height: 1.6;
+      }
+
+      .file-details {
+        background: #f1f5f9;
+        padding: 14px;
+        border-radius: 8px;
+        margin: 15px 0 22px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .tool-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .tool-button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 7px;
+        background: #1769e0;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tool-button:hover {
+        background: #1254b5;
+      }
+
+      .tool-button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+      }
+
+      .secondary-button {
+        background: #64748b;
+      }
+
+      .secondary-button:hover {
+        background: #475569;
+      }
+
+      .status {
+        margin-top: 20px;
+        padding: 14px;
+        border-radius: 8px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+      }
+
+      .status:empty {
+        display: none;
+      }
+
+      .status.success {
+        background: #ecfdf5;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+
+      .status.error {
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+
+      .status.info {
+        background: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+      }
+
       .download-link {
         display: inline-block;
-        padding: 12px 20px;
+        margin-top: 12px;
+        padding: 11px 17px;
         background: #1769e0;
         color: white;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
+        border-radius: 7px;
         text-decoration: none;
-        margin-top: 12px;
+        font-weight: 600;
       }
 
-      #status {
+      .download-link:hover {
+        background: #1254b5;
+      }
+
+      .content-section {
+        max-width: 850px;
+        margin: 35px auto;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #e5eaf2;
+        border-radius: 12px;
+      }
+
+      .content-section h2 {
+        margin-bottom: 14px;
+      }
+
+      .content-section h3 {
         margin-top: 20px;
+        margin-bottom: 8px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #475569;
         line-height: 1.8;
+      }
+
+      .content-section ul,
+      .content-section ol {
+        padding-left: 22px;
+      }
+
+      .example-box {
+        background: #f1f5f9;
+        padding: 14px;
+        border-radius: 8px;
+        margin: 12px 0;
+        line-height: 1.8;
+      }
+
+      .content-section details {
+        padding: 13px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .content-section details:last-child {
+        border-bottom: none;
+      }
+
+      .content-section summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .content-section details p {
+        margin: 10px 0 0;
+      }
+
+      @media (max-width: 600px) {
+        .pdf-tool,
+        .content-section {
+          padding: 18px;
+          margin: 22px auto;
+        }
+
+        .tool-actions {
+          flex-direction: column;
+        }
+
+        .tool-button {
+          width: 100%;
+        }
       }
     </style>
   </head>
+
   <body>
     <header class="header">
       <div class="container navbar">
@@ -61,26 +245,229 @@
 
     <main class="container">
       <section class="hero">
-        <h1>✂️ PDF Splitter</h1>
-        <p>Extract selected pages from your PDF document.</p>
+        <h1>PDF Splitter</h1>
+        <p>
+          Extract individual pages or selected page ranges from a PDF document.
+          Create a separate PDF containing only the pages you need.
+        </p>
       </section>
 
       <section class="pdf-tool">
         <h2>Split Your PDF</h2>
+        <p class="tool-description">
+          Select a PDF, enter the page numbers or ranges you want to extract,
+          and download your new PDF file.
+        </p>
 
-        <label for="pdfFile">Choose PDF File:</label>
-        <input type="file" id="pdfFile" accept=".pdf,application/pdf" />
+        <div class="form-group">
+          <label for="pdfFile">Choose a PDF file</label>
+          <input type="file" id="pdfFile" accept=".pdf,application/pdf" />
+          <span class="help-text">
+            Maximum file size: 30 MB. Select a valid PDF document.
+          </span>
+        </div>
 
-        <p id="pageInfo">No PDF selected.</p>
+        <div id="fileDetails" class="file-details" aria-live="polite">
+          No PDF selected.
+        </div>
 
-        <label for="pageNumbers">Pages to extract:</label>
-        <input type="text" id="pageNumbers" placeholder="Example: 1, 3, 5-8" />
+        <div class="form-group">
+          <label for="pageNumbers">Pages to extract</label>
+          <input
+            type="text"
+            id="pageNumbers"
+            placeholder="Example: 1, 3, 5-8"
+            autocomplete="off"
+          />
+          <span class="help-text">
+            Enter individual page numbers or ranges separated by commas. Page
+            numbers start from 1.
+          </span>
+        </div>
 
-        <p>Enter individual page numbers or ranges separated by commas.</p>
+        <div class="example-box">
+          <strong>Example:</strong><br />
+          1, 3, 5-8<br />
+          This extracts pages 1, 3, 5, 6, 7 and 8.
+        </div>
 
-        <button id="splitButton">Split PDF</button>
+        <div class="tool-actions">
+          <button type="button" id="splitButton" class="tool-button">
+            Extract PDF Pages
+          </button>
+          <button
+            type="button"
+            id="clearButton"
+            class="tool-button secondary-button"
+          >
+            Clear All
+          </button>
+        </div>
 
-        <div id="status"></div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="content-section">
+        <h2>What Is a PDF Splitter?</h2>
+        <p>
+          A PDF splitter is a tool that separates selected pages from an
+          existing PDF document. Instead of sharing or storing an entire
+          document, you can extract only the pages that contain the information
+          you need.
+        </p>
+        <p>
+          For example, if a PDF contains 50 pages but you only need pages 2, 5
+          and 10 to 15, you can enter those page numbers and create a new PDF
+          containing the selected pages.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>How to Split a PDF Online</h2>
+        <ol>
+          <li>Click the file selection button and choose your PDF.</li>
+          <li>Wait for the document information to load.</li>
+          <li>Enter the page numbers or ranges you want to extract.</li>
+          <li>Click the Extract PDF Pages button.</li>
+          <li>Wait for the new PDF document to be created.</li>
+          <li>Click the download link to save your extracted PDF.</li>
+        </ol>
+      </section>
+
+      <section class="content-section">
+        <h2>Supported Page Number Formats</h2>
+        <p>
+          You can use individual page numbers, consecutive ranges or a
+          combination of both.
+        </p>
+
+        <div class="example-box">
+          <strong>Extract individual pages:</strong><br />
+          1, 4, 7
+        </div>
+
+        <div class="example-box">
+          <strong>Extract a continuous range:</strong><br />
+          2-6
+        </div>
+
+        <div class="example-box">
+          <strong>Combine pages and ranges:</strong><br />
+          1, 3-5, 8, 10-12
+        </div>
+
+        <p>
+          Duplicate page numbers are automatically removed. Extracted pages are
+          arranged in ascending order.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Why Use Nepal Smart Tools PDF Splitter?</h2>
+        <ul>
+          <li>Extract only the pages you need.</li>
+          <li>Support for individual pages and page ranges.</li>
+          <li>Simple page number validation.</li>
+          <li>Download your extracted PDF document.</li>
+          <li>Works on modern desktop and mobile browsers.</li>
+          <li>No account registration required.</li>
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h2>Privacy and File Security</h2>
+        <p>
+          PDF extraction is performed in your browser using JavaScript. Your
+          selected document is not intentionally uploaded to the Nepal Smart
+          Tools website.
+        </p>
+        <p>
+          The PDF processing library is loaded from a third-party CDN, so an
+          internet connection is required to use this tool. For sensitive
+          documents, use a trusted device and avoid downloading files on shared
+          computers.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+          <summary>1. What does a PDF splitter do?</summary>
+          <p>
+            A PDF splitter extracts selected pages from an existing PDF and
+            creates a separate PDF document containing those pages.
+          </p>
+        </details>
+
+        <details>
+          <summary>2. Can I extract individual pages?</summary>
+          <p>
+            Yes. Enter individual page numbers separated by commas, such as 1,
+            4, 7.
+          </p>
+        </details>
+
+        <details>
+          <summary>3. Can I extract a range of pages?</summary>
+          <p>
+            Yes. Enter a range using a hyphen, such as 3-8, to extract
+            consecutive pages.
+          </p>
+        </details>
+
+        <details>
+          <summary>4. Can I combine page numbers and ranges?</summary>
+          <p>Yes. You can enter a combination such as 1, 3-5, 8, 10-12.</p>
+        </details>
+
+        <details>
+          <summary>5. Is this PDF splitter free?</summary>
+          <p>
+            Yes. You can use this PDF splitter without paying or creating an
+            account.
+          </p>
+        </details>
+
+        <details>
+          <summary>6. Is my PDF uploaded to a server?</summary>
+          <p>
+            The PDF extraction process runs locally in your browser. The website
+            does not intentionally upload your selected PDF to its server.
+          </p>
+        </details>
+
+        <details>
+          <summary>7. What is the maximum file size?</summary>
+          <p>
+            This tool accepts PDF files up to 30 MB. Very large or complex
+            documents may also require more device memory.
+          </p>
+        </details>
+
+        <details>
+          <summary>8. Why can't I open my PDF?</summary>
+          <p>
+            Your PDF may be damaged, encrypted or unsupported by the processing
+            library. Try another valid PDF file.
+          </p>
+        </details>
+
+        <details>
+          <summary>9. Does splitting change the original PDF?</summary>
+          <p>
+            No. The original file is not modified. The tool creates a separate
+            PDF containing the extracted pages.
+          </p>
+        </details>
+
+        <details>
+          <summary>10. Can I use this tool on a mobile phone?</summary>
+          <p>
+            Yes. You can use it in a modern mobile browser. Processing
+            performance depends on your device and PDF size.
+          </p>
+        </details>
       </section>
     </main>
 
@@ -93,61 +480,55 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
     <script>
+      "use strict";
+
       const pdfFile = document.getElementById("pdfFile");
-      const pageInfo = document.getElementById("pageInfo");
+      const fileDetails = document.getElementById("fileDetails");
       const pageNumbers = document.getElementById("pageNumbers");
       const splitButton = document.getElementById("splitButton");
+      const clearButton = document.getElementById("clearButton");
       const status = document.getElementById("status");
+
+      const MAX_FILE_SIZE = 30 * 1024 * 1024;
 
       let selectedFile = null;
       let totalPages = 0;
       let downloadUrl = null;
 
-      pdfFile.addEventListener("change", async () => {
-        selectedFile = pdfFile.files[0];
-        totalPages = 0;
-        pageNumbers.value = "";
-        status.innerHTML = "";
+      function formatFileSize(bytes) {
+        if (bytes < 1024) return bytes + " bytes";
+        if (bytes < 1024 * 1024) {
+          return (bytes / 1024).toFixed(2) + " KB";
+        }
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
 
+      function showStatus(message, type = "info") {
+        status.textContent = message;
+        status.className = "status " + type;
+      }
+
+      function clearDownload() {
         if (downloadUrl) {
           URL.revokeObjectURL(downloadUrl);
           downloadUrl = null;
         }
+      }
 
-        if (!selectedFile) {
-          pageInfo.textContent = "No PDF selected.";
-          return;
-        }
+      function resetTool() {
+        selectedFile = null;
+        totalPages = 0;
 
-        if (
-          selectedFile.type !== "application/pdf" &&
-          !selectedFile.name.toLowerCase().endsWith(".pdf")
-        ) {
-          alert("Please select a valid PDF file.");
-          pdfFile.value = "";
-          selectedFile = null;
-          pageInfo.textContent = "No PDF selected.";
-          return;
-        }
+        pdfFile.value = "";
+        pageNumbers.value = "";
 
-        if (!window.PDFLib) {
-          pageInfo.textContent =
-            "PDF library could not load. Check your internet connection.";
-          return;
-        }
+        fileDetails.textContent = "No PDF selected.";
+        status.textContent = "";
+        status.className = "status";
 
-        try {
-          const bytes = await selectedFile.arrayBuffer();
-          const pdf = await PDFLib.PDFDocument.load(bytes);
-
-          totalPages = pdf.getPageCount();
-          pageInfo.textContent = "Total pages: " + totalPages;
-        } catch (error) {
-          console.error(error);
-          pageInfo.textContent =
-            "Could not read this PDF. It may be damaged or encrypted.";
-        }
-      });
+        clearDownload();
+        splitButton.disabled = false;
+      }
 
       function getSelectedPages(input, total) {
         const pages = new Set();
@@ -156,7 +537,9 @@
         for (const part of parts) {
           const value = part.trim();
 
-          if (!value) continue;
+          if (!value) {
+            throw new Error("Please remove empty page entries.");
+          }
 
           const range = value.match(/^(\d+)\s*-\s*(\d+)$/);
 
@@ -164,18 +547,24 @@
             const start = Number(range[1]);
             const end = Number(range[2]);
 
-            if (start < 1 || end > total || start > end) {
+            if (
+              !Number.isSafeInteger(start) ||
+              !Number.isSafeInteger(end) ||
+              start < 1 ||
+              end > total ||
+              start > end
+            ) {
               throw new Error("Invalid page range: " + value);
             }
 
-            for (let i = start; i <= end; i++) {
-              pages.add(i);
+            for (let page = start; page <= end; page++) {
+              pages.add(page);
             }
           } else if (/^\d+$/.test(value)) {
             const page = Number(value);
 
-            if (page < 1 || page > total) {
-              throw new Error("Page " + page + " does not exist.");
+            if (!Number.isSafeInteger(page) || page < 1 || page > total) {
+              throw new Error("Page " + value + " does not exist.");
             }
 
             pages.add(page);
@@ -187,38 +576,139 @@
         return [...pages].sort((a, b) => a - b);
       }
 
-      splitButton.addEventListener("click", async () => {
-        if (!selectedFile || totalPages === 0) {
-          alert("Please select a valid PDF file first.");
+      pdfFile.addEventListener("change", async () => {
+        const file = pdfFile.files[0];
+
+        resetTool();
+
+        if (!file) return;
+
+        if (
+          file.type !== "application/pdf" &&
+          !file.name.toLowerCase().endsWith(".pdf")
+        ) {
+          showStatus("Please select a valid PDF file.", "error");
+          pdfFile.value = "";
           return;
         }
 
-        if (!pageNumbers.value.trim()) {
-          alert("Enter the page numbers you want to extract.");
+        if (file.size === 0) {
+          showStatus("The selected file is empty.", "error");
+          pdfFile.value = "";
+          return;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+          showStatus("The PDF file must be 30 MB or smaller.", "error");
+          pdfFile.value = "";
           return;
         }
 
         if (!window.PDFLib) {
-          status.textContent = "PDF library is not available.";
+          showStatus(
+            "The PDF library could not load. Check your internet connection and refresh the page.",
+            "error",
+          );
+          pdfFile.value = "";
+          return;
+        }
+
+        selectedFile = file;
+        fileDetails.textContent =
+          "File name: " +
+          file.name +
+          " | File size: " +
+          formatFileSize(file.size) +
+          " | Reading PDF information...";
+
+        showStatus("Reading your PDF document...", "info");
+
+        try {
+          const bytes = await file.arrayBuffer();
+
+          const pdf = await PDFLib.PDFDocument.load(bytes, {
+            updateMetadata: false,
+          });
+
+          if (selectedFile !== file) return;
+
+          totalPages = pdf.getPageCount();
+
+          if (totalPages < 1) {
+            throw new Error("The PDF does not contain any pages.");
+          }
+
+          fileDetails.textContent =
+            "File name: " +
+            file.name +
+            "\nFile size: " +
+            formatFileSize(file.size) +
+            "\nTotal pages: " +
+            totalPages;
+
+          fileDetails.style.whiteSpace = "pre-line";
+
+          showStatus(
+            "PDF loaded successfully. Enter the pages you want to extract.",
+            "success",
+          );
+        } catch (error) {
+          console.error(error);
+
+          if (selectedFile === file) {
+            selectedFile = null;
+            totalPages = 0;
+            pdfFile.value = "";
+            fileDetails.textContent = "Could not read the selected PDF.";
+            showStatus(
+              "Could not read this PDF. It may be damaged, encrypted or unsupported.",
+              "error",
+            );
+          }
+        }
+      });
+
+      splitButton.addEventListener("click", async () => {
+        if (!selectedFile || totalPages < 1) {
+          showStatus("Please select a valid PDF file first.", "error");
+          return;
+        }
+
+        if (!pageNumbers.value.trim()) {
+          showStatus("Enter the page numbers you want to extract.", "error");
+          return;
+        }
+
+        if (!window.PDFLib) {
+          showStatus("The PDF library is not available.", "error");
+          return;
+        }
+
+        let pagesToExtract;
+
+        try {
+          pagesToExtract = getSelectedPages(pageNumbers.value, totalPages);
+
+          if (pagesToExtract.length === 0) {
+            throw new Error("Enter at least one page number.");
+          }
+        } catch (error) {
+          showStatus(error.message, "error");
           return;
         }
 
         splitButton.disabled = true;
-        status.textContent = "Extracting pages. Please wait...";
+        clearDownload();
+
+        showStatus("Extracting pages. Please wait...", "info");
 
         try {
-          const pagesToExtract = getSelectedPages(
-            pageNumbers.value,
-            totalPages,
-          );
-
-          if (pagesToExtract.length === 0) {
-            throw new Error("Please enter at least one page number.");
-          }
-
           const bytes = await selectedFile.arrayBuffer();
 
-          const originalPdf = await PDFLib.PDFDocument.load(bytes);
+          const originalPdf = await PDFLib.PDFDocument.load(bytes, {
+            updateMetadata: false,
+          });
+
           const newPdf = await PDFLib.PDFDocument.create();
 
           const copiedPages = await newPdf.copyPages(
@@ -230,32 +720,44 @@
 
           const outputBytes = await newPdf.save();
 
-          const blob = new Blob([outputBytes], { type: "application/pdf" });
+          const blob = new Blob([outputBytes], {
+            type: "application/pdf",
+          });
 
-          if (downloadUrl) URL.revokeObjectURL(downloadUrl);
           downloadUrl = URL.createObjectURL(blob);
 
-          const link = document.createElement("a");
-          link.href = downloadUrl;
-          link.download = "nepal-smart-tools-split.pdf";
-          link.className = "download-link";
-          link.textContent = "Download Extracted PDF";
+          const downloadLink = document.createElement("a");
+          downloadLink.href = downloadUrl;
+          downloadLink.download = "nepal-smart-tools-extracted.pdf";
+          downloadLink.className = "download-link";
+          downloadLink.textContent = "Download Extracted PDF";
 
-          status.innerHTML = `
-                <h3>PDF Split Successfully!</h3>
-                <p>Pages extracted: ${pagesToExtract.join(", ")}</p>
-                <p>Total extracted pages: ${pagesToExtract.length}</p>
-            `;
+          status.textContent =
+            "PDF pages extracted successfully. " +
+            "Pages: " +
+            pagesToExtract.join(", ") +
+            ". Total extracted pages: " +
+            pagesToExtract.length +
+            ". ";
 
-          status.appendChild(link);
+          status.className = "status success";
+          status.appendChild(document.createElement("br"));
+          status.appendChild(downloadLink);
         } catch (error) {
           console.error(error);
-          status.textContent = error.message || "Could not split this PDF.";
+
+          showStatus(
+            error.message || "Could not extract the selected PDF pages.",
+            "error",
+          );
         } finally {
           splitButton.disabled = false;
         }
       });
+
+      clearButton.addEventListener("click", resetTool);
+
+      window.addEventListener("pagehide", clearDownload);
     </script>
   </body>
 </html>
-```
