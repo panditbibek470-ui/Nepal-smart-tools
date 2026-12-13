@@ -1,57 +1,316 @@
-```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PDF Merger - Combine PDF Files Online | Nepal Smart Tools</title>
     <meta
       name="description"
-      content="Merge multiple PDF files into one PDF online for free."
+      content="Merge multiple PDF files into one document online for free. Arrange PDF files, combine pages, and download your merged PDF with Nepal Smart Tools."
     />
-    <title>PDF Merger - Nepal Smart Tools</title>
+    <meta
+      name="keywords"
+      content="PDF merger, merge PDF online, combine PDF files, join PDF documents, free PDF tools"
+    />
+    <link
+      rel="canonical"
+      href="https://tools.bibekpandit.info.np/pdf-tools/pdf-merger.html"
+    />
     <link rel="stylesheet" href="../assets/css/style.css" />
 
     <style>
       .pdf-tool {
-        max-width: 650px;
-        margin: 35px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       }
 
-      .pdf-tool input {
+      .tool-intro {
+        color: #526174;
+        line-height: 1.7;
+        margin-bottom: 22px;
+      }
+
+      .upload-area {
+        padding: 24px 18px;
+        margin: 20px 0;
+        text-align: center;
+        border: 2px dashed #b8c9e0;
+        border-radius: 10px;
+        background: #f8faff;
+      }
+
+      .upload-area p {
+        margin: 8px 0;
+        color: #526174;
+      }
+
+      .upload-area input {
+        display: block;
         width: 100%;
-        padding: 12px;
-        margin: 12px 0 20px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
+        max-width: 400px;
+        margin: 15px auto 0;
       }
 
-      .pdf-tool button,
-      .download-link {
-        display: inline-block;
-        padding: 12px 20px;
-        background: #1769e0;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        text-decoration: none;
-        margin-top: 12px;
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 0;
       }
 
-      #fileList {
-        line-height: 2;
+      .summary-item {
+        padding: 14px;
+        background: #f1f5f9;
+        border-radius: 8px;
+      }
+
+      .summary-item span {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+
+      .summary-item strong {
+        font-size: 19px;
+        color: #17365f;
+      }
+
+      .file-list {
+        padding: 0;
+        margin: 16px 0;
+        list-style: none;
+      }
+
+      .file-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px;
+        margin: 10px 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .file-details {
+        min-width: 0;
         overflow-wrap: anywhere;
       }
 
-      #status {
+      .file-details strong {
+        display: block;
+        color: #26364a;
+        font-size: 14px;
+      }
+
+      .file-details span {
+        display: block;
+        margin-top: 5px;
+        color: #64748b;
+        font-size: 13px;
+      }
+
+      .file-actions {
+        display: flex;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .file-actions button {
+        padding: 7px 10px;
+        border: 1px solid #d5deeb;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #26364a;
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      .file-actions button:hover {
+        background: #e2e8f0;
+      }
+
+      .file-actions button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .empty-list {
+        padding: 18px;
+        color: #64748b;
+        background: #f8faff;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .tool-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
         margin-top: 20px;
+      }
+
+      .tool-actions button,
+      .download-link {
+        display: inline-block;
+        padding: 12px 19px;
+        border: none;
+        border-radius: 7px;
+        background: #0759c7;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .tool-actions button:hover,
+      .download-link:hover {
+        background: #06449a;
+      }
+
+      .tool-actions button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .tool-actions .secondary-button {
+        background: #e8eef7;
+        color: #26364a;
+      }
+
+      .tool-actions .secondary-button:hover {
+        background: #d8e2f0;
+      }
+
+      .result-box {
+        margin-top: 22px;
+        padding: 20px;
+        border: 1px solid #d6e5fa;
+        border-radius: 10px;
+        background: #eef5ff;
+        overflow-wrap: anywhere;
+      }
+
+      .result-box h3 {
+        margin-top: 0;
+        color: #17365f;
+      }
+
+      .result-box p {
+        color: #334155;
+        line-height: 1.7;
+      }
+
+      .status-message {
+        min-height: 22px;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+
+      .note {
+        padding: 15px;
+        margin-top: 20px;
+        border-left: 4px solid #0759c7;
+        border-radius: 6px;
+        background: #f1f5ff;
+        color: #42536a;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .content-section {
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 0 5px;
+      }
+
+      .content-section h2 {
+        margin-top: 28px;
+        color: #17365f;
+        font-size: 22px;
+      }
+
+      .content-section h3 {
+        margin-top: 20px;
+        color: #26364a;
+        font-size: 17px;
+      }
+
+      .content-section p,
+      .content-section li {
+        color: #526174;
+        line-height: 1.8;
+      }
+
+      .content-section ul,
+      .content-section ol {
+        padding-left: 22px;
+      }
+
+      .example-box {
+        padding: 15px 18px;
+        margin: 15px 0;
+        border-left: 4px solid #0759c7;
+        border-radius: 6px;
+        background: #f8faff;
+        color: #334155;
+        line-height: 1.8;
+      }
+
+      .faq-item {
+        padding: 16px 0;
+        border-bottom: 1px solid #e5eaf2;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 8px;
+      }
+
+      .faq-item p {
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .pdf-tool {
+          padding: 18px;
+          margin: 18px auto;
+        }
+
+        .summary {
+          grid-template-columns: 1fr;
+        }
+
+        .file-item {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .file-actions {
+          width: 100%;
+        }
+
+        .tool-actions button,
+        .download-link {
+          width: 100%;
+          text-align: center;
+          box-sizing: border-box;
+        }
       }
     </style>
   </head>
+
   <body>
     <header class="header">
       <div class="container navbar">
@@ -66,28 +325,234 @@
     <main class="container">
       <section class="hero">
         <h1>📑 PDF Merger</h1>
-        <p>Combine multiple PDF files into one document.</p>
+        <p>
+          Combine multiple PDF files into one document. Arrange their order and
+          download the merged PDF.
+        </p>
       </section>
 
       <section class="pdf-tool">
         <h2>Merge Your PDF Files</h2>
 
-        <label for="pdfFiles">Select PDF files:</label>
-        <input
-          type="file"
-          id="pdfFiles"
-          accept=".pdf,application/pdf"
-          multiple
-        />
+        <p class="tool-intro">
+          Select two or more PDF documents. You can change their order before
+          merging to control the sequence of pages in the final file.
+        </p>
 
-        <h3>Selected Files</h3>
-        <ol id="fileList">
-          <li>No files selected.</li>
+        <div class="upload-area">
+          <p><strong>Select PDF documents</strong></p>
+          <p>Supported format: PDF</p>
+          <p>Maximum total size: 50 MB</p>
+          <input
+            type="file"
+            id="pdfFiles"
+            accept=".pdf,application/pdf"
+            multiple
+          />
+        </div>
+
+        <div class="summary">
+          <div class="summary-item">
+            <span>Selected files</span>
+            <strong id="fileCount">0</strong>
+          </div>
+          <div class="summary-item">
+            <span>Total file size</span>
+            <strong id="totalSize">0 KB</strong>
+          </div>
+          <div class="summary-item">
+            <span>Total pages</span>
+            <strong id="totalPages">Not checked</strong>
+          </div>
+        </div>
+
+        <h3>Selected Files and Merge Order</h3>
+        <p class="tool-intro">
+          Files are merged from top to bottom. Use the arrow buttons to change
+          the order or Remove to exclude a file.
+        </p>
+
+        <ol class="file-list" id="fileList">
+          <li class="empty-list">No PDF files selected.</li>
         </ol>
 
-        <button id="mergeButton">Merge PDF Files</button>
+        <div class="tool-actions">
+          <button type="button" id="mergeButton">Merge PDF Files</button>
+          <button type="button" class="secondary-button" id="clearButton">
+            Clear All
+          </button>
+        </div>
 
-        <div id="status"></div>
+        <div class="result-box" id="resultBox" aria-live="polite">
+          <h3>Merge Result</h3>
+          <p>Your merged PDF information will appear here after processing.</p>
+        </div>
+
+        <p
+          class="status-message"
+          id="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="note">
+          <strong>Note:</strong> This tool copies pages from supported PDF
+          documents into a new PDF. It does not merge interactive form fields,
+          digital signatures, bookmarks, or every type of document attachment.
+          Password-protected PDFs may not be supported.
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>About the PDF Merger</h2>
+
+        <p>
+          A PDF merger combines two or more PDF documents into one file. It is
+          useful when you need to organize assignments, reports, invoices,
+          scanned documents, or other related records into a single document.
+        </p>
+
+        <p>
+          Nepal Smart Tools provides a browser-based PDF merger that allows you
+          to select multiple files, arrange their order, combine their pages,
+          and download the resulting document.
+        </p>
+
+        <h2>How to merge PDF files</h2>
+
+        <ol>
+          <li>Click the file selection area.</li>
+          <li>Select at least two PDF documents from your device.</li>
+          <li>Review the selected file list.</li>
+          <li>Use the up and down arrows to arrange the merge order.</li>
+          <li>Remove any document you do not want to include.</li>
+          <li>Click Merge PDF Files.</li>
+          <li>Download the merged PDF when processing is complete.</li>
+        </ol>
+
+        <h2>Why does merge order matter?</h2>
+
+        <p>
+          The final PDF follows the order of the selected files. For example, if
+          you merge a cover page, an assignment, and an appendix, the files
+          should be arranged in that order.
+        </p>
+
+        <div class="example-box">
+          <strong>Example merge order:</strong>
+          <br />
+          1. Cover.pdf
+          <br />
+          2. Assignment.pdf
+          <br />
+          3. Appendix.pdf
+          <br />
+          <br />
+          The merged PDF will contain the pages from Cover.pdf first, followed
+          by Assignment.pdf and Appendix.pdf.
+        </div>
+
+        <h2>Where can a PDF merger be useful?</h2>
+
+        <ul>
+          <li>Combining college assignments and project reports.</li>
+          <li>Joining multiple invoice documents.</li>
+          <li>Combining scanned pages saved as separate PDF files.</li>
+          <li>Organizing business reports and supporting documents.</li>
+          <li>Preparing a single document for sharing or printing.</li>
+        </ul>
+
+        <h2>Privacy and file processing</h2>
+
+        <p>
+          PDF merging is performed in your browser using JavaScript. This page
+          does not intentionally upload your selected PDF documents to a Nepal
+          Smart Tools server. The PDF processing library is loaded from a
+          third-party content delivery network.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>1. Is this PDF merger free?</h3>
+          <p>
+            Yes. You can merge PDF documents without paying or creating an
+            account.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. How many PDF files can I merge?</h3>
+          <p>
+            You can select multiple PDF files, provided their combined size does
+            not exceed the 50 MB limit.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Can I change the order of PDF files?</h3>
+          <p>
+            Yes. Use the up and down arrow buttons beside each selected file to
+            change its position before merging.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. Can I remove a selected PDF?</h3>
+          <p>
+            Yes. Click the Remove button beside a file to exclude it from the
+            merge operation.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Does merging reduce PDF file size?</h3>
+          <p>
+            No. Merging combines pages into one document. It does not guarantee
+            compression or a smaller file size.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Are my PDF files uploaded to a server?</h3>
+          <p>
+            The merging operation happens locally in your browser. This page
+            does not intentionally upload your PDF documents to a Nepal Smart
+            Tools server.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. Can I merge password-protected PDFs?</h3>
+          <p>
+            Password-protected or encrypted documents may not be supported by
+            this tool.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>8. Will the merged PDF contain all original pages?</h3>
+          <p>
+            The tool copies the pages from each supported source PDF. Some
+            interactive features and document metadata may not be preserved.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>9. Can I use the merger on a mobile phone?</h3>
+          <p>
+            Yes. The page is designed to work on modern mobile and desktop
+            browsers.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>10. Why did the merge operation fail?</h3>
+          <p>
+            A PDF may be damaged, encrypted, unsupported, or too large. Check
+            that the selected files are valid PDF documents and try again.
+          </p>
+        </div>
       </section>
     </main>
 
@@ -97,81 +562,325 @@
       </div>
     </footer>
 
-    <!-- PDF-Lib library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
     <script>
       const pdfFiles = document.getElementById("pdfFiles");
       const fileList = document.getElementById("fileList");
       const mergeButton = document.getElementById("mergeButton");
+      const clearButton = document.getElementById("clearButton");
       const status = document.getElementById("status");
+      const resultBox = document.getElementById("resultBox");
+
+      const fileCount = document.getElementById("fileCount");
+      const totalSize = document.getElementById("totalSize");
+      const totalPages = document.getElementById("totalPages");
+
+      const MAX_TOTAL_SIZE = 50 * 1024 * 1024;
+      const MAX_FILES = 20;
 
       let selectedFiles = [];
       let downloadUrl = null;
+      let busy = false;
 
-      pdfFiles.addEventListener("change", () => {
-        selectedFiles = Array.from(pdfFiles.files);
+      function formatSize(bytes) {
+        if (bytes < 1024) {
+          return bytes + " bytes";
+        }
 
-        fileList.innerHTML = "";
+        if (bytes < 1024 * 1024) {
+          return (bytes / 1024).toFixed(2) + " KB";
+        }
 
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function showStatus(message, type) {
+        status.textContent = message;
+        status.style.color = type === "success" ? "#15803d" : "#dc2626";
+      }
+
+      function releaseDownloadUrl() {
         if (downloadUrl) {
           URL.revokeObjectURL(downloadUrl);
           downloadUrl = null;
         }
+      }
 
-        status.innerHTML = "";
+      function clearResult() {
+        resultBox.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Merge Result";
+
+        const message = document.createElement("p");
+        message.textContent =
+          "Your merged PDF information will appear here after processing.";
+
+        resultBox.append(heading, message);
+      }
+
+      function validateSelectedFiles(files) {
+        if (files.length === 0) {
+          throw new Error("Please select PDF files first.");
+        }
+
+        if (files.length > MAX_FILES) {
+          throw new Error("You can select a maximum of 20 PDF files.");
+        }
+
+        let size = 0;
+
+        for (const file of files) {
+          if (!file.name.toLowerCase().endsWith(".pdf")) {
+            throw new Error(file.name + " is not a PDF file.");
+          }
+
+          if (file.size === 0) {
+            throw new Error(file.name + " is empty.");
+          }
+
+          size += file.size;
+        }
+
+        if (size > MAX_TOTAL_SIZE) {
+          throw new Error("The combined file size must not exceed 50 MB.");
+        }
+
+        return size;
+      }
+
+      function updateSummary() {
+        const size = selectedFiles.reduce(
+          (total, file) => total + file.size,
+          0,
+        );
+
+        fileCount.textContent = selectedFiles.length;
+        totalSize.textContent = formatSize(size);
+        totalPages.textContent =
+          selectedFiles.length > 0 ? "Not checked" : "Not checked";
+      }
+
+      function renderFileList() {
+        fileList.replaceChildren();
 
         if (selectedFiles.length === 0) {
-          fileList.innerHTML = "<li>No files selected.</li>";
+          const empty = document.createElement("li");
+          empty.className = "empty-list";
+          empty.textContent = "No PDF files selected.";
+          fileList.appendChild(empty);
+          updateSummary();
           return;
         }
 
-        selectedFiles.forEach((file) => {
-          const li = document.createElement("li");
-          li.textContent = file.name;
-          fileList.appendChild(li);
+        selectedFiles.forEach((file, index) => {
+          const item = document.createElement("li");
+          item.className = "file-item";
+
+          const details = document.createElement("div");
+          details.className = "file-details";
+
+          const name = document.createElement("strong");
+          name.textContent = index + 1 + ". " + file.name;
+
+          const size = document.createElement("span");
+          size.textContent = formatSize(file.size);
+
+          details.append(name, size);
+
+          const actions = document.createElement("div");
+          actions.className = "file-actions";
+
+          const upButton = document.createElement("button");
+          upButton.type = "button";
+          upButton.textContent = "↑ Up";
+          upButton.disabled = index === 0 || busy;
+          upButton.setAttribute("aria-label", "Move " + file.name + " up");
+
+          upButton.addEventListener("click", () => {
+            moveFile(index, -1);
+          });
+
+          const downButton = document.createElement("button");
+          downButton.type = "button";
+          downButton.textContent = "↓ Down";
+          downButton.disabled = index === selectedFiles.length - 1 || busy;
+          downButton.setAttribute("aria-label", "Move " + file.name + " down");
+
+          downButton.addEventListener("click", () => {
+            moveFile(index, 1);
+          });
+
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.textContent = "Remove";
+          removeButton.disabled = busy;
+          removeButton.setAttribute("aria-label", "Remove " + file.name);
+
+          removeButton.addEventListener("click", () => {
+            removeFile(index);
+          });
+
+          actions.append(upButton, downButton, removeButton);
+          item.append(details, actions);
+          fileList.appendChild(item);
         });
+
+        updateSummary();
+      }
+
+      function moveFile(index, direction) {
+        const newIndex = index + direction;
+
+        if (busy || newIndex < 0 || newIndex >= selectedFiles.length) {
+          return;
+        }
+
+        [selectedFiles[index], selectedFiles[newIndex]] = [
+          selectedFiles[newIndex],
+          selectedFiles[index],
+        ];
+
+        releaseDownloadUrl();
+        clearResult();
+        status.textContent = "";
+        renderFileList();
+      }
+
+      function removeFile(index) {
+        if (busy) return;
+
+        selectedFiles.splice(index, 1);
+
+        releaseDownloadUrl();
+        clearResult();
+        status.textContent = "";
+
+        renderFileList();
+      }
+
+      function setBusy(value) {
+        busy = value;
+        mergeButton.disabled = value;
+        clearButton.disabled = value;
+        pdfFiles.disabled = value;
+
+        renderFileList();
+
+        if (value) {
+          mergeButton.textContent = "Merging PDFs...";
+        } else {
+          mergeButton.textContent = "Merge PDF Files";
+        }
+      }
+
+      pdfFiles.addEventListener("change", () => {
+        const incoming = Array.from(pdfFiles.files || []);
+
+        if (incoming.length === 0) return;
+
+        const combined = [...selectedFiles, ...incoming];
+
+        try {
+          validateSelectedFiles(combined);
+
+          selectedFiles = combined;
+
+          releaseDownloadUrl();
+          clearResult();
+          status.textContent = "";
+
+          renderFileList();
+          showStatus("PDF files added successfully.", "success");
+        } catch (error) {
+          showStatus(error.message, "error");
+        }
+
+        // Allow selecting the same file again later.
+        pdfFiles.value = "";
       });
 
       mergeButton.addEventListener("click", async () => {
-        if (selectedFiles.length < 2) {
-          alert("Please select at least two PDF files.");
-          return;
-        }
-
-        if (!window.PDFLib) {
-          status.textContent =
-            "PDF library could not load. Check your internet connection and reload the page.";
-          return;
-        }
-
-        mergeButton.disabled = true;
-        status.textContent = "Merging PDF files. Please wait...";
+        let mergedPageCount = 0;
 
         try {
+          validateSelectedFiles(selectedFiles);
+
+          if (selectedFiles.length < 2) {
+            throw new Error("Please select at least two PDF files.");
+          }
+
+          if (!window.PDFLib) {
+            throw new Error(
+              "The PDF library could not load. Check your internet connection and reload the page.",
+            );
+          }
+
+          setBusy(true);
+          showStatus("Merging PDF files. Please wait...", "success");
+
           const mergedPdf = await PDFLib.PDFDocument.create();
 
-          for (const file of selectedFiles) {
+          for (let index = 0; index < selectedFiles.length; index++) {
+            const file = selectedFiles[index];
+
+            showStatus(
+              "Processing file " +
+                (index + 1) +
+                " of " +
+                selectedFiles.length +
+                ": " +
+                file.name,
+              "success",
+            );
+
             const bytes = await file.arrayBuffer();
 
-            const pdf = await PDFLib.PDFDocument.load(bytes);
-            const copiedPages = await mergedPdf.copyPages(
-              pdf,
-              pdf.getPageIndices(),
+            const header = new TextDecoder().decode(
+              new Uint8Array(bytes, 0, Math.min(bytes.byteLength, 5)),
             );
+
+            if (!header.startsWith("%PDF-")) {
+              throw new Error(file.name + " is not a valid PDF document.");
+            }
+
+            const pdf = await PDFLib.PDFDocument.load(bytes);
+            const pageIndices = pdf.getPageIndices();
+
+            const copiedPages = await mergedPdf.copyPages(pdf, pageIndices);
 
             copiedPages.forEach((page) => {
               mergedPdf.addPage(page);
             });
+
+            mergedPageCount += copiedPages.length;
           }
 
           const mergedBytes = await mergedPdf.save();
 
-          const blob = new Blob([mergedBytes], { type: "application/pdf" });
+          const blob = new Blob([mergedBytes], {
+            type: "application/pdf",
+          });
 
-          if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-
+          releaseDownloadUrl();
           downloadUrl = URL.createObjectURL(blob);
+
+          const heading = document.createElement("h3");
+          heading.textContent = "PDFs Merged Successfully!";
+
+          const message = document.createElement("p");
+          message.textContent =
+            "Your selected PDF documents have been combined into one file.";
+
+          const summary = document.createElement("p");
+          summary.textContent =
+            "Files merged: " +
+            selectedFiles.length +
+            " | Total pages: " +
+            mergedPageCount +
+            " | Final size: " +
+            formatSize(blob.size);
 
           const link = document.createElement("a");
           link.href = downloadUrl;
@@ -179,21 +888,38 @@
           link.className = "download-link";
           link.textContent = "Download Merged PDF";
 
-          status.innerHTML = `
-                <h3>PDFs Merged Successfully!</h3>
-                <p>Total files merged: ${selectedFiles.length}</p>
-            `;
+          resultBox.replaceChildren(heading, message, summary, link);
 
-          status.appendChild(link);
+          totalPages.textContent = mergedPageCount;
+
+          showStatus("PDF merging completed successfully.", "success");
         } catch (error) {
           console.error(error);
-          status.textContent =
-            "Could not merge these PDFs. Check that the files are valid, unencrypted PDFs.";
+          showStatus(
+            error.message || "Could not merge the selected PDF files.",
+            "error",
+          );
         } finally {
-          mergeButton.disabled = false;
+          setBusy(false);
         }
       });
+
+      clearButton.addEventListener("click", () => {
+        if (busy) return;
+
+        selectedFiles = [];
+        pdfFiles.value = "";
+
+        releaseDownloadUrl();
+        clearResult();
+
+        status.textContent = "";
+        renderFileList();
+      });
+
+      window.addEventListener("pagehide", releaseDownloadUrl);
+
+      renderFileList();
     </script>
   </body>
 </html>
-```
