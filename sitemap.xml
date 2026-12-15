@@ -1,13 +1,9 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Main website -->
   <url>
     <loc>https://tools.bibekpandit.info.np/</loc>
   </url>
-
-  <!-- Important pages -->
   <url>
     <loc>https://tools.bibekpandit.info.np/about.html</loc>
   </url>
@@ -23,109 +19,22 @@
   <url>
     <loc>https://tools.bibekpandit.info.np/disclaimer.html</loc>
   </url>
-
-  <!-- Category pages -->
   <url>
-    <loc>https://tools.bibekpandit.info.np/calculators/index.html</loc>
+    <loc>https://tools.bibekpandit.info.np/calculators/</loc>
   </url>
   <url>
-    <loc>https://tools.bibekpandit.info.np/text-tools/index.html</loc>
+    <loc>https://tools.bibekpandit.info.np/developer-tools/</loc>
   </url>
   <url>
-    <loc>https://tools.bibekpandit.info.np/image-tools/index.html</loc>
+    <loc>https://tools.bibekpandit.info.np/image-tools/</loc>
   </url>
   <url>
-    <loc>https://tools.bibekpandit.info.np/pdf-tools/index.html</loc>
+    <loc>https://tools.bibekpandit.info.np/pdf-tools/</loc>
   </url>
   <url>
-    <loc>https://tools.bibekpandit.info.np/developer-tools/index.html</loc>
+    <loc>https://tools.bibekpandit.info.np/text-tools/</loc>
   </url>
   <url>
-    <loc>https://tools.bibekpandit.info.np/nepal-tools/index.html</loc>
+    <loc>https://tools.bibekpandit.info.np/nepal-tools/</loc>
   </url>
-
-  <!-- Calculator tools -->
-  <url>
-    <loc>https://tools.bibekpandit.info.np/calculators/age-calculator.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/calculators/bmi-calculator.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/calculators/percentage-calculator.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/calculators/loan-calculator.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/calculators/scientific-calculator.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/calculators/gst-vat-calculator.html</loc>
-  </url>
-
-  <!-- Text tools -->
-  <url>
-    <loc>https://tools.bibekpandit.info.np/text-tools/case-converter.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/text-tools/character-counter.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/text-tools/remove-duplicate-lines.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/text-tools/text-reverser.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/text-tools/word-counter.html</loc>
-  </url>
-
-  <!-- Developer tools -->
-  <url>
-    <loc>https://tools.bibekpandit.info.np/developer-tools/base64-converter.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/developer-tools/html-formatter.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/developer-tools/json-formatter.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/developer-tools/url-encoder.html</loc>
-  </url>
-
-  <!-- Image tools -->
-  <url>
-    <loc>https://tools.bibekpandit.info.np/image-tools/image-compressor.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/image-tools/image-converter.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/image-tools/image-cropper.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/image-tools/image-resizer.html</loc>
-  </url>
-
-  <!-- PDF tools -->
-  <url>
-    <loc>https://tools.bibekpandit.info.np/pdf-tools/pdf-compressor.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/pdf-tools/pdf-merger.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/pdf-tools/pdf-splitter.html</loc>
-  </url>
-
-  <!-- Nepal tools -->
-  <url>
-    <loc>https://tools.bibekpandit.info.np/nepal-tools/gold-calculator.html</loc>
-  </url>
-  <url>
-    <loc>https://tools.bibekpandit.info.np/nepal-tools/nepali-date-converter.html</loc>
-  </url>
-
 </urlset>
